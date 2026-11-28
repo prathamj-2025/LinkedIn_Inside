@@ -22,7 +22,7 @@ All seven items in section 5 are fixed and live: items 1-5 in commit `215f44e`, 
 | QA-11 | **Fixed** | The Send toast now reads "Prototype: nothing was sent. In the real product, N colleagues would get this post inside Google." |
 | QA-12 | **Fixed** (simulated viewer) | "My Office" and "My Department" posts only reach that office or department. Khush (LA) no longer sees the Tokyo, Berlin, Dublin and Bengaluru office posts, so the feed shows 34 posts. Labels name the scope, e.g. "My Office (Los Angeles)". The Send list only offers people who can already see the post. |
 | QA-13 | **Fixed** | "Selected Employee Groups" shows a picker for the 4 groups, plus help text. It won't post until a group is picked, and the label shows the group. |
-| QA-14 | **Fixed** | A yellow prototype note under the Inside header says sign-in and verification are simulated and that a reload resets everything. |
+| QA-14 | **Open (owner's decision)** | A prototype note was added under the Inside header, then removed at the owner's request. Sign-in and verification are still simulated, and a reload still resets everything; the only disclosure is the "Concept prototype" footer. |
 | QA-07 | **Fixed** | The feed order is fixed until you change the sort, filter, search or topic. Liking no longer moves posts, so a second click unlikes the same post. Focus stays on the button you pressed. |
 | QA-08 | **Fixed** | Each post remembers whether its comment box is open and any unsent text. Liking, saving or filtering elsewhere no longer closes the box or loses the draft. |
 | QA-09 | **Fixed** | After you post a comment, the thread stays open with the new comment visible, and the input is cleared and focused. Enter posts the comment. This works on Inside and Home. |
@@ -91,7 +91,7 @@ Present on a screen at least 1100 px wide. Phones, tablets and 1024 px screens h
 | ID | Sev | Class | Feature | What happens | Code | Suggested fix |
 |---|---|---|---|---|---|---|
 | QA-13 · Fixed | Medium | B | "Selected Employee Groups" audience | Choosing it shows no group picker. The post publishes with that label and no groups attached. (P-05) | l.1059, l.2049 | Add a multi-select of `GROUPS`, or remove the option. |
-| QA-14 · Fixed | Medium | B/C | Simulation disclosure on Inside | The header states "Verified Google employees only / access depends on verified employment" as fact. The user is hard-coded (`ME`), and a reload silently wipes all posts, comments, saves and messages. The only disclosure is "Concept prototype" in the footer, which is hidden below 860 px. (P-07, N-22) | l.926-929, l.1184 | Add a small "Prototype: simulated sign-in and verification; nothing is saved" note on the Inside header. |
+| QA-14 · Open (note removed by owner) | Medium | B/C | Simulation disclosure on Inside | The header states "Verified Google employees only / access depends on verified employment" as fact. The user is hard-coded (`ME`), and a reload silently wipes all posts, comments, saves and messages. The only disclosure is "Concept prototype" in the footer, which is hidden below 860 px. (P-07, N-22) | l.926-929, l.1184 | Add a small "Prototype: simulated sign-in and verification; nothing is saved" note on the Inside header. |
 | QA-15 | Low | B | Post types the owner listed | Recognition, Accomplishment and Patent types don't exist. Present: Project update, Question, Event, Idea, Learning opportunity, Employee community, Poll. (P-08) | l.1032-1040 | Add the three types, or note them as out of scope. |
 | QA-16 | Low | B | Event posts | "Event" is only a label: no date, time, place or RSVP. The "Upcoming company events" rail rows can't be clicked. (P-09) | l.1032-1059, l.1684-1686 | Add date/place fields and an RSVP or "Interested" toggle, or label events as a placeholder. |
 
@@ -240,7 +240,7 @@ Present on a screen at least 1100 px wide. Phones, tablets and 1024 px screens h
 1. ✅ *Fixed in `215f44e`.* **QA-01:** stop internal drafts flowing into the public composer. This is the one finding that contradicts the core privacy claim.
 2. ✅ *Fixed.* **QA-02:** let people be found by skills and About text, with a "People" result group in search and a search box in the directory. This makes the main value demonstrable.
 3. ✅ *Fixed.* **QA-03:** make the topic links return their posts with real counts, and reset the filter pill on click.
-4. ✅ *Fixed.* **QA-11 and QA-14:** reword the "Sent to N colleagues" toast, and add a one-line prototype note on the Inside header (simulated sign-in and verification; nothing is saved). Cheap, and it protects credibility.
+4. ✅ *QA-11 fixed; QA-14 note removed by the owner.* **QA-11 and QA-14:** reword the "Sent to N colleagues" toast, and add a one-line prototype note on the Inside header (simulated sign-in and verification; nothing is saved). Cheap, and it protects credibility.
 5. ✅ *Fixed (enforced, not just labelled).* **QA-12 and QA-13:** either filter "My Office" and "My Department" posts for the viewer and add a group picker, or label audience enforcement as simulated.
 6. ✅ *Fixed (QA-10 too).* **QA-07, QA-08 and QA-09:** stop re-sorting on like, keep comment drafts, and keep the thread open after posting. These are easy to hit while presenting live.
 7. ✅ *Fixed.* If the demo may be shown on a tablet or narrow window: **QA-04, QA-05 and QA-06.**
