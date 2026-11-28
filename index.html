@@ -641,6 +641,30 @@
   .dk-row .udot{margin-top:0;}
   .flash{animation:flash 1.8s ease-out;}
   @keyframes flash{0%,40%{box-shadow:0 0 0 2px var(--blue);}100%{box-shadow:0 0 0 2px transparent;}}
+  /* QA fixes: audience help, group picker, prototype note, people results, directory search */
+  .audhelp{font-size:12px;line-height:16px;color:var(--t2);margin-top:6px;}
+  #grpBox{margin-top:10px;display:grid;gap:8px;}
+  #grpBox[hidden]{display:none;}
+  #grpBox label{display:flex;gap:8px;align-items:center;font-size:14px;line-height:20px;cursor:pointer;}
+  #grpBox input{width:18px;height:18px;accent-color:var(--green);margin:0;flex-shrink:0;}
+  .protonote{margin-top:8px;display:flex;gap:6px;align-items:flex-start;font-size:12px;line-height:16px;
+             color:#5d4a10;background:#f1e8cf;border-radius:6px;padding:6px 10px;}
+  .protonote svg{flex-shrink:0;margin-top:1px;}
+  .ppl{margin-bottom:8px;padding-bottom:4px;}
+  .pprow{display:flex;gap:12px;padding:10px 16px;width:100%;text-align:left;align-items:flex-start;}
+  .pprow:hover{background:var(--hover-soft);}
+  .pprow:hover .n{color:var(--blue);text-decoration:underline;}
+  .pprow .txt{min-width:0;flex:1;}
+  .pprow .n{display:block;font-size:16px;line-height:20px;font-weight:600;color:var(--t1);}
+  .pprow .s{display:block;font-size:14px;line-height:18px;color:var(--t2);margin-top:2px;}
+  .why{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:6px;}
+  .why span{font-size:12px;line-height:16px;font-weight:600;color:var(--green);background:var(--green-tint);border-radius:999px;padding:2px 8px;}
+  .why em{font-style:normal;font-size:12px;line-height:16px;color:var(--t2);margin-right:2px;}
+  .lrow .why{margin-bottom:2px;}
+  .dsearch{position:relative;margin:4px 0 8px;}
+  .dsearch input{width:100%;height:36px;border:1px solid var(--line-strong);border-radius:999px;padding:0 16px 0 38px;font-size:14px;background:#fff;}
+  .dsearch input:focus{outline:none;border-color:var(--t1);box-shadow:inset 0 0 0 1px var(--t1);}
+  .dsearch .mag{position:absolute;left:14px;top:10px;color:var(--t2);}
 </style>
 </head>
 <body>
@@ -929,6 +953,10 @@
               <div class="sm">Nothing here appears on your public LinkedIn profile or feed. Access depends on verified current employment and is removed if you leave the company.</div>
             </div>
           </div>
+          <div class="protonote" id="protoNote">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg>
+            <span><b>Prototype.</b> Sign-in and employee verification are simulated: you are viewing as Khush Nandecha. Nothing is saved, so reloading the page resets posts, comments and messages.</span>
+          </div>
         </div>
       </section>
 
@@ -1058,6 +1086,8 @@
           <option>My Office</option>
           <option>Selected Employee Groups</option>
         </select>
+        <div class="audhelp" id="audHelp" aria-live="polite">Every verified Google employee can see this.</div>
+        <div id="grpBox" hidden role="group" aria-label="Choose employee groups"></div>
       </div>
 
       <div class="mnote">
@@ -1466,9 +1496,12 @@
      b:"The LA running club goes out Tuesdays at 7am and Thursdays at 6pm. Roughly five kilometres, deliberately slow, nobody gets left behind.\n\nWe have people who have never run before and one person training for a marathon. Both are fine. Meet at the lobby."}
   ];
 
-  var TOPICS=[{n:"Unified checkout rollout",c:"24 posts"},{n:"Data definitions",c:"18 posts"},
-              {n:"Design system v3",c:"15 posts"},{n:"Incident review process",c:"12 posts"},
-              {n:"Onboarding funnel",c:"11 posts"},{n:"Mentoring circles",c:"9 posts"}];
+  /* Topics are tags on real posts; the counts in the rail are computed from them. */
+  var TOPICS=[{n:"Unified checkout rollout",ids:["p1"]},{n:"Data definitions",ids:["q1","q4"]},
+              {n:"Design system v3",ids:["p4","i3","pl2"]},{n:"Incident review process",ids:["l4","i1","q5"]},
+              {n:"Onboarding funnel",ids:["p3","e6"]},{n:"Mentoring circles",ids:["c1","l5"]}];
+  TOPICS.forEach(function(t){t.ids.forEach(function(id){
+    var po=POSTS.filter(function(x){return x.id===id;})[0]; if(po) po.topics=(po.topics||[]).concat(t.n);});});
   var EVENTS=[{m:"DEC",d:"12",t:"Tokyo winter open house",s:"Tokyo office \u00b7 4:00 PM JST"},
               {m:"DEC",d:"16",t:"Research skills session",s:"Online \u00b7 Open to all employees"},
               {m:"DEC",d:"18",t:"LA demo night",s:"Los Angeles office \u00b7 5:00 PM PST"},
@@ -1567,7 +1600,50 @@
   $("#railName").textContent=P[ME].name; $("#railTitle").textContent=P[ME].title;
   $("#railOffice").textContent=P[ME].office; $("#modName").textContent=P[ME].name;
 
-  var st={f:"all",q:"",view:"feed",sort:"Top"};
+  var st={f:"all",q:"",view:"feed",sort:"Top",topic:null,allPeople:false};
+
+  /* ---------- audience (QA-12/13) ----------
+     Identity is simulated, but audience rules are applied for whoever is viewing:
+     My Department / My Office compare the author with the viewer; groups use GMEM. */
+  var GMEM={"Women in Engineering Network":["ana","nadia","grace","hannah","priya","aiko","renee","fatima","yuki"],
+            "Product Strategy Guild":["ana","nadia","tom","grace"],
+            "Los Angeles Office":["diego","aiko","renee","sam"],
+            "New Joiners 2024":["grace","sam","owen","marcus"]};
+  function inGroup(vid,g){return vid===ME||(GMEM[g]||[]).indexOf(vid)>-1;}
+  function canSee(po,vid){
+    var a=P[po.a], v=P[vid]; if(!v||v.ext) return false; if(po.a===vid) return true;
+    if(po.aud==="My Department") return a.dept===v.dept;
+    if(po.aud==="My Office") return a.office===v.office;
+    if(po.aud==="Selected Employee Groups") return !!(po.groups&&po.groups.some(function(g){return inGroup(vid,g);}));
+    return true;
+  }
+  function audLabel(po){var a=P[po.a];
+    if(po.groups&&po.groups.length) return (po.groups.length===1?"Group: ":"Groups: ")+po.groups[0]+(po.groups.length>1?" +"+(po.groups.length-1):"");
+    if(po.aud==="My Office") return "My Office ("+a.office.split(",")[0]+")";
+    if(po.aud==="My Department") return "My Department ("+a.dept+")";
+    return po.aud;}
+
+  /* ---------- search matching (QA-02) ----------
+     Every word must match the start of a word somewhere; accents and case are ignored. */
+  function fold(s){return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();}
+  function toks(q){return fold(q).split(/[^a-z0-9+#]+/).filter(Boolean);}
+  function hit(hay,t){return new RegExp("(^|[^a-z0-9])"+t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).test(hay);}
+  function personMatch(p,ts){
+    var skills=p.skills||[], sk=skills.map(fold), ab=fold(p.about||"");
+    var all=fold([p.name,p.title,p.dept,p.office].concat((p.exp||[]).map(function(x){return x.t+" "+x.c;})).join(" "))+" "+sk.join(" ")+" "+ab;
+    if(!ts.every(function(t){return hit(all,t);})) return null;
+    var ms=skills.filter(function(s,i){return ts.some(function(t){return hit(sk[i],t);});});
+    return {skills:ms, about:!ms.length&&ts.some(function(t){return hit(ab,t);}),
+            name:ts.some(function(t){return hit(fold(p.name),t);})};
+  }
+  function findPeople(q,incMe){var ts=toks(q); if(!ts.length) return [];
+    return Object.keys(P).filter(function(id){return !P[id].ext&&(incMe||id!==ME);})
+      .map(function(id){return {id:id,m:personMatch(P[id],ts)};}).filter(function(x){return x.m;})
+      .sort(function(a,b){return (b.m.name-a.m.name)||(b.m.skills.length-a.m.skills.length);});}
+  function whyHTML(m){
+    if(m.skills.length) return '<span class="why"><em>Skills:</em>'+m.skills.map(function(s){return '<span>'+esc(s)+'</span>';}).join("")+'</span>';
+    if(m.about) return '<span class="why"><em>Mentioned in their About section</em></span>';
+    return '';}
 
   function passF(po){var a=P[po.a];
     switch(st.f){
@@ -1580,12 +1656,14 @@
       case "learning":return po.cat==="Learning opportunity";
     }return true;}
 
-  function passQ(po){if(!st.q)return true;var a=P[po.a];
-    return [po.b,po.cat,a.name,a.title,a.dept,a.office].join(" ").toLowerCase()
-      .indexOf(st.q.toLowerCase())!==-1;}
+  function passQ(po){var ts=toks(st.q); if(!ts.length)return true; var a=P[po.a];
+    var hay=fold([po.b,po.cat,a.name,a.title,a.dept,a.office].concat(po.topics||[]).join(" "));
+    return ts.every(function(t){return hit(hay,t);});}
 
   function list(){
     var r=POSTS.filter(function(p){
+      if(!canSee(p,ME)) return false;
+      if(st.topic&&(p.topics||[]).indexOf(st.topic)<0) return false;
       return st.view==="saved" ? (p.sv&&passQ(p)) : (passF(p)&&passQ(p));
     });
     if(st.sort==="Top") r=r.slice().sort(function(a,b){return b.rx-a.rx;});
@@ -1643,7 +1721,7 @@
           '<div class="pnrow"><button class="pname opro" data-per="'+a.id+'">'+esc(a.name)+'</button>'+
             '<span class="pdeg">'+DOT+' '+esc(pub?(po.a===ME?"You":degOf(po.a)):a.dept)+'</span></div>'+
           '<div class="phl">'+(pub?esc(headline(a)):esc(a.title)+' · '+esc(a.office))+'</div>'+
-          '<div class="pmeta">'+esc(po.t)+' '+DOT+' '+(pub?globe(12):LOCK+' Internal · '+esc(po.aud)+' · '+esc(po.cat))+'</div>'+
+          '<div class="pmeta">'+esc(po.t)+' '+DOT+' '+(pub?globe(12):LOCK+' Internal · '+esc(audLabel(po))+' · '+esc(po.cat))+'</div>'+
         '</div>'+
         '<button class="pmore" aria-haspopup="menu" aria-expanded="false" aria-label="More options for '+esc(a.name)+'’s post"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>'+
       '</div>'+
@@ -1664,12 +1742,29 @@
     '</article>';
   }
 
+  var lastQ="";
+  function peopleHTML(ppl){
+    var n=ppl.length, show=st.allPeople?ppl:ppl.slice(0,3);
+    return '<section class="card ppl" aria-label="People matching your search"><div class="sech"><div><h2>People \u00b7 '+n+'</h2>'+
+      '<div class="sm">Google employees whose profile matches \u201c'+esc(st.q)+'\u201d</div></div></div>'+
+      show.map(function(x){var p=P[x.id];
+        return '<button class="pprow opro" data-per="'+x.id+'">'+av(p)+'<span class="txt"><span class="n">'+esc(p.name)+'</span>'+
+          '<span class="s">'+esc(p.title)+' \u00b7 '+esc(p.dept)+' \u00b7 '+esc(p.office)+'</span>'+whyHTML(x.m)+'</span></button>';}).join("")+
+      (n>3?'<div class="rfoot"><button class="jallp">'+(st.allPeople?"Show fewer people":"Show all "+n+" people")+'</button></div>':'')+'</section>';
+  }
   function render(){
-    var L=list();
-    $("#feed").innerHTML = L.length ? L.map(postHTML).join("") :
-      '<div class="card empty"><h3>Nothing here yet</h3><p>'+
+    if(st.q!==lastQ){ lastQ=st.q; st.allPeople=false; }
+    var L=list(), h="", q=st.q;
+    if(st.topic) h+='<section class="card fbar"><h2>Topic: '+esc(st.topic)+'</h2><button class="b-gray b-sm" id="topicClear">Clear topic</button></section>';
+    var ppl=(q&&st.view!=="saved")?findPeople(q):[];
+    if(ppl.length) h+=peopleHTML(ppl);
+    h+= L.length ? L.map(postHTML).join("") :
+      '<div class="card empty"><h3>'+(st.view!=="saved"&&q?(ppl.length?"No posts match \u201c"+esc(q)+"\u201d":"No people or posts match \u201c"+esc(q)+"\u201d"):"Nothing here yet")+'</h3><p>'+
       (st.view==="saved"?"Save a post from the feed and it will collect here."
+        :q?(ppl.length?"The people above match your search. Open a profile, or try a different word."
+                       :"Try a skill, team, office or name, or clear the search.")
         :"No posts match this filter. Try another filter, or share the first update.")+'</p></div>';
+    $("#feed").innerHTML=h;
     $("#savedCt").textContent=POSTS.filter(function(p){return p.sv;}).length;
     $("#lkSaved").classList.toggle("on",st.view==="saved");
     renderHome();
@@ -1681,8 +1776,9 @@
         '<span><span class="n">'+esc(p.name)+'</span><br><span class="r">'+esc(p.title)+'<br>'+
         esc(p.office)+'</span></span></button>';}).join("");
     $("#topics").innerHTML=TOPICS.map(function(t){
+      var n=POSTS.filter(function(p){return canSee(p,ME)&&(p.topics||[]).indexOf(t.n)>-1;}).length;
       return '<button class="trow jtop" data-t="'+esc(t.n)+'"><span class="n">'+esc(t.n)+
-        '</span><span class="c">'+esc(t.c)+'</span></button>';}).join("");
+        '</span><span class="c">'+n+' post'+(n===1?'':'s')+'</span></button>';}).join("");
     $("#events").innerHTML=EVENTS.map(function(e){
       return '<div class="erow"><div class="dbox"><div class="m">'+e.m+'</div><div class="d">'+e.d+'</div></div>'+
         '<div><div class="t">'+esc(e.t)+'</div><div class="s">'+esc(e.s)+'</div></div></div>';}).join("");
@@ -1754,24 +1850,37 @@
       (CONN[p.id]==="c"?'':conBtn(p.id,"b-out"))+folBtn(p.id,"b-gray")+'</div>';
   }
 
-  function openDir(){
-    $("#listTtl").textContent="Company directory";
-    $("#listBody").innerHTML=Object.keys(P).filter(function(id){return !P[id].ext;}).map(function(id){var p=P[id];
+  function dirRows(q){
+    var rows=toks(q).length ? findPeople(q,true)
+      : Object.keys(P).filter(function(id){return !P[id].ext;}).map(function(id){return {id:id,m:null};});
+    if(!rows.length) return '<div class="lempty">No one matches \u201c'+esc(q.trim())+'\u201d. Try a skill, team, office or name.</div>';
+    return rows.map(function(x){var id=x.id, p=P[id];
       return '<button class="lrow opro" data-per="'+id+'">'+av(p)+
         '<span><span class="n">'+esc(p.name)+(id===ME?' <span style="font-weight:400;color:var(--t2)">(you)</span>':'')+'</span><br>'+
-        '<span class="s"><b>'+esc(p.title)+'</b><br>'+esc(p.dept)+' · '+esc(p.office)+'</span></span></button>';
+        '<span class="s"><b>'+esc(p.title)+'</b><br>'+esc(p.dept)+' · '+esc(p.office)+'</span>'+(x.m?whyHTML(x.m):'')+'</span></button>';
     }).join("");
-    openM("listModal");
   }
+  function openDir(){
+    $("#listTtl").textContent="Company directory";
+    $("#listBody").innerHTML='<div class="dsearch"><span class="mag"><svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="stroke-width:2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6"/></svg></span>'+
+      '<input type="search" id="dirQ" placeholder="Search by name, skill, team or office" aria-label="Search the company directory" /></div>'+
+      '<div id="dirList" aria-live="polite">'+dirRows("")+'</div>';
+    openM("listModal"); $("#dirQ").focus();
+  }
+  document.addEventListener("input",function(e){
+    if(e.target&&e.target.id==="dirQ") $("#dirList").innerHTML=dirRows(e.target.value);
+  });
 
   var sharePub=false;
   function openShare(po){
     var a=P[po.a]; sharePub=!!po.pub;
     $("#shTtl").textContent=sharePub?"Send":"Send inside Google";
     $("#shareModal .mnote svg").style.display=sharePub?"none":"";
+    var limited=!sharePub&&po.aud&&po.aud!=="Entire Organization";
     $("#shNote").textContent=sharePub?"Sending "+a.name+"’s post as a LinkedIn message."
+      :limited?"Sending "+a.name+"'s post. It is shared with "+audLabel(po)+", so only colleagues who can already see it are listed."
       :"Sending "+a.name+"'s post. Internal posts can only be sent to verified Google employees.";
-    $("#shList").innerHTML=Object.keys(P).filter(function(id){return id!==ME&&(sharePub||!P[id].ext);}).map(function(id){
+    $("#shList").innerHTML=Object.keys(P).filter(function(id){return id!==ME&&(sharePub||(!P[id].ext&&canSee(po,id)));}).map(function(id){
       var q=P[id];
       return '<label class="shrow"><input type="checkbox" class="shbox" />'+av(q,"s40")+
         '<span><span class="n">'+esc(q.name)+'</span><br><span class="s">'+(sharePub?esc(headline(q)):esc(q.title)+
@@ -1794,7 +1903,7 @@
 
   $("#pills").addEventListener("click",function(e){
     var b=e.target.closest("[data-f]"); if(!b)return;
-    st.f=b.getAttribute("data-f"); st.view="feed";
+    st.f=b.getAttribute("data-f"); st.view="feed"; st.topic=null;
     Array.prototype.forEach.call(this.querySelectorAll(".pill"),function(p){p.classList.remove("on");});
     b.classList.add("on"); render();
   });
@@ -1967,8 +2076,13 @@
       openProfile(pr.getAttribute("data-per")); return; }
 
     var tp=e.target.closest(".jtop");
-    if(tp){ var n=tp.getAttribute("data-t"); fs.value=n; st.q=n; st.view="feed";
-      $("#fclear").hidden=false; render(); window.scrollTo({top:0,behavior:"smooth"}); return; }
+    if(tp){ st.topic=tp.getAttribute("data-t"); st.view="feed"; st.f="all"; st.q=""; fs.value=""; $("#gs").value="";
+      $("#fclear").hidden=true;
+      Array.prototype.forEach.call($("#pills").querySelectorAll(".pill"),function(p,i){p.classList.toggle("on",i===0);});
+      render(); window.scrollTo({top:0,behavior:"smooth"}); var tc=$("#topicClear"); if(tc) tc.focus(); return; }
+    if(e.target.closest("#topicClear")){ st.topic=null; render();
+      var back=document.querySelector('.jtop'); if(back) back.focus(); return; }
+    if(e.target.closest(".jallp")){ st.allPeople=!st.allPeople; render(); var ap=$(".jallp"); if(ap) ap.focus(); return; }
 
     var mg=e.target.closest(".jmsg");
     if(mg){ var mid=mg.getAttribute("data-per"); closeM("profModal"); startMsg(mid); return; }
@@ -2033,7 +2147,8 @@
   $("#shSend").addEventListener("click",function(){
     var k=$("#shList").querySelectorAll(".shbox:checked").length;
     closeM("shareModal");
-    toast(sharePub?"Sent to "+k+(k===1?" person":" people")+" on LinkedIn.":"Sent to "+k+" colleague"+(k===1?"":"s")+" inside Google.");
+    toast("Prototype: nothing was sent. In the real product, "+k+(sharePub?(k===1?" person":" people")+" would get this as a LinkedIn message."
+      :" colleague"+(k===1?"":"s")+" would get this post inside Google."));
   });
 
   $("#openComp").addEventListener("click",function(){openComposer("inside");});
@@ -2046,20 +2161,37 @@
     $("#ptext").setAttribute("placeholder", type==="Poll"
       ? "Ask your question…" : "What are you working on, stuck on, or organizing?");
   });
-  $("#aud").addEventListener("change",function(){$("#audChip").textContent=this.value;});
+  $("#grpBox").innerHTML=GROUPS.map(function(g){
+    return '<label><input type="checkbox" value="'+esc(g.t)+'" />'+esc(g.t)+'</label>';}).join("");
+  function checkedGroups(){return Array.prototype.map.call(document.querySelectorAll("#grpBox input:checked"),function(i){return i.value;});}
+  function audChipText(){var v=$("#aud").value, g=checkedGroups();
+    if(v==="Selected Employee Groups") return g.length===0?v:g.length===1?g[0]:g.length+" employee groups";
+    return v;}
+  function syncAud(){var v=$("#aud").value, me=P[ME];
+    $("#audChip").textContent=audChipText();
+    $("#audHelp").textContent= v==="My Department"?"Only people in "+me.dept+" can see this."
+      : v==="My Office"?"Only people in the "+me.office+" office can see this."
+      : v==="Selected Employee Groups"?(checkedGroups().length?"Only members of the groups you picked can see this.":"Pick at least one group. Only its members will see this.")
+      : "Every verified Google employee can see this.";
+    $("#grpBox").hidden=(v!=="Selected Employee Groups");}
+  $("#aud").addEventListener("change",syncAud);
+  $("#grpBox").addEventListener("change",syncAud);
 
+  /* Inside and public drafts are kept apart so internal text can never prefill a public post (QA-01). */
+  var drafts={inside:"",public:""};
   var txt=$("#ptext");
-  txt.addEventListener("input",function(){
-    var n=this.value.trim().length;
+  function syncCount(){
+    var n=txt.value.trim().length;
     $("#pub").disabled=(n===0);
     $("#cct").textContent=n+" character"+(n===1?"":"s");
-  });
+  }
+  txt.addEventListener("input",function(){ drafts[compMode]=this.value; syncCount(); });
 
   $("#pub").addEventListener("click",function(){
     var v=txt.value.trim(); if(!v)return;
     if(compMode==="public"){
       PUB.unshift({id:"h"+Date.now(),a:ME,t:"Just now",pub:true,b:v,rx:0,cm:[],lk:false,sv:false,poll:null});
-      closeM("compModal"); txt.value=""; $("#cct").textContent="0 characters"; this.disabled=true;
+      closeM("compModal"); txt.value=""; drafts.public=""; $("#cct").textContent="0 characters"; this.disabled=true;
       hv="feed"; hq=""; $("#gs").value=""; renderHome(); window.scrollTo({top:0,behavior:"smooth"});
       toast("Post shared to your LinkedIn feed."); return;
     }
@@ -2070,17 +2202,21 @@
       if(opts.length<2){ toast("A poll needs at least two options."); return; }
       poll={voted:null,opts:opts.map(function(o){return {t:o,v:0};})};
     }
-    POSTS.unshift({id:"n"+Date.now(),a:ME,cat:type,t:"Just now",aud:$("#aud").value,
+    var aud=$("#aud").value, groups=null;
+    if(aud==="Selected Employee Groups"){ groups=checkedGroups();
+      if(!groups.length){ toast("Pick at least one employee group, or choose another audience."); $("#aud").focus(); return; } }
+    POSTS.unshift({id:"n"+Date.now(),a:ME,cat:type,t:"Just now",aud:aud,groups:groups,
                    b:v,rx:0,cm:[],lk:false,sv:false,poll:poll});
     closeM("compModal");
-    txt.value=""; $("#cct").textContent="0 characters"; this.disabled=true;
+    txt.value=""; drafts.inside=""; $("#cct").textContent="0 characters"; this.disabled=true;
     type="Project update";
     Array.prototype.forEach.call(d_pollInputs(),function(i){i.value="";});
     $("#pollBox").hidden=true;
     txt.setAttribute("placeholder","What are you working on, stuck on, or organizing?");
     Array.prototype.forEach.call($("#types").querySelectorAll(".pill"),function(p,i){
       p.classList.toggle("on",i===0);});
-    $("#aud").selectedIndex=0; $("#audChip").textContent="Entire Organization";
+    $("#aud").selectedIndex=0;
+    Array.prototype.forEach.call(document.querySelectorAll("#grpBox input"),function(i){i.checked=false;}); syncAud();
     st.f="all"; st.view="feed"; st.q=""; st.sort="Recent"; $("#sortLbl").textContent="Recent";
     fs.value=""; $("#gs").value=""; $("#fclear").hidden=true;
     Array.prototype.forEach.call($("#pills").querySelectorAll(".pill"),function(p,i){
@@ -2190,7 +2326,8 @@
     $("#compModal .mnote").hidden=pub;
     $("#pollBox").hidden=pub||type!=="Poll";
     $("#audIco").innerHTML=pub?globe(14):IC2.lockS;
-    $("#audChip").textContent=pub?"Anyone":$("#aud").value;
+    $("#audChip").textContent=pub?"Anyone":audChipText();
+    txt.value=drafts[mode]; syncCount();
     $("#ptext").setAttribute("placeholder",pub?"What do you want to talk about?":
       (type==="Poll"?"Ask your question…":"What are you working on, stuck on, or organizing?"));
     openM("compModal");
