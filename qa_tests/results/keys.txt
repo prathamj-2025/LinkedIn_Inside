@@ -1,0 +1,20 @@
+-- normal
+PASS composer opened by keyboard
+PASS QA-27 real Tab/Shift+Tab (80 presses) never leave the composer
+PASS QA-27 Tab stays in the top dialog when two are stacked
+PASS background interactive again after closing
+PASS QA-28 Space on Like keeps focus
+PASS QA-28 Enter on Save keeps focus
+PASS QA-28 Enter on a poll option keeps focus
+PASS QA-28 Enter posts comment and keeps focus in the input
+-- reduced motion
+PASS composer opened by keyboard
+PASS QA-27 real Tab/Shift+Tab (80 presses) never leave the composer
+PASS QA-27 Tab stays in the top dialog when two are stacked
+PASS background interactive again after closing
+PASS QA-28 Space on Like keeps focus
+PASS QA-28 Enter on Save keeps focus
+PASS QA-28 Enter on a poll option keeps focus
+PASS QA-28 Enter posts comment and keeps focus in the input
+PASS QA-31 reduced motion: no highlight animation
+PASS QA-31 reduced motion: scroll-behavior auto

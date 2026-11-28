@@ -2,40 +2,216 @@
 
 | | |
 |---|---|
+| Build tested | Working tree on top of `4ca878ace993ce33308080e26a60d51c87ccd82b` (main, "Remove the prototype note from the Inside header"). **Not committed, pushed or deployed**: the live site still serves `4ca878a`. |
+| Latest layout fixes | `eec4dca` ("Fix narrow-screen layout…") and `65731f4` ("Make the Topics & events chip jump instantly…") |
+| Date | 2026-11-28 |
+| Method | Headless Chrome on macOS. Scripted DOM checks, an iframe harness for exact viewport sizes (including 320 px and 390 px), and real keyboard input sent through the Chrome DevTools Protocol. Every open finding was first re-run on the `4ca878a` baseline, then on this build. |
+| Test data | Only `[QA TEST]` text, in local copies, in memory. No existing content was changed, and nothing was sent anywhere. |
+
+Sections 1 to 8 describe the current build. The original review, which found these issues on `ac680a6`, is kept unchanged under **Historical record** at the end.
+
+---
+
+## 1. Current verdict
+
+**Ready to demo on desktop, laptop, tablet and phone.** All 42 original findings now have a recorded status:
+- Fixed: 28.
+- Partly fixed: 2 (QA-38, QA-39).
+- Open by the owner's decision: 1 (QA-14).
+- Open and outside this pass: 8 (QA-15, 16, 19, 32, 33, 35, 36, 37; see section 2).
+- Prototype behavior by design: 3 (QA-40, 41, 42).
+
+**What works now:**
+- **Every flow:** a regression suite of 69 checks passes, covering the main journeys and the fixes for QA-01 to QA-14.
+- **Keyboard:** Tab stays inside open dialogs, focus stays put after Like, Save, voting and commenting, and every page has a heading.
+- **Screen sizes:** no page scrolls sideways at any tested size from 320 px to 1440 px. The directory, topics, events and messaging controls are reachable at every size.
+- **Workplace chat:** a missing or unknown chat-tool setting no longer breaks profiles, and LinkedIn Message keeps working.
+
+**Remaining risks:**
+- **Prototype disclosure (QA-14):** apart from the messaging flows, the footer is the only place that says this is a prototype. The owner removed the header note.
+- **Visual accuracy:** the look was compared with general LinkedIn conventions, not with a reference screenshot. See section 7.
+
+---
+
+## 2. Status of every finding
+
+Abbreviations used in the evidence column:
+- **R** = regression suite (`qa_tests/t.js`)
+- **F** = findings probe (`qa_tests/find.js`)
+- **K** = real-keyboard test (`qa_tests/keys.mjs`)
+- **S** = six-size responsive probe (`qa_tests/resp.js`)
+- **W** = 17-width layout probe (`qa_tests/lay.js`)
+
+"Baseline" means the same check failed on `4ca878a`.
+
+| ID | Status | Current evidence |
+|---|---|---|
+| QA-01 | Fixed (`215f44e`) | R: internal draft never reaches the public composer; both drafts kept separately. |
+| QA-02 | Fixed (`215f44e`) | R: "Kubernetes" finds Diego, "pricing" finds Ana; directory search filters. |
+| QA-03 | Fixed (`215f44e`) | R: topic counts 1/2/3/3/2/2 match their results; pills reset. |
+| QA-04 | Fixed (`eec4dca`) | W + S: Saved, Groups, Directory and Topics & events reachable at all sizes. |
+| QA-05 | Fixed (`eec4dca`) | W + S: every visible nav button has a name at all sizes. |
+| QA-06 | Fixed (`eec4dca`) | W + S: no sideways scroll at 1024 px or any other tested width. |
+| QA-07 | Fixed (`f7b672b`) | R: order unchanged after Like; second click unlikes the same post. |
+| QA-08 | Fixed (`f7b672b`) | R: comment box and draft survive Like and Save elsewhere. |
+| QA-09 | Fixed (`f7b672b`) | R + K: Enter posts; thread stays open; input cleared and focused. |
+| QA-10 | Fixed (`f7b672b`) | R: Recent is newest first. |
+| QA-11 | Fixed (`215f44e`) | R: Send toast starts "Prototype: nothing was sent". |
+| QA-12 | Fixed (`215f44e`) | R: other-office posts hidden (34 visible); share list limited by audience. |
+| QA-13 | Fixed (`215f44e`) | R: group picker required for "Selected Employee Groups"; label shows the group. |
+| QA-14 | **Open (owner's decision)** | The header note was added in `215f44e` and removed in `4ca878a` at the owner's request. The footer still says "Concept prototype", and messaging and hand-off flows say they are simulated. |
+| QA-15 | Open (out of scope) | Recognition, Accomplishment and Patent types not added, as instructed. |
+| QA-16 | Open (out of scope) | Structured event fields and RSVP not added, as instructed. |
+| QA-17 | **Fixed (this pass)** | F: "Sao Paulo" finds Ana (accents ignored); "Ana" lists Ana first; "N posts match" count shown; "payments berlin" now returns 1 post (words matched together, in any order). Word matching itself came with QA-02 in `215f44e`; this pass added the count. Baseline: count missing. |
+| QA-18 | **Fixed (this pass)** | F: feed and top-bar search mirror each other, and clearing one clears both. Baseline: `\|\|data\|\|true` (top bar not updated). |
+| QA-19 | Open (not in this pass) | Ideas, Employee community and Polls still have no filter pill. |
+| QA-20 | **Fixed (this pass)** | F: hiding a saved post drops the count from 1 to 0, and it's gone from Saved. Undo works where it was hidden. Baseline: count stayed 1. |
+| QA-21 | **Fixed (this pass)** | F: your own post with your 1 like shows 1 reaction icon. Baseline: 3 icons. |
+| QA-22 | **Fixed (this pass)** | F: a 300-character word plus a long URL wraps (scroll width 550 = client width 550). Baseline: 2043 px. |
+| QA-23 | **Fixed (this pass)** | F: with `chatTool:"Teams"` or a missing value, the profiles of Ana, Fatima and Kofi open with LinkedIn Message working and no broken button (12 checks). Baseline: TypeError, and the profiles of Ana and Fatima didn't open. |
+| QA-24 | **Fixed (this pass)** | F: drafts are kept per person (Ana's draft is still there after switching to Diego and back, and on the Messaging page). Baseline: drafts erased. |
+| QA-25 | **Fixed (this pass)** | F + S: Back after a new conversation focuses the visible compose button. Baseline: focus stayed on a hidden textarea. |
+| QA-26 | **Fixed (this pass)** | F: a route change closes open dialogs and unlocks page scroll. Baseline: the profile stayed open and scroll stayed locked. |
+| QA-27 | **Fixed (this pass)** | K: 80 real Tab and Shift+Tab presses never leave the composer, including with two stacked dialogs; the background is `inert` while a dialog is open. Baseline (K): focus escaped to the Messaging dock. |
+| QA-28 | **Fixed (this pass)** | K: Space or Enter on Like, Save, a poll option and comment Post keep focus in the same post; F: Save from the "…" menu returns focus to "…". Baseline: voting and the menu dropped focus to `<body>`. |
+| QA-29 | **Fixed (this pass)** | F at 1366×768: the right rail sticks by its bottom edge, so all of it is reachable and its end sits 64 px clear of the dock. Baseline: the rail bottom was at 1125 px in a 681 px window. |
+| QA-30 | **Fixed (this pass)** | F: an h1 on every page; `role="main"` on Messaging; `aria-pressed` on every pill and Saved link; menus named (e.g. "Me menu"); focus ring on the composer text box. Baseline: all 5 checks failed. |
+| QA-31 | **Fixed (this pass)** | K (reduced motion): no highlight animation; scroll behavior auto; topic-scroll calls respect the setting. S: 320×568 has no sideways scroll and the whole header is visible. Baseline: animation ran, and the page was 334 px wide with "Me" off-screen. |
+| QA-32 | Open (optional) | The directory still closes when a profile opens. |
+| QA-33 | Open (optional) | The unavailable hand-off still shows the channel chip. |
+| QA-34 | **Fixed (this pass)** | F: a spaces-only query hides the × button; searching "Khush Nandecha" lists you as "(you)"; there's a search-specific empty state. Baseline: two of three failed. |
+| QA-35 | Open (optional) | The notification badge is still static. |
+| QA-36 | Open (optional) | The composer still focuses Close first, and there is no skip link. |
+| QA-37 | Open (optional) | Votes can't be changed, and there is no edit for your own posts. |
+| QA-38 | Partly fixed | On phones, post actions are now 52 px tall. Pills and "…" are still 32 px. |
+| QA-39 | Partly fixed | Fixed: the like label pluralizes ("1 reaction"), and long posts show three lines with "…more". Not done: the logo link and the 66 px scroll on the Messaging page (untested). |
+| QA-40, 41, 42 | By design | The hand-off is simulated and labelled; Lars's first attempt fails on purpose; there is a single in-memory user. |
+
+---
+
+## 3. Changes in this pass (`index.html`, about 160 lines added and 50 removed, not committed)
+
+**Findings fixes**
+- **Dialogs:** the page behind an open dialog is made `inert`, and Tab and Shift+Tab wrap inside the top dialog. Changing pages closes every dialog and unlocks scrolling. (QA-26, QA-27)
+- **Focus:** after voting, focus moves to the poll results, which are now a named group. After Save, Hide or Delete from the "…" menu, focus returns to "…" or to Undo. (QA-28)
+- **Search:**
+  - One `setQuery()` drives both search boxes, and × appears only when there is real text. (QA-18, QA-34)
+  - Results show an "N posts match" count, and people results include you, marked "(you)". (QA-17, QA-34)
+- **Saved and hidden posts:**
+  - Hidden and deleted posts no longer count as saved and drop out of Saved and search results.
+  - Their Undo card stays where you hid them. (QA-20)
+- **Reactions:** icons show only the types present. Your own like counts as Like; other people's reactions show Like, plus Celebrate from 15 and Love from 40. This is a demo-data rule, because seed posts have no per-type data. (QA-21)
+- **Long text:** long words and URLs wrap in posts, comments and messages. (QA-22)
+- **Chat-tool setting:** an unknown or missing setting removes the workplace button and blocks the hand-off; Message and Follow stay. (QA-23)
+- **Message drafts:** drafts are stored per recipient and shared between the pop-up and the Messaging page. (QA-24)
+- **Messaging Back:** Back falls back to the compose button. (QA-25)
+- **Right rail:** a rail taller than the window sticks by its bottom edge, recalculated on resize and on page change. (QA-29)
+- **Structure:**
+  - Hidden h1 headings on Home, Network, Jobs and Notifications, and a main landmark on Messaging.
+  - `aria-pressed` on pills and the Saved links, kept in sync automatically.
+  - Menus get an accessible name, and the composer text box gets a focus ring. (QA-30)
+- **Reduced motion and small screens:** reduced motion turns off the highlight animation and smooth scrolling, and a 360 px breakpoint tightens the header for 320 px phones. (QA-31)
+
+**Look and feel**
+- **Post cards:** reaction icons and counts sit in a counts row above a divider, with "N comments" on the right. Below it are four evenly spaced labelled actions: Like, Comment, Save, Send. On phones they stack the icon above the label.
+- **Long posts:** posts show three lines, then "…more", which expands in place and stays expanded.
+- **Audience line:** the lock stays with "Internal" when the line wraps.
+- **Accessible names:** Like and Comment names include counts with correct plurals, and Comment reports `aria-expanded`.
+- **No change needed:** the colors, type, radius and nav already matched LinkedIn's public tokens. The public page uses font stack `-apple-system, system-ui…`, text `rgba(0,0,0,.9)`, primary `#0a66c2`, 8 px cards and pill buttons.
+
+---
+
+## 4. Tests executed on this build
+
+The harness and raw outputs are in `qa_tests/` (results in `qa_tests/results/`, baseline outputs in `qa_tests/baseline-4ca878a/`).
+
+| Suite | What it does | Result |
+|---|---|---|
+| Regression (`run.sh` + `t.js`) | Core flows and the fixes for QA-01 to QA-14; the new post card; hand-off for Ana, Lars and Fatima; no chat button for people outside Google | **69 / 69 pass** |
+| Findings probe (`find.sh` + `find.js`, 1366×768) | One check per open finding (QA-17, 18, 20 to 22, 24 to 31, 34) | **24 / 24 pass** (baseline: 21 failed, 3 passed) |
+| Chat-config probe (`find23.js`) | `chatTool:"Teams"` and a missing value: three profiles plus LinkedIn Message | **12 / 12 pass** (baseline: TypeError) |
+| Real keyboard (`keys.mjs`, CDP input) | Tab and Shift+Tab trap, stacked dialogs, Space and Enter focus checks, reduced motion | **18 / 18 pass** (normal and reduced runs; baseline: 4 failed) |
+| Six sizes (`resp.sh`, iframe at exact size) | 320×568, 390×844, 768×1024, 1024×768, 1366×768, 1440×900: overflow on all six pages, nav, directory and its dialog, sidebar, composer, profile buttons, message pop-up, Messaging page, Back | **99 / 99 pass** (before the 360 px fix: 2 failures at 320×568) |
+| Width sweep (`lay.sh`) | 17 widths from 500 to 1280 px: overflow, nav names, rail links on four pages, topics jump | **17 / 17 pass** |
+
+---
+
+## 5. Coverage (current build)
+
+| Area | Result | Notes |
+|---|---|---|
+| Internal and public posting, drafts, audiences, groups | Pass | QA-01, 12 and 13 regression checks |
+| Feed interactions: like, save, comment, vote, hide, undo, "…more" | Pass | Stable order, kept focus, kept drafts |
+| Search: posts, people, directory, topics, both search boxes | Pass | QA-02, 03, 17, 18, 34 |
+| Saved view and counts | Pass | QA-20 |
+| LinkedIn Message: pop-up, dock, Messaging page, drafts, Back | Pass | QA-24, 25 |
+| Workplace-tool hand-off: all states plus bad config | Pass | QA-23; states unchanged |
+| Dialogs: open, stack, trap, close, route change | Pass | QA-26, 27 |
+| Keyboard focus after actions | Pass | QA-28 (real key events) |
+| Responsive, 320 to 1440 px | Pass | QA-04, 05, 06, 29, 31 |
+| Accessibility structure | Pass | QA-30; no screen reader used (section 8) |
+| Reduced motion | Pass | QA-31 |
+| Optional items (QA-19, 32, 33, 35 to 37) | Not addressed | Still open |
+
+---
+
+## 6. Requirements check (current build)
+
+| Requirement | Result |
+|---|---|
+| Employee finds expertise by skill, team, office or name | **Pass**: People results with why-chips, directory search, accent-insensitive |
+| Finds a coworker and opens the profile | **Pass** at every tested size, from the feed, the directory or the rail |
+| Chooses a messaging route | **Pass**: Message and "Message on Google Chat" on Google profiles; Message only for people outside Google or when the tool isn't configured |
+| LinkedIn Message: correct recipient, drafts per person, honest "not delivered" note | **Pass** |
+| One configured workplace tool per employer, never a claim of delivery, no auto-forwarding | **Pass**, unchanged |
+| Bad or missing tool configuration | **Pass** (was a crash; QA-23) |
+| Internal content kept out of public flows | **Pass** (QA-01) |
+| Audience eligibility (simulated viewer) | **Pass** (QA-12, 13) |
+| Prototype disclosure | **Partial**: the messaging, hand-off and share flows disclose it. The Inside header no longer does, by owner choice (QA-14). |
+
+---
+
+## 7. Screenshots (current build, in `qa_screenshots/`)
+
+| File | View |
+|---|---|
+| `desktop-1440x900-inside.png` | Inside header and rails |
+| `desktop-1366x768-feed.png` | Feed with the new post cards, rail end and footer clear of the dock |
+| `desktop-1366x768-profile.png` | Profile with Message, Google Chat and Follow |
+| `laptop-1024x768-inside.png` | Two-column layout, no overflow |
+| `tablet-768x1024-inside.png` | Shortcut row in place of the left rail |
+| `mobile-390x844-inside.png`, `mobile-390x844-feed.png` | Phone layout; stacked actions |
+| `mobile-390x844-messaging.png` | Messaging thread with Back, input and Send |
+| `mobile-320x568-inside.png`, `mobile-320x568-composer.png` | Smallest phone: full header, composer |
+
+**Visual reference caveat.** No LinkedIn screenshots were provided. The only reference inspected was LinkedIn's public signed-out company page, which shares tokens (fonts, colors, radius, buttons) but not the signed-in feed layout. The post-card pattern follows LinkedIn's widely known feed structure, not a measured reference, so this is **not a claimed pixel match**. Sending signed-in screenshots would allow a precise comparison.
+
+---
+
+## 8. Remaining limitations
+
+- **Not committed or deployed.** The live site still runs `4ca878a`. `qa_tests/` and `qa_screenshots/` are untracked.
+- **Chrome only, headless.** No Safari, Firefox or real phones. 320 and 390 px were rendered in an exact-size iframe, not with device emulation.
+- **No screen reader.** Names, roles, `inert` and `aria-pressed` were checked in the DOM. Announcements weren't heard.
+- **Reaction types are a demo-data rule** (section 3), not real per-type data.
+- **Single simulated user, in-memory data** (QA-42). A reload resets everything.
+- **Optional findings still open:** QA-19, QA-32, QA-33 and QA-35 to QA-37, plus parts of QA-38 and QA-39.
+
+---
+
+# Historical record: original QA review (build `ac680a6`)
+
+Everything below is the original review, kept for reference. The statuses above replace its verdict, coverage, requirements and fix lists. Line numbers refer to `ac680a6`.
+
+| | |
+|---|---|
 | Commit tested | `ac680a69a1492b157b05af4eaae0cc3e96fc642f` (main, "Open LinkedIn Inside by default instead of Home") |
 | Live site | https://linked-in-inside.vercel.app/ serves a byte-identical `index.html` (checked with `cmp`), so local and live results apply to both |
 | Date | 2026-11-28 |
 | Method | Three parallel QA agents, each with its own test copy, folder and Chrome profile. I reproduced the key findings myself (marked ✔ below). |
 | Product code changed | Not during testing. The top five fixes were made afterwards, in commit `215f44e`. See **Fix status** below. |
 
-Line numbers refer to `index.html` at the commit above.
-
-## Fix status (updated 2026-11-28)
-
-All seven items in section 5 are fixed and live: items 1-5 in commit `215f44e`, item 6 (QA-07, 08, 09) plus QA-10 in `f7b672b`, and item 7 (QA-04, 05, 06) in the layout commit after that. A headless functional test passes all 63 checks. A separate layout probe finds no sideways scroll and every rail link reachable at 17 widths from 500 to 1280 px; the same probe fails on the build before the layout fix. It covers each fix and re-checks the earlier flows: Inside opens by default, the hand-off for Ana, Lars and Fatima, no workplace-tool button for people outside Google, and posting publicly from Home.
-
-| ID | Status | What changed |
-|---|---|---|
-| QA-01 | **Fixed** | The Inside and public composers keep separate drafts. Internal text can no longer prefill a public post. A draft comes back when you reopen the same composer and is cleared once posted. |
-| QA-02 | **Fixed** | Search also matches skills, About and experience. It matches word starts and ignores case and accents. A "People · N" card above the posts shows why each person matched (e.g. "Skills: Kubernetes"). The company directory has its own search box. "Kubernetes" now finds Diego, and "Pricing" finds Ana. |
-| QA-03 | **Fixed** | Topics are tags on real posts, and counts are computed from them (1/2/3/3/2/2). Clicking a topic shows exactly those posts under a "Topic: X" bar with "Clear topic", and resets the filter pills to All Company. |
-| QA-11 | **Fixed** | The Send toast now reads "Prototype: nothing was sent. In the real product, N colleagues would get this post inside Google." |
-| QA-12 | **Fixed** (simulated viewer) | "My Office" and "My Department" posts only reach that office or department. Khush (LA) no longer sees the Tokyo, Berlin, Dublin and Bengaluru office posts, so the feed shows 34 posts. Labels name the scope, e.g. "My Office (Los Angeles)". The Send list only offers people who can already see the post. |
-| QA-13 | **Fixed** | "Selected Employee Groups" shows a picker for the 4 groups, plus help text. It won't post until a group is picked, and the label shows the group. |
-| QA-14 | **Open (owner's decision)** | A prototype note was added under the Inside header, then removed at the owner's request. Sign-in and verification are still simulated, and a reload still resets everything; the only disclosure is the "Concept prototype" footer. |
-| QA-07 | **Fixed** | The feed order is fixed until you change the sort, filter, search or topic. Liking no longer moves posts, so a second click unlikes the same post. Focus stays on the button you pressed. |
-| QA-08 | **Fixed** | Each post remembers whether its comment box is open and any unsent text. Liking, saving or filtering elsewhere no longer closes the box or loses the draft. |
-| QA-09 | **Fixed** | After you post a comment, the thread stays open with the new comment visible, and the input is cleared and focused. Enter posts the comment. This works on Inside and Home. |
-| QA-10 | **Fixed** | "Recent" sorts by post age, newest first. |
-| QA-04 | **Fixed** | At 1000 px and below, the left rail becomes a row of shortcut chips above the page: Saved, Groups and Directory on Inside; Saved, Groups, Events and Newsletters on Home; Preferences and My jobs on Jobs; notification settings. At 860 px and below, the right rail (People to know, topics, events) sits below the feed instead of disappearing, and Inside adds a "Topics & events" chip that jumps to it. |
-| QA-05 | **Fixed** | At narrow widths the nav labels are hidden visually only, so Home, Network, Jobs, Messaging, Notifications and Me keep their accessible names. |
-| QA-06 | **Fixed** | The top-bar search box shrinks instead of pushing the nav off-screen, and nav items are slightly narrower at 1176 px and below. There's no sideways scroll at 1024 px or any other tested width. |
-
-All other findings are still open, including QA-23 and the minor findings in section 2.2. The fixed rows below still describe the original behavior, for the record.
-
----
-
-## 1. Verdict
+### 1. Verdict
 
 **Ready for a classroom demo on a laptop, if one bug is fixed first.**
 
@@ -53,7 +229,7 @@ Present on a screen at least 1100 px wide. Phones, tablets and 1024 px screens h
 
 ---
 
-## 2. Prioritized findings
+### 2. Prioritized findings
 
 **Classes:**
 - **A:** reproducible bug
@@ -67,7 +243,7 @@ Present on a screen at least 1100 px wide. Phones, tablets and 1024 px screens h
 - `a1/` (P-), `a2/` (S-), `a3/` (N-)
 - `me/` holds my own reproductions.
 
-### 2.1 Fix before the presentation
+#### 2.1 Fix before the presentation
 
 | ID | Sev | Class | Feature | Steps | Expected | Actual | Evidence | Code | Suggested fix |
 |---|---|---|---|---|---|---|---|---|---|
@@ -84,7 +260,7 @@ Present on a screen at least 1100 px wide. Phones, tablets and 1024 px screens h
 | **QA-11** · Fixed | Medium | A | Inside "Send" post | Send arrow on a post → tick 2 colleagues → Send. | A prototype disclosure, as in every other simulated flow. | The toast says "Sent to 2 colleagues inside Google." Nothing reaches Messaging and nothing says it's simulated. | `a1/t5`; `a2/t7.js` (P-06, S-05) | l.2033-2037 | Reword to "Prototype: nothing was sent. In the real product, N colleagues would receive this inside Google." |
 | **QA-12** ✔ · Fixed | Medium | A/B | Audience enforcement | As Khush (Los Angeles), view All Company. | "My Office" and "My Department" posts reach only that audience, or the UI says enforcement is simulated. | 6 "My Office" posts are shown to the LA user, including ones from Tokyo, Berlin, Dublin and Bengaluru. No feed, filter, search or share reads `aud`. Sending an LA "My Office" post lists all 15 employees. Labels don't prove enforcement. | `me/p02.html`: `myOfficePostsShownToLA=Tokyo…/Berlin…/Dublin…/Bengaluru…`; `a1/t6` (P-04) | `aud` written l.2073, only displayed l.1650; `passF`/`passQ` l.1572-1585; share list l.1774 | Filter the feed by audience relative to the user, and fix the seed data so "My Office" posts are by LA authors. Or disclose "audience is simulated". |
 
-### 2.2 Other findings
+#### 2.2 Other findings
 
 **Missing MVP behavior (B) and prototype honesty**
 
@@ -153,7 +329,7 @@ Present on a screen at least 1100 px wide. Phones, tablets and 1024 px screens h
 
 ---
 
-## 3. Coverage
+### 3. Coverage
 
 | Area | Result | Notes |
 |---|---|---|
@@ -192,9 +368,9 @@ Present on a screen at least 1100 px wide. Phones, tablets and 1024 px screens h
 
 ---
 
-## 4. Requirements check
+### 4. Requirements check
 
-### Main employee journey
+#### Main employee journey
 
 | Step | Result | Evidence |
 |---|---|---|
@@ -205,7 +381,7 @@ Present on a screen at least 1100 px wide. Phones, tablets and 1024 px screens h
 | Chooses a messaging route | Pass | Both buttons are present and clearly labelled on every Google coworker's profile. |
 | Back and close navigation | Pass, with caveat | Focus returns and search is kept. The directory closes when a profile opens (QA-32). |
 
-### LinkedIn Message route
+#### LinkedIn Message route
 
 | Requirement | Result |
 |---|---|
@@ -216,7 +392,7 @@ Present on a screen at least 1100 px wide. Phones, tablets and 1024 px screens h
 | Dock and Messaging page (list, unread badge, search, new message, back) | Pass (QA-25 minor) |
 | Drafts kept | Fail, minor (QA-24) |
 
-### Workplace-tool route ("Message on Google Chat")
+#### Workplace-tool route ("Message on Google Chat")
 
 | Requirement | Result |
 |---|---|
@@ -235,7 +411,7 @@ Present on a screen at least 1100 px wide. Phones, tablets and 1024 px screens h
 
 ---
 
-## 5. Most important fixes before the presentation
+### 5. Most important fixes before the presentation
 
 1. ✅ *Fixed in `215f44e`.* **QA-01:** stop internal drafts flowing into the public composer. This is the one finding that contradicts the core privacy claim.
 2. ✅ *Fixed.* **QA-02:** let people be found by skills and About text, with a "People" result group in search and a search box in the directory. This makes the main value demonstrable.
@@ -247,7 +423,7 @@ Present on a screen at least 1100 px wide. Phones, tablets and 1024 px screens h
 
 ---
 
-## 6. Test data left behind
+### 6. Test data left behind
 
 - **Live site:** nothing. The app has no storage or backend. On the live site the agents only opened Priya's profile and the Google Chat hand-off dialog and switched pages. No content was created there.
 - **Local test copies:** all `[QA TEST]` posts, comments, messages, shares, likes, saves and votes were made in local copies in headless Chrome, in memory, and are gone. This includes `[QA TEST] ME-01` and `N-leak-1`, which were published to the public feed of a local copy while reproducing QA-01.
@@ -257,7 +433,7 @@ Present on a screen at least 1100 px wide. Phones, tablets and 1024 px screens h
 
 ---
 
-## 7. Limits on what was verified
+### 7. Limits on what was verified
 
 - **Single simulated user.** Audience restrictions (QA-12) were judged from code and seed data, not by viewing as a second employee.
 - **Synthetic events.** Clicks and keys were synthetic in two agents. The third used Chrome DevTools real input events, which gave the Tab, focus trap and double-click results.

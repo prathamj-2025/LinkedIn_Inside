@@ -1,0 +1,14 @@
+-- chatTool:"Teams"
+PASS QA-23 ana profile opens with Message and no broken chat button :: open=true msg=true chat=false
+PASS QA-23 ana LinkedIn Message opens
+PASS QA-23 fatima profile opens with Message and no broken chat button :: open=true msg=true chat=false
+PASS QA-23 fatima LinkedIn Message opens
+PASS QA-23 kofi profile opens with Message and no broken chat button :: open=true msg=true chat=false
+PASS QA-23 kofi LinkedIn Message opens
+-- chatTool missing
+PASS QA-23 ana profile opens with Message and no broken chat button :: open=true msg=true chat=false
+PASS QA-23 ana LinkedIn Message opens
+PASS QA-23 fatima profile opens with Message and no broken chat button :: open=true msg=true chat=false
+PASS QA-23 fatima LinkedIn Message opens
+PASS QA-23 kofi profile opens with Message and no broken chat button :: open=true msg=true chat=false
+PASS QA-23 kofi LinkedIn Message opens

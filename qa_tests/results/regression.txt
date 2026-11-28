@@ -1,0 +1,69 @@
+PASS default route is Inside
+PASS prototype note removed
+PASS other-office posts hidden
+PASS LA office posts visible
+PASS 34 posts visible
+PASS office label
+PASS card has counts row + 4 labelled actions
+PASS long post is clamped with ...more
+PASS ...more expands and takes focus
+PASS expanded post stays expanded after a like
+PASS short post has no ...more
+PASS comment button reports expanded
+PASS like keeps feed order
+PASS like keeps focus
+PASS second click unlikes same post
+PASS comment box stays open
+PASS comment draft kept
+PASS Enter posts comment
+PASS thread stays open after post
+PASS comment input cleared+focused
+PASS new comment visible
+PASS comment toggle closes
+PASS Recent newest first
+PASS Top restored
+PASS topic counts real
+PASS topic returns its posts
+PASS pill reset to All
+PASS topic banner
+PASS topic 0 count matches
+PASS topic 1 count matches
+PASS topic 2 count matches
+PASS topic 3 count matches
+PASS topic 4 count matches
+PASS topic 5 count matches
+PASS topic cleared
+PASS Kubernetes finds people
+PASS why chip skills
+PASS pricing finds Ana
+PASS onboarding people
+PASS show all people
+PASS no-match empty state
+PASS search cleared
+PASS directory search box
+PASS directory filters
+PASS directory no-match
+PASS public composer empty
+PASS public publish disabled
+PASS internal draft restored
+PASS group picker shown
+PASS needs a group
+PASS chip shows group
+PASS group post published
+PASS composer reset
+PASS draft cleared after publish
+PASS share list limited to group
+PASS send toast honest
+PASS office post share limited
+PASS public draft kept
+PASS public published
+PASS home comment via Enter, thread open
+PASS profile ana opens
+PASS chat btn ana
+PASS handoff ana
+PASS profile lars opens
+PASS chat btn lars
+PASS handoff lars
+PASS profile fatima opens
+PASS chat btn fatima
+PASS ext no chat btn

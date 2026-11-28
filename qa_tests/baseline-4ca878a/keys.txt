@@ -1,0 +1,10 @@
+PASS composer opened by keyboard
+FAIL QA-27 real Tab/Shift+Tab (80 presses) never leave the composer :: OUT BUTTON#dkMore. | OUT BUTTON#dkNew. | OUT BUTTON#dockToggle.
+FAIL QA-27 Tab stays in the top dialog when two are stacked :: OUT BUTTON#dkMore. | OUT BUTTON#dkNew. | OUT BUTTON#dockToggle.
+PASS background interactive again after closing
+PASS QA-28 Space on Like keeps focus
+PASS QA-28 Enter on Save keeps focus
+FAIL QA-28 Enter on a poll option keeps focus :: OUT BODY.r-inside
+PASS QA-28 Enter posts comment and keeps focus in the input
+FAIL QA-31 reduced motion: no highlight animation :: animation runs
+PASS QA-31 reduced motion: scroll-behavior auto

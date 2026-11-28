@@ -1,0 +1,25 @@
+PASS QA-17a accent folding finds Ana for 'Sao Paulo' :: people=ana
+PASS QA-17b 'Ana' shows Ana as a person :: posts=5
+PASS QA-17c result count shown :: 5 posts match “Ana”
+INFO QA-17 'payments berlin' posts=1 people=0
+PASS QA-18 feed/top-bar search stay in sync :: kubern||data||true
+PASS QA-34a spaces-only hides clear button
+PASS QA-34b searching yourself returns something :: people=1 posts=0
+PASS QA-34c search-specific empty state
+PASS QA-20 hidden post leaves saved count and saved view :: count 1->0 inSavedView=false
+PASS QA-21 own post with 1 like shows 1 reaction icon :: icons=1
+PASS QA-22 long word wraps :: scrollW=550 clientW=550
+PASS QA-28a focus kept after voting :: DIV.poll
+PASS QA-28b focus kept after Save from post menu :: BUTTON.pmore
+PASS QA-27 Tab stays inside the open dialog :: fwd=true back=true inert=true
+PASS QA-26 route change closes profile and unlocks scroll :: modalOpen=false overflow=
+PASS QA-24 drafts kept per recipient :: diegoStart="" anaPopup="[QA TEST] draft for Ana" anaPage="[QA TEST] draft for Ana"
+PASS QA-25 focus on a visible control after Back :: BUTTON#mNew.ibtn
+PASS QA-29 whole right rail reachable, clear of the dock :: pos=sticky top=-432px railH=1049 vh=681 gapBelowRail=64
+PASS QA-29 rail bottom visible after a short scroll (600px) :: railBottom=617 vh=681
+PASS QA-30a every page has an h1 :: missing=
+PASS QA-30b Messaging has a main landmark
+PASS QA-30c filter pills expose aria-pressed
+PASS QA-30d menu has an accessible name :: Me menu
+PASS QA-30e composer textarea shows focus :: outline=none shadow=rgb(10, 102, 194) 0px 0px 0px 2px inset
+PASS QA-31a reduced motion stops highlight + smooth scroll :: prefers-reduced-motion:reduce){*{transition:none!important;} html{scroll-behavior:auto!important;} .flash{animation:none!important;} .spin{animation-duration:2.

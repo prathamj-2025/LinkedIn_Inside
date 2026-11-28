@@ -42,7 +42,8 @@
   button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;padding:0;text-align:inherit;}
   input,select,textarea{font:inherit;color:inherit;}
   :focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px;}
-  @media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;} html{scroll-behavior:auto!important;} .flash{animation:none!important;} .spin{animation-duration:2.4s;}}
+  .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;margin:-1px;padding:0;border:0;}
   svg{display:block;}
   input[type="search"]::-webkit-search-cancel-button,
   input[type="search"]::-webkit-search-decoration,
@@ -175,16 +176,34 @@
   .pdeg{font-size:12px;line-height:15px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .phl{font-size:12px;line-height:15px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px;}
   .pmeta{font-size:12px;line-height:15px;color:var(--t2);display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:2px;}
+  .pmeta .pin{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;}
   .pmeta svg{display:inline-block;}
   .pmore{width:32px;height:32px;border-radius:50%;color:var(--t2);display:flex;align-items:center;
          justify-content:center;flex-shrink:0;margin:-4px -4px 0 0;}
   .pmore:hover{background:var(--hover);color:var(--t1);}
-  .pbody{padding:12px 12px 8px;font-size:14px;line-height:20px;white-space:pre-line;color:var(--t1);}
-  .pacts{display:flex;align-items:center;gap:2px;height:44px;padding:0 12px;}
-  .act{display:flex;align-items:center;gap:4px;height:36px;padding:4px 8px;border-radius:4px;
-       color:var(--t75);font-size:14px;line-height:18px;font-weight:600;}
+  .pbody{padding:12px 12px 8px;font-size:14px;line-height:20px;white-space:pre-line;color:var(--t1);overflow-wrap:anywhere;}
+  .clist,.cv-m .x,.mth .x,.hmsg,.pabout,.dk-row .s{overflow-wrap:anywhere;}
+  /* Counts row above a divider, then evenly spaced labelled actions (LinkedIn's familiar post pattern). */
+  .psoc{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 12px;padding:8px 0;
+        border-bottom:1px solid var(--line);font-size:12px;line-height:16px;color:var(--t2);min-height:33px;}
+  .psoc .rxwrap{display:flex;align-items:center;gap:4px;}
+  .psoc .rxs{margin-left:0;}
+  .cmct{font-size:12px;line-height:16px;color:var(--t2);margin-left:auto;}
+  .cmct:hover{color:var(--blue);text-decoration:underline;}
+  .pacts{display:flex;align-items:center;gap:2px;min-height:44px;padding:2px 8px;}
+  .act{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:4px 8px;border-radius:4px;
+       color:var(--t75);font-size:14px;line-height:18px;font-weight:600;min-width:0;}
+  .act .lb{white-space:nowrap;}
+  .pbw{position:relative;}
+  .pbody.clamp{max-height:72px;overflow:hidden;padding-bottom:0;margin-bottom:8px;} /* 12px top padding + 3 lines of 20px */
+  .seemore{position:absolute;right:12px;bottom:0;background:var(--card);padding-left:24px;font-size:14px;line-height:20px;color:var(--t2);
+           background:linear-gradient(90deg,rgba(255,255,255,0),var(--card) 20px);}
+  .seemore:hover{color:var(--blue);text-decoration:underline;}
+  .pbody:focus{outline:none;}
+  @media (max-width:480px){
+    .act{flex-direction:column;gap:2px;height:52px;font-size:12px;line-height:14px;padding:4px 2px;}
+  }
   .act:hover{background:var(--hover);color:var(--t1);}
-  .act .n:empty{display:none;}
   .act.on{color:var(--blue);}
   .act.on:hover{color:var(--blue-d);}
   .act.sv.on{color:var(--t1);}
@@ -271,7 +290,8 @@
          justify-content:space-between;gap:12px;}
   .fld{margin-bottom:16px;}
   .fld > label{display:block;font-size:14px;line-height:17.5px;font-weight:600;color:var(--t75);margin-bottom:8px;}
-  #ptext{width:100%;min-height:160px;border:none;font-size:18px;line-height:24px;resize:vertical;outline:none;}
+  #ptext{width:100%;min-height:160px;border:none;font-size:18px;line-height:24px;resize:vertical;outline:none;border-radius:4px;}
+  #ptext:focus-visible{box-shadow:inset 0 0 0 2px var(--blue);}
   #ptext::placeholder{color:var(--t2);}
   #aud{width:100%;height:40px;border:1px solid var(--t2);border-radius:4px;padding:0 12px;
        background:#fff;font-size:14px;}
@@ -476,6 +496,13 @@
     .psec{padding:16px 16px 8px;}
     .toast{left:16px;bottom:16px;max-width:calc(100% - 32px);}
   }
+  /* Smallest phones (320px): tighter header so all seven nav items fit (QA-31). */
+  @media (max-width:360px){
+    .gnav-in{padding:0 8px;gap:4px;}
+    .logo{width:30px;height:30px;font-size:20px;}
+    .gitem{min-width:36px;padding:2px 0 0;}
+    .page{padding-left:8px;padding-right:8px;}
+  }
   /* ---------------- pages outside Inside ---------------- */
   .view[hidden]{display:none;}
   .gdot[hidden]{display:none;}
@@ -658,6 +685,7 @@
   #grpBox label{display:flex;gap:8px;align-items:center;font-size:14px;line-height:20px;cursor:pointer;}
   #grpBox input{width:18px;height:18px;accent-color:var(--green);margin:0;flex-shrink:0;}
   .ppl{margin-bottom:8px;padding-bottom:4px;}
+  .rcount{font-size:12px;line-height:16px;color:var(--t2);margin:0 4px 8px;}
   .pprow{display:flex;gap:12px;padding:10px 16px;width:100%;text-align:left;align-items:flex-start;}
   .pprow:hover{background:var(--hover-soft);}
   .pprow:hover .n{color:var(--blue);text-decoration:underline;}
@@ -730,6 +758,7 @@
 
 <!-- ================= Home (public LinkedIn feed) ================= -->
 <div class="page view" id="v-home" hidden>
+  <h1 class="sr">Home feed</h1>
   <div class="grid">
     <aside class="rail-left">
       <section class="card idcard">
@@ -798,6 +827,7 @@
 
 <!-- ================= My Network ================= -->
 <div class="page view" id="v-network" hidden>
+  <h1 class="sr">My Network</h1>
   <div class="ngrid">
     <aside>
       <section class="card">
@@ -822,6 +852,7 @@
 
 <!-- ================= Jobs ================= -->
 <div class="page view" id="v-jobs" hidden>
+  <h1 class="sr">Jobs</h1>
   <div class="grid">
     <aside class="rail-left">
       <section class="card">
@@ -848,7 +879,7 @@
 
 <!-- ================= Messaging ================= -->
 <div class="page view mpage" id="v-messaging" hidden>
-  <section class="card">
+  <section class="card" role="main">
     <div class="msg" id="msgWrap">
       <div class="mlist">
         <div class="mlh"><h1>Messaging</h1>
@@ -882,6 +913,7 @@
 
 <!-- ================= Notifications ================= -->
 <div class="page view" id="v-notifications" hidden>
+  <h1 class="sr">Notifications</h1>
   <div class="grid">
     <aside class="rail-left">
       <section class="card" style="padding:16px">
@@ -1520,6 +1552,7 @@
               {t:"New Joiners 2024",s:"890 members \u00b7 You are a member"}];
 
   var $=function(s){return document.querySelector(s);};
+  function SMOOTH(){return window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";}
   var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){
     return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});};
 
@@ -1668,14 +1701,16 @@
     return ts.every(function(t){return hit(hay,t);});}
 
   function list(){
+    var key=[st.f,st.q,st.view,st.sort,st.topic].join("|");
     var r=POSTS.filter(function(p){
+      /* A hidden/deleted post keeps its Undo card only in the view where it was hidden (QA-20). */
+      if(p.hid&&!(key===ordKey&&ordIds.indexOf(p.id)>-1)) return false;
       if(!canSee(p,ME)) return false;
       if(st.topic&&(p.topics||[]).indexOf(st.topic)<0) return false;
       return st.view==="saved" ? (p.sv&&passQ(p)) : (passF(p)&&passQ(p));
     });
     /* The order is fixed when the sort, filter, search or topic changes, so liking or
        commenting never moves posts under the cursor (QA-07). New posts go to the top. */
-    var key=[st.f,st.q,st.view,st.sort,st.topic].join("|");
     if(key!==ordKey){ ordKey=key;
       r=r.slice().sort(st.sort==="Top"?function(a,b){return b.rx-a.rx;}:function(a,b){return age(a.t)-age(b.t);});
       ordIds=r.map(function(p){return p.id;});
@@ -1713,6 +1748,14 @@
     '<span class="rx" style="background:#44712e"><svg width="10" height="10" viewBox="0 0 24 24" fill="#fff"><path d="M12 2l2.6 6.4L21 9l-5 4.4L17.5 20 12 16.6 6.5 20 8 13.4 3 9l6.4-.6z"/></svg></span>'+
     '<span class="rx" style="background:#df704d"><svg width="10" height="10" viewBox="0 0 24 24" fill="#fff"><path d="M12 21s-8.5-5.2-8.5-11.2A4.8 4.8 0 0112 6.6a4.8 4.8 0 018.5 3.2C20.5 15.8 12 21 12 21z"/></svg></span></span>';
 
+  /* QA-21: show only reaction types the post has. Seed posts carry no per-type data, so other people's
+     reactions are shown as Like, plus Celebrate from 15 and Love from 40 (demo data); your own like is a Like. */
+  function rxHTML(po){
+    if(!po.rx) return "";
+    var others=po.rx-(po.lk?1:0), parts=RX.replace(/^<span class="rxs" aria-hidden="true">|<\/span>$/g,"").split(/(?=<span class="rx")/);
+    var keep=[true, others>=15, others>=40];
+    return '<span class="rxs" aria-hidden="true">'+parts.filter(function(p,i){return keep[i];}).join("")+'</span>';
+  }
   function pollHTML(po){
     if(!po.poll) return "";
     var total=po.poll.opts.reduce(function(s,o){return s+o.v;},0);
@@ -1727,11 +1770,27 @@
           '<div class="fill" style="width:'+pct+'%"></div>'+
           '<div class="lab"><span>'+esc(o.t)+(po.poll.voted===i?" \u2713":"")+'</span><span>'+pct+'%</span></div></div>';}).join("");
     }
-    return '<div class="poll">'+body+'</div>'+
+    return '<div class="poll"'+(po.poll.voted===null?'':' tabindex="-1" role="group" aria-label="Poll results. You voted for '+esc(po.poll.opts[po.poll.voted].t)+'"')+'>'+body+'</div>'+
       '<div class="pvotes">'+total+' vote'+(total===1?"":"s")+
       (po.poll.voted===null?' \u00b7 select an option to see results':'')+'</div>';
   }
 
+  /* Long posts show three lines and "…more", like the LinkedIn feed; fixClamps() drops it when the text fits. */
+  function bodyHTML(po){
+    var u=cui(po.id), long=!u.more&&(po.b.length>180||/\n/.test(po.b));
+    return '<div class="pbw"><div class="pbody'+(long?' clamp':'')+'" tabindex="-1">'+esc(po.b)+'</div>'+
+      (long?'<button class="seemore" aria-label="See more of this post" aria-expanded="false">…more</button>':'')+'</div>';
+  }
+  function fixClamps(root){
+    if(!root||!root.offsetParent) return;
+    Array.prototype.forEach.call(root.querySelectorAll(".pbody.clamp"),function(b){
+      if(b.scrollHeight<=b.clientHeight+2){ b.classList.remove("clamp"); var s=b.parentNode.querySelector(".seemore"); if(s) s.parentNode.removeChild(s); }});
+  }
+  function socHTML(po){
+    var n=po.cm.length; if(!po.rx&&!n) return "";
+    return '<div class="psoc">'+(po.rx?'<span class="rxwrap">'+rxHTML(po)+'<span class="rxn">'+po.rx+'</span></span>':'<span></span>')+
+      (n?'<button class="cmct" data-a="comment" aria-label="Show '+n+' comment'+(n===1?'':'s')+'">'+n+' comment'+(n===1?'':'s')+'</button>':'')+'</div>';
+  }
   function postHTML(po){
     if(po.hid) return hidHTML(po);
     var a=P[po.a], pub=!!po.pub;
@@ -1746,19 +1805,19 @@
           '<div class="pnrow"><button class="pname opro" data-per="'+a.id+'">'+esc(a.name)+'</button>'+
             '<span class="pdeg">'+DOT+' '+esc(pub?(po.a===ME?"You":degOf(po.a)):a.dept)+'</span></div>'+
           '<div class="phl">'+(pub?esc(headline(a)):esc(a.title)+' · '+esc(a.office))+'</div>'+
-          '<div class="pmeta">'+esc(po.t)+' '+DOT+' '+(pub?globe(12):LOCK+' Internal · '+esc(audLabel(po))+' · '+esc(po.cat))+'</div>'+
+          '<div class="pmeta">'+esc(po.t)+' '+DOT+' '+(pub?globe(12):'<span class="pin">'+LOCK+'Internal ·</span><span>'+esc(audLabel(po))+' · '+esc(po.cat)+'</span>')+'</div>'+
         '</div>'+
         '<button class="pmore" aria-haspopup="menu" aria-expanded="false" aria-label="More options for '+esc(a.name)+'’s post"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>'+
       '</div>'+
-      '<div class="pbody">'+esc(po.b)+'</div>'+
+      bodyHTML(po)+
       pollHTML(po)+
+      socHTML(po)+
       '<div class="pacts">'+
-        '<button class="act'+(po.lk?" on":"")+'" data-a="like" aria-pressed="'+po.lk+'" aria-label="Like, '+po.rx+' reactions">'+
-          (po.lk?IC.likeOn:IC.like)+'<span class="n">'+(po.rx||"")+'</span></button>'+
-        '<button class="act" data-a="comment" aria-label="Comment, '+po.cm.length+' comments">'+IC.cmt+'<span class="n">'+(po.cm.length||"")+'</span></button>'+
-        '<button class="act sv'+(po.sv?" on":"")+'" data-a="save" aria-pressed="'+po.sv+'" aria-label="'+(po.sv?"Saved":"Save")+'" title="'+(po.sv?"Saved":"Save")+'">'+(po.sv?IC.saveOn:IC.save)+'</button>'+
-        '<button class="act" data-a="send" aria-label="Send" title="Send">'+IC.send+'</button>'+
-        (po.rx?RX:'')+
+        '<button class="act'+(po.lk?" on":"")+'" data-a="like" aria-pressed="'+po.lk+'" aria-label="Like. '+po.rx+' reaction'+(po.rx===1?'':'s')+'">'+
+          (po.lk?IC.likeOn:IC.like)+'<span class="lb">Like</span></button>'+
+        '<button class="act" data-a="comment" aria-expanded="'+cui(po.id).open+'" aria-label="Comment. '+po.cm.length+' comment'+(po.cm.length===1?'':'s')+'">'+IC.cmt+'<span class="lb">Comment</span></button>'+
+        '<button class="act sv'+(po.sv?" on":"")+'" data-a="save" aria-pressed="'+po.sv+'">'+(po.sv?IC.saveOn:IC.save)+'<span class="lb">'+(po.sv?"Saved":"Save")+'</span></button>'+
+        '<button class="act" data-a="send">'+IC.send+'<span class="lb">Send</span></button>'+
       '</div>'+
       '<div class="cwrap"'+(cui(po.id).open?'':' hidden')+'><div class="cform">'+av(P[ME],"s40")+
         '<input type="text" placeholder="Add a comment…" aria-label="Add a comment" value="'+esc(cui(po.id).d)+'" />'+
@@ -1773,7 +1832,7 @@
     return '<section class="card ppl" aria-label="People matching your search"><div class="sech"><div><h2>People \u00b7 '+n+'</h2>'+
       '<div class="sm">Google employees whose profile matches \u201c'+esc(st.q)+'\u201d</div></div></div>'+
       show.map(function(x){var p=P[x.id];
-        return '<button class="pprow opro" data-per="'+x.id+'">'+av(p)+'<span class="txt"><span class="n">'+esc(p.name)+'</span>'+
+        return '<button class="pprow opro" data-per="'+x.id+'">'+av(p)+'<span class="txt"><span class="n">'+esc(p.name)+(x.id===ME?' <span style="font-weight:400;color:var(--t2)">(you)</span>':'')+'</span>'+
           '<span class="s">'+esc(p.title)+' \u00b7 '+esc(p.dept)+' \u00b7 '+esc(p.office)+'</span>'+whyHTML(x.m)+'</span></button>';}).join("")+
       (n>3?'<div class="rfoot"><button class="jallp">'+(st.allPeople?"Show fewer people":"Show all "+n+" people")+'</button></div>':'')+'</section>';
   }
@@ -1781,16 +1840,18 @@
     if(st.q!==lastQ){ lastQ=st.q; st.allPeople=false; }
     var L=list(), h="", q=st.q;
     if(st.topic) h+='<section class="card fbar"><h2>Topic: '+esc(st.topic)+'</h2><button class="b-gray b-sm" id="topicClear">Clear topic</button></section>';
-    var ppl=(q&&st.view!=="saved")?findPeople(q):[];
+    var ppl=(q&&st.view!=="saved")?findPeople(q,true):[];
     if(ppl.length) h+=peopleHTML(ppl);
+    var nPosts=L.filter(function(p){return !p.hid;}).length;
+    if(q&&nPosts) h+='<div class="rcount">'+nPosts+' post'+(nPosts===1?'':'s')+' match \u201c'+esc(q)+'\u201d</div>';
     h+= L.length ? L.map(postHTML).join("") :
       '<div class="card empty"><h3>'+(st.view!=="saved"&&q?(ppl.length?"No posts match \u201c"+esc(q)+"\u201d":"No people or posts match \u201c"+esc(q)+"\u201d"):"Nothing here yet")+'</h3><p>'+
       (st.view==="saved"?"Save a post from the feed and it will collect here."
         :q?(ppl.length?"The people above match your search. Open a profile, or try a different word."
                        :"Try a skill, team, office or name, or clear the search.")
         :"No posts match this filter. Try another filter, or share the first update.")+'</p></div>';
-    $("#feed").innerHTML=h;
-    $("#savedCt").textContent=POSTS.filter(function(p){return p.sv;}).length;
+    $("#feed").innerHTML=h; fixClamps($("#feed"));
+    $("#savedCt").textContent=POSTS.filter(function(p){return p.sv&&!p.hid&&canSee(p,ME);}).length;
     $("#lkSaved").classList.toggle("on",st.view==="saved");
     renderHome();
   }
@@ -1811,9 +1872,19 @@
 
   /* modals can stack (profile -> company-chat handoff); each remembers where focus came from */
   var mstack=[];
+  /* Everything behind an open dialog is inert, and Tab wraps inside it (QA-27). */
+  function syncInert(){
+    Array.prototype.forEach.call(document.body.children,function(el){
+      if(el.classList.contains("scrim")||el.id==="menu"||el.classList.contains("toast")||el.tagName==="SCRIPT") return;
+      el.inert=mstack.length>0;});
+    mstack.forEach(function(m,i){ $("#"+m.id).inert=(i<mstack.length-1); });
+  }
+  function focusables(root){return Array.prototype.filter.call(root.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])'),
+    function(e){return !e.disabled&&e.offsetParent!==null&&!e.closest("[inert]");});}
+  function closeAllM(){ mstack.forEach(function(m){$("#"+m.id).hidden=true;}); mstack=[]; document.body.style.overflow=""; syncInert(); }
   function openM(id){
     if($("#"+id).hidden) mstack.push({id:id,f:document.activeElement});
-    $("#"+id).hidden=false; document.body.style.overflow="hidden";
+    $("#"+id).hidden=false; document.body.style.overflow="hidden"; syncInert();
     var f=$("#"+id).querySelector("button,textarea,input,select"); if(f)f.focus();}
   function closeM(id){
     if($("#"+id).hidden) return;
@@ -1821,6 +1892,7 @@
     var i=-1; mstack.forEach(function(m,k){if(m.id===id)i=k;});
     var ent= i>=0 ? mstack.splice(i,1)[0] : null;
     if(!mstack.length) document.body.style.overflow="";
+    syncInert();
     if(ent&&ent.f&&ent.f.focus&&document.body.contains(ent.f)) ent.f.focus();}
 
   document.addEventListener("click",function(e){
@@ -1830,6 +1902,13 @@
     s.addEventListener("mousedown",function(e){if(e.target===s)closeM(s.id);});
   });
   document.addEventListener("keydown",function(e){
+    if(e.key==="Tab"&&mstack.length&&menuEl.hidden){
+      var f=focusables($("#"+mstack[mstack.length-1].id)); if(!f.length) return;
+      var i=f.indexOf(document.activeElement);
+      if(e.shiftKey&&i<=0){ e.preventDefault(); f[f.length-1].focus(); }
+      else if(!e.shiftKey&&(i===-1||i===f.length-1)){ e.preventDefault(); f[0].focus(); }
+      return;
+    }
     if(e.key!=="Escape") return;
     if(!menuEl.hidden){ closeMenu(true); return; }
     if(mstack.length){ closeM(mstack[mstack.length-1].id); return; }
@@ -1940,10 +2019,12 @@
   });
 
   var fs=$("#fs");
-  fs.addEventListener("input",function(){st.q=this.value.trim();$("#fclear").hidden=!this.value;render();});
-  $("#fclear").addEventListener("click",function(){fs.value="";st.q="";this.hidden=true;render();fs.focus();});
+  /* One query drives both boxes on Inside (QA-18); the clear button needs real text (QA-34). */
+  function setQuery(v){ fs.value=v; if(cur==="inside") $("#gs").value=v; st.q=v.trim(); $("#fclear").hidden=!st.q; render(); }
+  fs.addEventListener("input",function(){setQuery(this.value);});
+  $("#fclear").addEventListener("click",function(){setQuery("");fs.focus();});
   $("#gs").addEventListener("input",function(){
-    if(cur==="inside"){ fs.value=this.value;st.q=this.value.trim();$("#fclear").hidden=!this.value;render(); return; }
+    if(cur==="inside"){ setQuery(this.value); return; }
     hq=this.value.trim(); if(cur!=="home") go("home"); else renderHome();});
 
   $("#sortBtn").addEventListener("click",function(){
@@ -1979,7 +2060,8 @@
     teams:{name:"Microsoft Teams",label:"Teams",icon:function(s){return '<svg class="tool" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="4" fill="#5b5fc7"/><path d="M7 8h10v2.4h-3.8V17h-2.4v-6.6H7z" fill="#fff"/></svg>';}},
     slack:{name:"Slack",label:"Slack",icon:function(s){return '<svg class="tool" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" aria-hidden="true"><rect x="7.5" y="2.5" width="3.4" height="12" rx="1.7" fill="#36c5f0"/><rect x="13.1" y="9.5" width="3.4" height="12" rx="1.7" fill="#2eb67d"/><rect x="2.5" y="13.1" width="12" height="3.4" rx="1.7" fill="#e01e5a"/><rect x="9.5" y="7.5" width="12" height="3.4" rx="1.7" fill="#ecb22e"/></svg>';}}
   };
-  function TOOL(){return TOOLS[COMPANY.chatTool];}
+  /* An unknown or missing chatTool hides the workplace button; LinkedIn Message keeps working (QA-23). */
+  function TOOL(){return Object.prototype.hasOwnProperty.call(TOOLS,COMPANY.chatTool)?TOOLS[COMPANY.chatTool]:null;}
 
   /* Demo data for the failure paths (mock only):
      - no work-chat account linked  -> unavailable state
@@ -1994,6 +2076,8 @@
 
   function contactHTML(p){
     var t=TOOL(), un=!!CHAT_UNMAPPED[p.id], fn=esc(firstName(p));
+    if(!t) return '<div class="pbtns"><button class="b-pri jmsg" data-per="'+p.id+'" aria-label="Message '+esc(p.name)+' on LinkedIn">Message</button>'+
+      folBtn(p.id,"b-out")+'</div>';
     return '<div class="pbtns">'+
         '<button class="b-pri jmsg" data-per="'+p.id+'" aria-label="Message '+esc(p.name)+' on LinkedIn">Message</button>'+
         '<button class="b-chat jchat" data-per="'+p.id+'"'+(un?' aria-disabled="true"':'')+
@@ -2010,7 +2094,7 @@
   /* ---------- company-chat hand-off (prototype simulation) ---------- */
   var hand={id:null,tries:0,timer:null,state:null};
   function openHandoff(id){
-    if(!P[id]) return;
+    if(!P[id]||!TOOL()) return;
     hand.id=id; hand.tries=0; clearTimeout(hand.timer);
     renderHand(CHAT_UNMAPPED[id]?"unavailable":"confirm");
     openM("chatModal"); focusHand();
@@ -2060,7 +2144,7 @@
   }
 
   /* ---------- LinkedIn Messaging conversation window (prototype: stays in this tab) ---------- */
-  var THREADS={}, cv={id:null,opener:null};
+  var THREADS={}, cv={id:null,opener:null}, MDRAFT={};  /* unsent text per recipient (QA-24) */
   function nowTime(){return new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});}
   function openConvo(id){
     var p=P[id]; if(!p||id===ME) return;
@@ -2068,7 +2152,7 @@
     $("#cvAv").innerHTML=av(p,"s32"); $("#cvName").textContent=p.name; $("#cvRole").textContent=p.ext?headline(p):p.title;
     delete UNREAD[id]; msgBadge(); renderDock();
     $("#cvWho").setAttribute("data-per",id); $("#cvWho").setAttribute("aria-label","View "+p.name+"’s profile");
-    $("#cvText").value=""; $("#cvSend").disabled=true;
+    $("#cvText").value=MDRAFT[id]||""; $("#cvSend").disabled=!$("#cvText").value.trim();
     var c=$("#convo"); c.classList.remove("min"); $("#cvMin").style.transform=""; $("#cvMin").setAttribute("aria-label","Minimize conversation");
     renderConvo(); c.hidden=false; $("#cvText").focus();
   }
@@ -2077,7 +2161,7 @@
   }
   function sendConvo(){
     var x=$("#cvText").value.trim(); if(!x||!cv.id) return;
-    THREADS[cv.id].push({by:ME,x:x,t:nowTime(),d:"Today"}); bump(cv.id);
+    THREADS[cv.id].push({by:ME,x:x,t:nowTime(),d:"Today"}); bump(cv.id); delete MDRAFT[cv.id];
     $("#cvText").value=""; $("#cvSend").disabled=true; renderConvo(); renderDock(); $("#cvText").focus();
   }
   function closeConvo(){
@@ -2092,7 +2176,7 @@
       return '<button class="dk-row'+(u?" un":"")+'" data-per="'+id+'" aria-label="'+esc(p.name)+(u?", unread":"")+'">'+av(p,"s40")+'<span><span class="n">'+esc(p.name)+'</span>'+
         '<span class="s">'+esc(snip(id))+'</span></span>'+(u?'<i class="udot"></i>':'')+'</button>';}).join("");
   }
-  $("#cvText").addEventListener("input",function(){$("#cvSend").disabled=!this.value.trim();});
+  $("#cvText").addEventListener("input",function(){$("#cvSend").disabled=!this.value.trim(); if(cv.id) MDRAFT[cv.id]=this.value;});
   $("#cvText").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendConvo();}});
   $("#cvSend").addEventListener("click",sendConvo);
   $("#cvClose").addEventListener("click",closeConvo);
@@ -2116,7 +2200,7 @@
     if(tp){ st.topic=tp.getAttribute("data-t"); st.view="feed"; st.f="all"; st.q=""; fs.value=""; $("#gs").value="";
       $("#fclear").hidden=true;
       Array.prototype.forEach.call($("#pills").querySelectorAll(".pill"),function(p,i){p.classList.toggle("on",i===0);});
-      render(); window.scrollTo({top:0,behavior:"smooth"}); var tc=$("#topicClear"); if(tc) tc.focus(); return; }
+      render(); window.scrollTo({top:0,behavior:SMOOTH()}); var tc=$("#topicClear"); if(tc) tc.focus(); return; }
     if(e.target.closest("#topicClear")){ st.topic=null; render();
       var back=document.querySelector('.jtop'); if(back) back.focus(); return; }
     if(e.target.closest(".jallp")){ st.allPeople=!st.allPeople; render(); var ap=$(".jallp"); if(ap) ap.focus(); return; }
@@ -2132,7 +2216,10 @@
     var fo=e.target.closest(".jfol");
     if(fo){ toggleFollow(fo.getAttribute("data-fol")); return; }
 
-    var ac=e.target.closest(".act");
+    var smb=e.target.closest(".seemore");
+    if(smb){ var sa=smb.closest("[data-p]"); cui(sa.getAttribute("data-p")).more=true;
+      var pb=sa.querySelector(".pbody"); pb.classList.remove("clamp"); smb.parentNode.removeChild(smb); pb.focus(); return; }
+    var ac=e.target.closest(".act,.cmct");
     if(ac){
       var art=ac.closest("[data-p]");
       var po=findPost(art.getAttribute("data-p"));
@@ -2143,6 +2230,7 @@
       else if(k==="save"){ toggleSave(po); refocus(box,po.id,'[data-a="save"]'); }
       else if(k==="send"){ openShare(po); }
       else { var u=cui(po.id), w=art.querySelector(".cwrap"); u.open=!u.open; w.hidden=!u.open;
+             Array.prototype.forEach.call(art.querySelectorAll('[data-a="comment"]'),function(b){b.setAttribute("aria-expanded",u.open);});
              if(u.open) w.querySelector("input").focus(); }
       return;
     }
@@ -2153,8 +2241,8 @@
       var vp=findPost(va.getAttribute("data-p"));
       if(vp&&vp.poll&&vp.poll.voted===null){
         var vi=parseInt(vt.getAttribute("data-i"),10);
-        vp.poll.voted=vi; vp.poll.opts[vi].v+=1;
-        render(); toast(vp.pub?"Vote recorded.":"Vote recorded. Only Google employees can see this poll.");
+        vp.poll.voted=vi; vp.poll.opts[vi].v+=1; var vbox=va.closest("[id]").id;
+        render(); renderHome(); refocus(vbox,vp.id,".poll"); toast(vp.pub?"Vote recorded.":"Vote recorded. Only Google employees can see this poll.");
       }
       return;
     }
@@ -2232,7 +2320,7 @@
     if(compMode==="public"){
       PUB.unshift({id:"h"+Date.now(),a:ME,t:"Just now",pub:true,b:v,rx:0,cm:[],lk:false,sv:false,poll:null});
       closeM("compModal"); txt.value=""; drafts.public=""; $("#cct").textContent="0 characters"; this.disabled=true;
-      hv="feed"; hq=""; $("#gs").value=""; renderHome(); window.scrollTo({top:0,behavior:"smooth"});
+      hv="feed"; hq=""; $("#gs").value=""; renderHome(); window.scrollTo({top:0,behavior:SMOOTH()});
       toast("Post shared to your LinkedIn feed."); return;
     }
     var poll=null;
@@ -2261,7 +2349,7 @@
     fs.value=""; $("#gs").value=""; $("#fclear").hidden=true;
     Array.prototype.forEach.call($("#pills").querySelectorAll(".pill"),function(p,i){
       p.classList.toggle("on",i===0);});
-    render(); window.scrollTo({top:0,behavior:"smooth"});
+    render(); window.scrollTo({top:0,behavior:SMOOTH()});
     toast("Published to Google. Not visible outside the company.");
   });
 
@@ -2337,17 +2425,18 @@
   var hv="feed", hq="";
   function renderHome(){
     var L=PUB.filter(function(po){
-      if(hv==="saved"&&!po.sv) return false;
+      if(hv==="saved"&&(!po.sv||po.hid)) return false;
       if(hv==="mine"&&po.a!==ME) return false;
       if(!hq) return true; var a=P[po.a];
       return [po.b,a.name,headline(a)].join(" ").toLowerCase().indexOf(hq.toLowerCase())!==-1;});
     $("#hBar").innerHTML=(hv!=="feed"||hq)?'<section class="card fbar"><h2>'+
       (hv==="saved"?"Saved posts":hv==="mine"?"Your posts and activity":"Posts matching “"+esc(hq)+"”")+
       '</h2><button class="b-gray b-sm" id="hBack">Back to feed</button></section>':"";
+    setTimeout(function(){fixClamps($("#homeFeed"));},0);
     $("#homeFeed").innerHTML=L.length?L.map(postHTML).join(""):
       '<div class="card empty"><h3>Nothing here yet</h3><p>'+(hv==="saved"?"Save a post from your feed and it will collect here."
         :hq?"No posts match your search. Try a different word.":"No posts to show.")+'</p></div>';
-    $("#hSavedCt").textContent=PUB.filter(function(p){return p.sv;}).length;
+    $("#hSavedCt").textContent=PUB.filter(function(p){return p.sv&&!p.hid;}).length;
     $("#hkSaved").classList.toggle("on",hv==="saved");
   }
   function renderAdd(){
@@ -2524,23 +2613,23 @@
   function selectThread(id,noFocus){
     if(!P[id]||id===ME) return;
     mSel=id; THREADS[id]=THREADS[id]||[]; delete UNREAD[id];
-    $("#mText").value=""; $("#mSend").disabled=true;
+    $("#mText").value=MDRAFT[id]||""; $("#mSend").disabled=!$("#mText").value.trim();
     renderMsgList(); renderMsgThread(); msgBadge(); renderDock();
     if(!noFocus) $("#mText").focus();
   }
   function sendPage(){
     var x=$("#mText").value.trim(); if(!x||!mSel) return;
-    THREADS[mSel].push({by:ME,x:x,t:nowTime(),d:"Today"}); bump(mSel);
+    THREADS[mSel].push({by:ME,x:x,t:nowTime(),d:"Today"}); bump(mSel); delete MDRAFT[mSel];
     $("#mText").value=""; $("#mSend").disabled=true;
     renderMsgList(); renderMsgThread(); renderDock(); $("#mText").focus();
   }
   function startMsg(id){ if(cur==="messaging") selectThread(id); else openConvo(id); }
-  $("#mText").addEventListener("input",function(){$("#mSend").disabled=!this.value.trim();});
+  $("#mText").addEventListener("input",function(){$("#mSend").disabled=!this.value.trim(); if(mSel) MDRAFT[mSel]=this.value;});
   $("#mText").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendPage();}});
   $("#mSend").addEventListener("click",sendPage);
   $("#msq").addEventListener("input",renderMsgList);
   $("#mBack").addEventListener("click",function(){var was=mSel; mSel=null; renderMsgList(); renderMsgThread();
-    var r=was&&document.querySelector('[data-mt="'+was+'"]'); if(r) r.focus();});
+    var r=was&&document.querySelector('[data-mt="'+was+'"]'); (r||$("#mNew")).focus();});
   $("#mNew").addEventListener("click",openNewMsg);
 
   /* ---------- Notifications ---------- */
@@ -2594,6 +2683,7 @@
       h+= it.view ? '<button class="b-out b-sm mvp" role="menuitem" data-mi="'+i+'">'+esc(it.t)+'</button>'
         : '<button class="mi" role="menuitem" data-mi="'+i+'"><span>'+esc(it.t)+(it.s?'<small>'+esc(it.s)+'</small>':'')+'</span></button>';});
     menuEl.innerHTML=h; menuEl.hidden=false; menu.anchor=anchor; anchor.setAttribute("aria-expanded","true");
+    menuEl.setAttribute("aria-label",anchor.getAttribute("aria-label")||(anchor.textContent.replace(/\s+/g," ").trim()+" menu"));
     var r=anchor.getBoundingClientRect(), w=menuEl.offsetWidth, ht=menuEl.offsetHeight;
     var left=Math.min(Math.max(8,r.right-w),window.innerWidth-w-8), top=r.bottom+4;
     if(top+ht>window.innerHeight-8&&r.top-ht-4>8) top=r.top-ht-4;
@@ -2654,11 +2744,13 @@
     render();
   }
   function postMenu(btn,po){
+    var box=btn.closest("[id]").id;
+    function back(){ refocus(box,po.id,".pmore")||refocus(box,po.id,".jundo"); }  /* QA-28 */
     var mine=(po.a===ME), a=P[po.a], items=[
-      {t:po.sv?"Unsave":"Save",s:po.sv?"Remove from your saved items":(po.pub?"Save for later":"Save to your internal saves"),fn:function(){toggleSave(po);}}];
-    if(mine) items.push({t:"Delete post",s:"Remove it from the feed",fn:function(){po.hid="deleted"; render();}});
+      {t:po.sv?"Unsave":"Save",s:po.sv?"Remove from your saved items":(po.pub?"Save for later":"Save to your internal saves"),fn:function(){toggleSave(po); back();}}];
+    if(mine) items.push({t:"Delete post",s:"Remove it from the feed",fn:function(){po.hid="deleted"; render(); back();}});
     else {
-      items.push({t:po.pub?"Not interested":"Hide this post",s:"See fewer posts like this",fn:function(){po.hid="hidden"; render();}});
+      items.push({t:po.pub?"Not interested":"Hide this post",s:"See fewer posts like this",fn:function(){po.hid="hidden"; render(); back();}});
       if(po.pub) items.push({t:(FOLLOW[po.a]?"Unfollow ":"Follow ")+a.name,fn:function(){toggleFollow(po.a);}});
       items.push({t:"Report post",s:po.pub?"":"Goes to Google’s LinkedIn Inside admins",
         fn:function(){toast("Thanks for flagging this. Reports aren’t sent in this prototype.");}});
@@ -2680,7 +2772,7 @@
   function go(r){ if(location.hash.slice(1)===r) route(); else location.hash=r; }
   function route(){
     var r=location.hash.replace(/^#\/?/,""); if(VIEWS.indexOf(r)<0) r="inside";
-    cur=r; closeMenu(false);
+    cur=r; closeMenu(false); if(mstack.length) closeAllM();  /* QA-26 */
     VIEWS.forEach(function(v){$("#v-"+v).hidden=(v!==r);});
     each(".gitem[data-nav]",function(b){var on=NAVR[b.getAttribute("data-nav")]===r;
       b.classList.toggle("sel",on); if(on) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");});
@@ -2693,7 +2785,7 @@
     if(r==="messaging"){ if(!$("#convo").hidden) closeConvo(); renderMsgList(); renderMsgThread(); }
     if(r==="notifications"){ $("#notifDot").hidden=true; renderNotifs(); }
     if(r==="inside") render();
-    window.scrollTo(0,0);
+    window.scrollTo(0,0); fitRails(); fixClamps($("#feed")); fixClamps($("#homeFeed"));
     if(pendPost&&r==="home"){
       var pp=pendPost; pendPost=null; hv="feed"; hq=""; $("#gs").value=""; renderHome();
       var el=document.querySelector('#homeFeed [data-p="'+pp.id+'"]');
@@ -2705,6 +2797,24 @@
     }
   }
   window.addEventListener("hashchange",route);
+
+  /* Toggle buttons expose their state: pills and the Saved rail links mirror their "on" class (QA-30). */
+  function syncPressed(el){ if(el.matches&&el.matches(".pill,#lkSaved,#hkSaved")) el.setAttribute("aria-pressed",el.classList.contains("on")?"true":"false"); }
+  each(".pill,#lkSaved,#hkSaved",syncPressed);
+  new MutationObserver(function(ms){ms.forEach(function(m){syncPressed(m.target);});})
+    .observe(document.body,{subtree:true,attributes:true,attributeFilter:["class"]});
+  new MutationObserver(function(ms){ms.forEach(function(m){Array.prototype.forEach.call(m.addedNodes,function(n){
+      if(n.querySelectorAll){ syncPressed(n); Array.prototype.forEach.call(n.querySelectorAll(".pill"),syncPressed); }});});})
+    .observe(document.body,{subtree:true,childList:true});
+
+  /* QA-29: a sticky rail taller than the window sticks by its bottom edge, so every card scrolls
+     into view with the page and its end stays clear of the Messaging dock. */
+  function fitRails(){
+    each(".grid > .rail-left, .grid > .rail-right",function(el){
+      if(!el.offsetHeight||getComputedStyle(el).position!=="sticky"){ el.style.top=""; return; }
+      el.style.top=Math.min(76,window.innerHeight-el.offsetHeight-64)+"px"; });
+  }
+  window.addEventListener("resize",fitRails);
 
   document.addEventListener("click",function(e){
     var nv=e.target.closest("[data-nav]");

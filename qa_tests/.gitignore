@@ -1,0 +1,4 @@
+# Files the test scripts generate when run
+chprof*/
+*.html
+fs_raw.png

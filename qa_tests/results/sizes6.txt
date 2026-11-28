@@ -1,0 +1,99 @@
+PASS 320x568 no sideways scroll on any page
+PASS 320x568 nav buttons named and on screen
+PASS 320x568 company directory entry visible
+PASS 320x568 directory dialog fits the width
+PASS 320x568 directory search usable
+PASS 320x568 Topics & events shortcut visible
+PASS 320x568 shortcut lands on topics
+PASS 320x568 rail link #lkSaved visible
+PASS 320x568 rail link #lkGroups visible
+PASS 320x568 rail link #lkDir visible
+PASS 320x568 composer fits the width
+PASS 320x568 composer Post button reachable
+PASS 320x568 profile Message button reachable
+PASS 320x568 profile Google Chat button reachable
+PASS 320x568 message pop-up input and Send on screen
+PASS 320x568 Messaging page input and Send on screen
+PASS 320x568 Messaging Back visible on narrow screens
+PASS 320x568 Back leaves focus on a visible control
+PASS 390x844 no sideways scroll on any page
+PASS 390x844 nav buttons named and on screen
+PASS 390x844 company directory entry visible
+PASS 390x844 directory dialog fits the width
+PASS 390x844 directory search usable
+PASS 390x844 Topics & events shortcut visible
+PASS 390x844 shortcut lands on topics
+PASS 390x844 rail link #lkSaved visible
+PASS 390x844 rail link #lkGroups visible
+PASS 390x844 rail link #lkDir visible
+PASS 390x844 composer fits the width
+PASS 390x844 composer Post button reachable
+PASS 390x844 profile Message button reachable
+PASS 390x844 profile Google Chat button reachable
+PASS 390x844 message pop-up input and Send on screen
+PASS 390x844 Messaging page input and Send on screen
+PASS 390x844 Messaging Back visible on narrow screens
+PASS 390x844 Back leaves focus on a visible control
+PASS 768x1024 no sideways scroll on any page
+PASS 768x1024 nav buttons named and on screen
+PASS 768x1024 company directory entry visible
+PASS 768x1024 directory dialog fits the width
+PASS 768x1024 directory search usable
+PASS 768x1024 Topics & events shortcut visible
+PASS 768x1024 shortcut lands on topics
+PASS 768x1024 rail link #lkSaved visible
+PASS 768x1024 rail link #lkGroups visible
+PASS 768x1024 rail link #lkDir visible
+PASS 768x1024 composer fits the width
+PASS 768x1024 composer Post button reachable
+PASS 768x1024 profile Message button reachable
+PASS 768x1024 profile Google Chat button reachable
+PASS 768x1024 message pop-up input and Send on screen
+PASS 768x1024 Messaging page input and Send on screen
+PASS 768x1024 Messaging Back visible on narrow screens
+PASS 768x1024 Back leaves focus on a visible control
+PASS 1024x768 no sideways scroll on any page
+PASS 1024x768 nav buttons named and on screen
+PASS 1024x768 company directory entry visible
+PASS 1024x768 directory dialog fits the width
+PASS 1024x768 directory search usable
+PASS 1024x768 right rail fully reachable, clear of dock
+PASS 1024x768 rail link #lkSaved visible
+PASS 1024x768 rail link #lkGroups visible
+PASS 1024x768 rail link #lkDir visible
+PASS 1024x768 composer fits the width
+PASS 1024x768 composer Post button reachable
+PASS 1024x768 profile Message button reachable
+PASS 1024x768 profile Google Chat button reachable
+PASS 1024x768 message pop-up input and Send on screen
+PASS 1024x768 Messaging page input and Send on screen
+PASS 1366x768 no sideways scroll on any page
+PASS 1366x768 nav buttons named and on screen
+PASS 1366x768 company directory entry visible
+PASS 1366x768 directory dialog fits the width
+PASS 1366x768 directory search usable
+PASS 1366x768 right rail fully reachable, clear of dock
+PASS 1366x768 rail link #lkSaved visible
+PASS 1366x768 rail link #lkGroups visible
+PASS 1366x768 rail link #lkDir visible
+PASS 1366x768 composer fits the width
+PASS 1366x768 composer Post button reachable
+PASS 1366x768 profile Message button reachable
+PASS 1366x768 profile Google Chat button reachable
+PASS 1366x768 message pop-up input and Send on screen
+PASS 1366x768 Messaging page input and Send on screen
+PASS 1440x900 no sideways scroll on any page
+PASS 1440x900 nav buttons named and on screen
+PASS 1440x900 company directory entry visible
+PASS 1440x900 directory dialog fits the width
+PASS 1440x900 directory search usable
+PASS 1440x900 right rail fully reachable, clear of dock
+PASS 1440x900 rail link #lkSaved visible
+PASS 1440x900 rail link #lkGroups visible
+PASS 1440x900 rail link #lkDir visible
+PASS 1440x900 composer fits the width
+PASS 1440x900 composer Post button reachable
+PASS 1440x900 profile Message button reachable
+PASS 1440x900 profile Google Chat button reachable
+PASS 1440x900 message pop-up input and Send on screen
+PASS 1440x900 Messaging page input and Send on screen

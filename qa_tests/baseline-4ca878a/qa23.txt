@@ -1,0 +1,6 @@
+FAIL QA-23 ana profile opens with Message and no broken chat button :: open=false msg=false chat=false
+FAIL QA-23 fatima profile opens with Message and no broken chat button :: open=false msg=false chat=false
+PASS QA-23 kofi profile opens with Message and no broken chat button :: open=true msg=true chat=false
+PASS QA-23 kofi LinkedIn Message opens
+FAIL jserror :: Uncaught TypeError: Cannot read properties of undefined (reading 'name') @2001
+FAIL jserror :: Uncaught TypeError: Cannot read properties of undefined (reading 'name') @2001
