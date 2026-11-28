@@ -56,13 +56,13 @@
   .logo{width:34px;height:34px;border-radius:4px;background:var(--blue);color:#fff;
         display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px;
         letter-spacing:-1px;flex-shrink:0;font-family:Helvetica,Arial,sans-serif;padding:4px 0 0 1px;}
-  .gsearch{position:relative;width:280px;flex-shrink:0;}
+  .gsearch{position:relative;flex:0 1 280px;min-width:120px;}
   .gsearch input{width:100%;height:34px;border:1px solid var(--line-strong);border-radius:999px;
                  background:#fff;padding:0 16px 0 40px;font-size:14px;}
   .gsearch input::placeholder{color:var(--t2);}
   .gsearch input:focus{outline:none;border-color:var(--t1);box-shadow:inset 0 0 0 1px var(--t1);}
   .gsearch .mag{position:absolute;left:14px;top:9px;color:var(--t1);}
-  .gnav-right{display:flex;align-items:center;margin-left:auto;height:52px;}
+  .gnav-right{display:flex;align-items:center;margin-left:auto;height:52px;flex-shrink:0;}
   .gitem{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
          min-width:80px;height:52px;color:var(--t2);font-size:12px;line-height:15px;
          border-bottom:2px solid transparent;position:relative;padding:2px 4px 0;}
@@ -105,6 +105,7 @@
   .rlink:hover{background:var(--hover-soft);}
   .rlink.on{color:var(--green);background:var(--green-tint);}
   .rlink .ct{margin-left:auto;font-size:12px;color:var(--blue);font-weight:600;}
+  .rlink.narrow{display:none;}
 
   /* ---------------- company header ---------------- */
   .chead .cover{height:84px;background:linear-gradient(100deg,#8aa0a8 0 42%,#c3d0d5 42% 62%,#a9b9bf 62%);}
@@ -433,21 +434,30 @@
   .dock-b.has{padding:4px 0;max-height:320px;overflow-y:auto;}
 
   @media (max-width:1176px){ .page{padding-left:24px;padding-right:24px;} .gnav-in{padding:0 24px;}
-    .grid{grid-template-columns:216px minmax(0,1fr) 300px;} }
+    .grid{grid-template-columns:216px minmax(0,1fr) 300px;} .gitem{min-width:68px;} }
   @media (max-width:1000px){
     .grid{grid-template-columns:minmax(0,1fr) 300px;}
-    .rail-left{display:none;}
-    .gsearch{width:200px;}
-    .gitem{min-width:64px;}
+    /* Left rail becomes a row of shortcuts above the page, so nothing in it is lost (QA-04). */
+    .grid > .rail-left{grid-column:1/-1;position:static;}
+    .grid > .rail-left .idcard,.grid > .rail-left .hstat{display:none;}
+    .grid > .rail-left .card + .card{margin-top:8px;}
+    .grid > .rail-left .railnav{display:flex;flex-wrap:wrap;gap:4px;padding:8px;}
+    .grid > .rail-left .rlink{width:auto;border-radius:999px;padding:8px 12px;}
+    .grid > .rail-left .rlink .ct{margin-left:4px;}
+    .gsearch{flex-basis:200px;}
+    .gitem{min-width:60px;}
   }
   @media (max-width:860px){
     .page{padding-left:16px;padding-right:16px;} .gnav-in{padding:0 16px;}
     .grid{grid-template-columns:minmax(0,1fr);}
-    .rail-right{display:none;}
+    /* Right rail (topics, events, people) stacks under the feed; "Topics & events" jumps to it. */
+    .grid > .rail-right{position:static;}
+    .rlink.narrow{display:flex;}
     .gsearch{display:none;}
     .gitem{min-width:52px;}
-    .gitem .lbl{display:none;}
-    .gitem.inside .lbl{display:flex;}
+    /* Labels hidden visually only, so every nav button keeps its accessible name (QA-05). */
+    .gitem .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;}
+    .gitem.inside .lbl{position:static;width:auto;height:auto;overflow:visible;clip:auto;clip-path:none;}
     .gdiv,.gitem.biz,.gitem.learn{display:none;}
     .dock{display:none;}
     .convo{right:8px;left:8px;width:auto;height:min(72vh,480px);}
@@ -932,6 +942,10 @@
           <button class="rlink" id="lkDir">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h13a1 1 0 011 1v18a1 1 0 01-1 1H6a2 2 0 01-2-2V4a2 2 0 012-2zm6.5 5a2.5 2.5 0 100 5 2.5 2.5 0 000-5zM8 17.5c0-1.7 2-2.8 4.5-2.8s4.5 1.1 4.5 2.8z"/></svg>
             Company directory
+          </button>
+          <button class="rlink narrow" id="lkTopics">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2v2h10V2h2v2h2a1 1 0 011 1v15a1 1 0 01-1 1H3a1 1 0 01-1-1V5a1 1 0 011-1h2V2zm13 7H4v10h16z"/></svg>
+            Topics &amp; events
           </button>
         </div>
       </section>
@@ -1948,6 +1962,9 @@
   $("#lkSaved").addEventListener("click",function(){
     st.view = st.view==="saved" ? "feed" : "saved"; render();});
   $("#lkGroups").addEventListener("click",openGroups);
+  $("#lkTopics").addEventListener("click",function(){
+    var t=$("#topics"); t.scrollIntoView({behavior:"smooth",block:"start"});
+    var f=t.querySelector(".jtop"); if(f) f.focus({preventScroll:true}); });
   $("#lkDir").addEventListener("click",openDir);
   $("#dirBtn").addEventListener("click",openDir);
 
