@@ -1666,9 +1666,27 @@
       if(st.topic&&(p.topics||[]).indexOf(st.topic)<0) return false;
       return st.view==="saved" ? (p.sv&&passQ(p)) : (passF(p)&&passQ(p));
     });
-    if(st.sort==="Top") r=r.slice().sort(function(a,b){return b.rx-a.rx;});
+    /* The order is fixed when the sort, filter, search or topic changes, so liking or
+       commenting never moves posts under the cursor (QA-07). New posts go to the top. */
+    var key=[st.f,st.q,st.view,st.sort,st.topic].join("|");
+    if(key!==ordKey){ ordKey=key;
+      r=r.slice().sort(st.sort==="Top"?function(a,b){return b.rx-a.rx;}:function(a,b){return age(a.t)-age(b.t);});
+      ordIds=r.map(function(p){return p.id;});
+    } else {
+      var pos=function(p){return ordIds.indexOf(p.id);};
+      r=r.slice().sort(function(a,b){return pos(a)-pos(b);});
+    }
     return r;
   }
+  var ordKey="", ordIds=[];
+  /* "Just now", "5h", "2d", "1w" -> minutes, so Recent is newest first (QA-10). */
+  function age(t){var m=/^(\d+)\s*(m|h|d|w|mo|y)/.exec(t||""); if(!m) return 0;
+    return +m[1]*({m:1,h:60,d:1440,w:10080,mo:43200,y:525600})[m[2]];}
+
+  /* Per-post comment state survives any re-render: open thread and unsent draft (QA-08/09). */
+  var CUI={};
+  function cui(id){return CUI[id]||(CUI[id]={open:false,d:""});}
+  function refocus(box,id,sel){var el=document.querySelector("#"+box+' [data-p="'+id+'"] '+sel); if(el) el.focus(); return el;}
 
   var LOCK='<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 9V7a5 5 0 00-10 0v2H5v12h14V9zm-8 0V7a3 3 0 016 0v2z"/></svg>';
   var DOT='<span aria-hidden="true">•</span>';
@@ -1735,8 +1753,8 @@
         '<button class="act" data-a="send" aria-label="Send" title="Send">'+IC.send+'</button>'+
         (po.rx?RX:'')+
       '</div>'+
-      '<div class="cwrap" hidden><div class="cform">'+av(P[ME],"s40")+
-        '<input type="text" placeholder="Add a comment…" aria-label="Add a comment" />'+
+      '<div class="cwrap"'+(cui(po.id).open?'':' hidden')+'><div class="cform">'+av(P[ME],"s40")+
+        '<input type="text" placeholder="Add a comment…" aria-label="Add a comment" value="'+esc(cui(po.id).d)+'" />'+
         '<button class="b-pri jsend" style="font-size:14px;padding:4px 16px">Post</button></div>'+
         '<div class="clist">'+cms+'</div></div>'+
     '</article>';
@@ -1869,6 +1887,12 @@
   }
   document.addEventListener("input",function(e){
     if(e.target&&e.target.id==="dirQ") $("#dirList").innerHTML=dirRows(e.target.value);
+    if(e.target&&e.target.matches&&e.target.matches(".cform input")){
+      var ca=e.target.closest("[data-p]"); if(ca) cui(ca.getAttribute("data-p")).d=e.target.value; }
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Enter"&&!e.isComposing&&e.target&&e.target.matches&&e.target.matches(".cform input")){
+      e.preventDefault(); var sb=e.target.parentNode.querySelector(".jsend"); if(sb) sb.click(); }
   });
 
   var sharePub=false;
@@ -1916,7 +1940,7 @@
     hq=this.value.trim(); if(cur!=="home") go("home"); else renderHome();});
 
   $("#sortBtn").addEventListener("click",function(){
-    st.sort = st.sort==="Top" ? "Recent" : "Top";
+    st.sort = st.sort==="Top" ? "Recent" : "Top"; ordKey="";
     $("#sortLbl").textContent=st.sort; render();
   });
 
@@ -2101,11 +2125,12 @@
       var po=findPost(art.getAttribute("data-p"));
       if(!po)return;
       var k=ac.getAttribute("data-a");
-      if(k==="like"){ po.lk=!po.lk; po.rx+=po.lk?1:-1; render(); }
-      else if(k==="save"){ toggleSave(po); }
+      var box=art.closest("[id]").id;
+      if(k==="like"){ po.lk=!po.lk; po.rx+=po.lk?1:-1; render(); refocus(box,po.id,'[data-a="like"]'); }
+      else if(k==="save"){ toggleSave(po); refocus(box,po.id,'[data-a="save"]'); }
       else if(k==="send"){ openShare(po); }
-      else { var w=art.querySelector(".cwrap"); w.hidden=!w.hidden;
-             if(!w.hidden) w.querySelector("input").focus(); }
+      else { var u=cui(po.id), w=art.querySelector(".cwrap"); u.open=!u.open; w.hidden=!u.open;
+             if(u.open) w.querySelector("input").focus(); }
       return;
     }
 
@@ -2125,8 +2150,10 @@
     if(sd){
       var a2=sd.closest("[data-p]"), inp=a2.querySelector(".cform input"), tx=inp.value.trim();
       if(!tx){inp.focus();return;}
-      var cp2=findPost(a2.getAttribute("data-p")); cp2.cm.push({by:ME,x:tx});
-      render(); toast(cp2.pub?"Comment posted.":"Comment posted inside Google."); return;
+      var cp2=findPost(a2.getAttribute("data-p")), box2=a2.closest("[id]").id; cp2.cm.push({by:ME,x:tx});
+      var u2=cui(cp2.id); u2.d=""; u2.open=true;
+      render(); refocus(box2,cp2.id,".cform input");
+      toast(cp2.pub?"Comment posted.":"Comment posted inside Google."); return;
     }
 
     var qk=e.target.closest("[data-quick]");
@@ -2658,7 +2685,7 @@
       var pp=pendPost; pendPost=null; hv="feed"; hq=""; $("#gs").value=""; renderHome();
       var el=document.querySelector('#homeFeed [data-p="'+pp.id+'"]');
       if(el){
-        if(pp.open){var w=el.querySelector(".cwrap"); if(w) w.hidden=false;}
+        if(pp.open){cui(pp.id).open=true; var w=el.querySelector(".cwrap"); if(w) w.hidden=false;}
         window.scrollTo(0,el.getBoundingClientRect().top+window.pageYOffset-76);
         el.classList.add("flash"); setTimeout(function(){el.classList.remove("flash");},1800);
       }
