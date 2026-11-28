@@ -1963,7 +1963,10 @@
     st.view = st.view==="saved" ? "feed" : "saved"; render();});
   $("#lkGroups").addEventListener("click",openGroups);
   $("#lkTopics").addEventListener("click",function(){
-    var t=$("#topics"); t.scrollIntoView({behavior:"smooth",block:"start"});
+    /* Instant jump: the stacked rail is far below a long feed, and a smooth scroll that long
+       is cancelled by moving focus. 64px clears the sticky top bar. */
+    var t=$("#topics"), c=t.closest(".card")||t;
+    window.scrollTo(0,c.getBoundingClientRect().top+window.pageYOffset-64);
     var f=t.querySelector(".jtop"); if(f) f.focus({preventScroll:true}); });
   $("#lkDir").addEventListener("click",openDir);
   $("#dirBtn").addEventListener("click",openDir);
