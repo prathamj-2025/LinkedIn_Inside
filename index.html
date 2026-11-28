@@ -2499,10 +2499,10 @@
   var VIEWS=["home","network","jobs","messaging","notifications","inside"];
   var TITLES={home:"Feed | LinkedIn",network:"My Network | LinkedIn",jobs:"Jobs | LinkedIn",messaging:"Messaging | LinkedIn",
               notifications:"Notifications | LinkedIn",inside:"LinkedIn Inside | Google"};
-  var cur="home", pendPost=null;
+  var cur="inside", pendPost=null;
   function go(r){ if(location.hash.slice(1)===r) route(); else location.hash=r; }
   function route(){
-    var r=location.hash.replace(/^#\/?/,""); if(VIEWS.indexOf(r)<0) r="home";
+    var r=location.hash.replace(/^#\/?/,""); if(VIEWS.indexOf(r)<0) r="inside";
     cur=r; closeMenu(false);
     VIEWS.forEach(function(v){$("#v-"+v).hidden=(v!==r);});
     each(".gitem[data-nav]",function(b){var on=NAVR[b.getAttribute("data-nav")]===r;
