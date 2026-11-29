@@ -1,0 +1,202 @@
+target :: file:///private/tmp/claude-501/-Users-prathamjain-Library-Application-Support-Claude-scratch-workspaces-4e7e85e6-cc0d-406d-b4b7-e8f5452752e8-23cc7a2c-cca0-4ed1-9005-e927e40f41e4-scratch-2026-11-22-0f9511/76982a32-4467-436a-a22d-04b7eff46b01/scratchpad/app.html
+
+## 320x568 (touch emulation)
+media: any-pointer:coarse / max-width:480 :: [true,true]
+doc width :: [320,320]
+header :: Search 38x52→hit 38x52 | Home 38x52→hit 38x52 | Network 38x52→hit 38x52 | Jobs 38x52→hit 38x52 | 1 Messaging 38x52→hit 38x52 | 5 Notifications 38x52→hit 38x52 | Inside 38x52→hit 38x52 | Me 38x52→hit 38x52
+header min gap :: 0
+header accessible names :: ["Search","Home","Network","Jobs","1 Messaging","5 Notifications","Inside","Me","(none)","(none)"]
+search: open -> expanded / focus / overlay box / nav hidden :: ["true","#gs \"Search inside Google\"",[0,0,320,52],"hidden"]
+search: Inside results after typing :: ["payments","People across Google · 1","2 posts match “payments”"]
+search: overlay input + close :: Search inside Google 248x34→hit 218x34 | Close search 44x44→hit 44x44
+search: Escape -> expanded / focus / query kept :: ["false","#gsBtn \"Search\"","payments"]
+search: Enter on magnifier reopens / focus :: ["true","#gs \"Search inside Google\""]
+search: Close button -> focus :: #gsBtn "Search"
+search from Network -> route / Home results :: ["#home",1,"Posts matching “dashboard”","#gs \"Search posts\""]
+feed pills :: All Company 111x36→hit 112x44 | My Department 131x36→hit 132x44 | My Office 91x36→hit 92x44 | Projects 82x36→hit 82x44 | Questions 94x36→hit 95x44 | Events 71x36→hit 72x44 | Learning 85x36→hit 86x44
+pill min gap :: 8
+sort :: Sort by: Top 89x20→hit 98x44
+search clear :: Clear search 24x24→hit 44x43
+post 1: avatar, name, … :: View profile of Priya Nair 48x83→hit 48x81 | Priya Nair 73x20→hit 74x20 | More options for Priya Nai 32x32→hit 44x44
+post 1: …more, comment count, actions :: See more of this post 68x20→hit 70x44 | Show 1 comment 74x43→hit 74x44 | Like. 119 reactions 70x52→hit 70x52 | Comment. 1 comment 70x52→hit 70x52 | Save 70x52→hit 70x52 | Send 70x52→hit 70x52
+metadata separators :: {"segments":168,"problems":[]}
+poll options :: Ask a designer directly 278x44→hit 278x44 | Build a one-off in my prod 278x44→hit 278x44 | Adapt the closest existing 278x64→hit 278x64 | Wait for the design system 278x44→hit 278x44
+poll option gap :: 8
+Me menu :: View Profile 272x36→hit 272x44 | Settings & Privacy 304x44→hit 304x44 | Help 304x44→hit 304x44 | Language 304x44→hit 304x44 | Posts & Activity 304x44→hit 304x44 | Job Posting Account 304x44→hit 304x44 | Sign Out 304x44→hit 304x44
+Me menu Escape -> focus :: button.gitem "Me"
+composer types :: Project update 125x36→hit 126x44 | Question 87x36→hit 88x44 | Event 64x36→hit 64x44 | Idea 55x36→hit 56x44 | Learning opportunity 168x36→hit 168x44 | Employee community 171x36→hit 172x44 | Poll 51x36→hit 52x44
+composer close/select :: Close 40x40→hit 44x44
+composer Post :: Post 66x40→hit 66x44
+profile Ana buttons :: Message Ana Ribeiro on Lin 100x40→hit 100x44 | Message on Google Chat 240x40→hit 242x44 | Follow 101x40→hit 102x44
+profile button gap :: 8
+profile close :: Close profile 40x40→hit 44x44
+notification pills :: All 43x36→hit 44x44 | Jobs 59x36→hit 60x44 | My posts 87x36→hit 88x44 | Mentions 88x36→hit 89x44
+notification … menus :: More options for this noti 40x40→hit 44x44 | More options for this noti 40x40→hit 44x44
+notification rows (hit capped at 81 tall) :: Unread. Rhea Kapoor commen 252x156→hit 252x81 | GUnread. LinkedIn Inside · 252x132→hit 252x81
+notification menu rows :: Mark as read 220x44→hit 220x44 | Delete notification 220x44→hit 220x44
+notification menu Escape -> focus :: button.ibtn "More options for this notifica"
+home shortcuts :: Video 77x60→hit 77x60 | Photo 78x60→hit 77x60 | Write article 118x60→hit 118x60
+
+## 390x844 (touch emulation)
+media: any-pointer:coarse / max-width:480 :: [true,true]
+doc width :: [390,390]
+header :: LinkedIn Home 34x34→hit 44x44 | Search 40x52→hit 40x52 | Home 40x52→hit 40x52 | Network 40x52→hit 40x52 | Jobs 40x52→hit 40x52 | 1 Messaging 40x52→hit 40x52 | 5 Notifications 40x52→hit 40x52 | Inside 40x52→hit 40x52 | Me 40x52→hit 40x52
+header min gap :: 0
+header accessible names :: ["Search","Home","Network","Jobs","1 Messaging","5 Notifications","Inside","Me","(none)","(none)"]
+search: open -> expanded / focus / overlay box / nav hidden :: ["true","#gs \"Search inside Google\"",[0,0,390,52],"hidden"]
+search: Inside results after typing :: ["payments","People across Google · 1","2 posts match “payments”"]
+search: overlay input + close :: Search inside Google 318x34→hit 288x34 | Close search 44x44→hit 44x44
+search: Escape -> expanded / focus / query kept :: ["false","#gsBtn \"Search\"","payments"]
+search: Enter on magnifier reopens / focus :: ["true","#gs \"Search inside Google\""]
+search: Close button -> focus :: #gsBtn "Search"
+search from Network -> route / Home results :: ["#home",1,"Posts matching “dashboard”","#gs \"Search posts\""]
+feed pills :: All Company 111x36→hit 112x44 | My Department 131x36→hit 132x44 | My Office 91x36→hit 92x44 | Projects 82x36→hit 82x44 | Questions 94x36→hit 95x44 | Events 71x36→hit 72x44 | Learning 85x36→hit 86x44
+pill min gap :: 8
+sort :: Sort by: Top 89x20→hit 98x44
+search clear :: Clear search 24x24→hit 44x43
+post 1: avatar, name, … :: View profile of Priya Nair 48x68→hit 48x68 | Priya Nair 73x20→hit 74x20 | More options for Priya Nai 32x32→hit 44x44
+post 1: …more, comment count, actions :: See more of this post 68x20→hit 70x44 | Show 1 comment 74x43→hit 74x44 | Like. 119 reactions 84x52→hit 84x52 | Comment. 1 comment 84x52→hit 84x52 | Save 84x52→hit 84x52 | Send 84x52→hit 84x52
+metadata separators :: {"segments":168,"problems":[]}
+poll options :: Ask a designer directly 332x44→hit 332x44 | Build a one-off in my prod 332x44→hit 332x44 | Adapt the closest existing 332x44→hit 332x44 | Wait for the design system 332x44→hit 332x44
+poll option gap :: 8
+Me menu :: View Profile 288x36→hit 288x44 | Settings & Privacy 320x44→hit 320x44 | Help 320x44→hit 320x44 | Language 320x44→hit 320x44 | Posts & Activity 320x44→hit 320x44 | Job Posting Account 320x44→hit 320x44 | Sign Out 320x44→hit 320x44
+Me menu Escape -> focus :: button.gitem "Me"
+composer types :: Project update 125x36→hit 126x44 | Question 87x36→hit 88x44 | Event 64x36→hit 64x44 | Idea 55x36→hit 56x44 | Learning opportunity 168x36→hit 168x44 | Employee community 171x36→hit 172x44 | Poll 51x36→hit 52x44
+composer close/select :: Close 40x40→hit 44x44 | Entire Organization My Dep 326x44→hit 326x44
+composer Post :: Post 66x40→hit 66x44
+profile Ana buttons :: Message Ana Ribeiro on Lin 100x40→hit 100x44 | Message on Google Chat 240x40→hit 242x44 | Follow 101x40→hit 102x44
+profile button gap :: 8
+profile close :: Close profile 40x40→hit 44x44
+notification pills :: All 43x36→hit 44x44 | Jobs 59x36→hit 60x44 | My posts 87x36→hit 88x44 | Mentions 88x36→hit 90x44
+notification … menus :: More options for this noti 40x40→hit 44x44 | More options for this noti 40x40→hit 44x44 | More options for this noti 40x40→hit 44x44 | More options for this noti 40x40→hit 44x44
+notification rows (hit capped at 81 tall) :: Unread. Rhea Kapoor commen 306x116→hit 306x81 | GUnread. LinkedIn Inside · 306x112→hit 306x81
+notification menu rows :: Mark as read 220x44→hit 220x44 | Delete notification 220x44→hit 220x44
+notification menu Escape -> focus :: button.ibtn "More options for this notifica"
+home shortcuts :: Video 77x44→hit 77x44 | Photo 78x44→hit 78x44 | Write article 120x44→hit 121x44
+
+## 768x1024 (touch emulation)
+media: any-pointer:coarse / max-width:480 :: [true,false]
+doc width :: [768,768]
+header :: LinkedIn Home 34x34→hit 44x44 | Search 52x52→hit 52x52 | Home 52x52→hit 52x52 | Network 52x52→hit 52x52 | Jobs 52x52→hit 52x52 | 1 Messaging 52x52→hit 52x52 | 5 Notifications 52x52→hit 52x52 | Inside 52x52→hit 52x52 | Me 52x52→hit 52x52
+header min gap :: 0
+header accessible names :: ["Search","Home","Network","Jobs","1 Messaging","5 Notifications","Inside","Me","(none)","(none)"]
+search: open -> expanded / focus / overlay box / nav hidden :: ["true","#gs \"Search inside Google\"",[0,0,768,52],"hidden"]
+search: Inside results after typing :: ["payments","People across Google · 1","2 posts match “payments”"]
+search: overlay input + close :: Search inside Google 696x34→hit 601x34 | Close search 44x44→hit 44x44
+search: Escape -> expanded / focus / query kept :: ["false","#gsBtn \"Search\"","payments"]
+search: Enter on magnifier reopens / focus :: ["true","#gs \"Search inside Google\""]
+search: Close button -> focus :: #gsBtn "Search"
+search from Network -> route / Home results :: ["#home",1,"Posts matching “dashboard”","#gs \"Search posts\""]
+feed pills :: All Company 111x36→hit 112x44 | My Department 131x36→hit 132x44 | My Office 91x36→hit 92x44 | Projects 82x36→hit 82x44 | Questions 94x36→hit 95x44 | Events 71x36→hit 72x44 | Learning 85x36→hit 86x44
+pill min gap :: 8
+sort :: Sort by: Top 89x20→hit 98x44
+search clear :: Clear search 24x24→hit 44x43
+post 1: avatar, name, … :: View profile of Priya Nair 48x53→hit 48x53 | Priya Nair 73x20→hit 74x20 | More options for Priya Nai 32x32→hit 44x44
+post 1: …more, comment count, actions :: See more of this post 68x20→hit 70x44 | Show 1 comment 74x43→hit 74x44 | Like. 119 reactions 178x40→hit 178x40 | Comment. 1 comment 178x40→hit 178x40 | Save 178x40→hit 178x40 | Send 178x40→hit 178x40
+metadata separators :: {"segments":168,"problems":[]}
+poll options :: Ask a designer directly 710x44→hit 601x44 | Build a one-off in my prod 710x44→hit 601x44 | Adapt the closest existing 710x44→hit 601x44 | Wait for the design system 710x44→hit 601x44
+poll option gap :: 8
+Me menu :: View Profile 288x36→hit 288x44 | Settings & Privacy 320x44→hit 320x44 | Help 320x44→hit 320x44 | Language 320x44→hit 320x44 | Posts & Activity 320x44→hit 320x44 | Job Posting Account 320x44→hit 320x44 | Sign Out 320x44→hit 320x44
+Me menu Escape -> focus :: button.gitem "Me"
+composer types :: Project update 125x36→hit 126x44 | Question 87x36→hit 88x44 | Event 64x36→hit 64x44 | Idea 55x36→hit 56x44 | Learning opportunity 168x36→hit 168x44 | Employee community 171x36→hit 171x44 | Poll 51x36→hit 52x44
+composer close/select :: Close 40x40→hit 44x44 | Entire Organization My Dep 504x44→hit 504x44
+composer Post :: Post 66x40→hit 66x44
+profile Ana buttons :: Message Ana Ribeiro on Lin 100x40→hit 100x44 | Message on Google Chat 240x40→hit 242x44 | Follow 101x40→hit 102x44
+profile button gap :: 8
+profile close :: Close profile 40x40→hit 44x44
+notification pills :: All 43x36→hit 44x44 | Jobs 59x36→hit 60x44 | My posts 87x36→hit 88x44 | Mentions 88x36→hit 90x44
+notification … menus :: More options for this noti 40x40→hit 44x44 | More options for this noti 40x40→hit 44x44 | More options for this noti 40x40→hit 44x44 | More options for this noti 40x40→hit 44x44
+notification rows (hit capped at 81 tall) :: Unread. Rhea Kapoor commen 684x84→hit 601x81 | GUnread. LinkedIn Inside · 684x84→hit 601x81
+notification menu rows :: Mark as read 220x44→hit 220x44 | Delete notification 220x44→hit 220x44
+notification menu Escape -> focus :: button.ibtn "More options for this notifica"
+home shortcuts :: Video 92x48→hit 92x48 | Photo 93x48→hit 94x48 | Write article 140x48→hit 142x48
+
+## 1024x768 (touch emulation)
+media: any-pointer:coarse / max-width:480 :: [true,false]
+doc width :: [1024,1024]
+header :: LinkedIn Home 34x34→hit 44x44 | Home 68x52→hit 68x52 | Network 68x52→hit 68x52 | Jobs 68x52→hit 68x52 | 1 Messaging 69x52→hit 69x52 | 5 Notifications 80x52→hit 79x52 | Inside 68x52→hit 68x52 | Me 68x52→hit 68x52 | For Business 94x52→hit 95x52 | Advertise 68x52→hit 68x52
+header min gap :: 0
+header accessible names :: ["(none)","Home","Network","Jobs","1 Messaging","5 Notifications","Inside","Me","For Business","Advertise"]
+feed pills :: All Company 111x36→hit 112x44 | My Department 131x36→hit 132x44 | My Office 91x36→hit 92x44 | Projects 82x36→hit 82x44 | Questions 94x36→hit 95x44 | Events 71x36→hit 72x44 | Learning 85x36→hit 86x44
+pill min gap :: 8
+sort :: Sort by: Top 89x20→hit 98x44
+search clear :: Clear search 24x24→hit 44x43
+post 1: avatar, name, … :: View profile of Priya Nair 48x68→hit 48x68 | Priya Nair 73x20→hit 74x20 | More options for Priya Nai 32x32→hit 44x44
+post 1: …more, comment count, actions :: See more of this post 68x20→hit 70x44 | Show 1 comment 74x43→hit 74x44 | Like. 119 reactions 97x40→hit 98x40 | Comment. 1 comment 97x40→hit 98x40 | Save 97x40→hit 98x40 | Send 97x40→hit 98x40
+metadata separators :: {"segments":168,"problems":[]}
+poll options :: Ask a designer directly 386x44→hit 386x44 | Build a one-off in my prod 386x44→hit 386x44 | Adapt the closest existing 386x44→hit 386x44 | Wait for the design system 386x44→hit 386x44
+poll option gap :: 8
+Me menu :: View Profile 288x36→hit 288x44 | Settings & Privacy 320x44→hit 320x44 | Help 320x44→hit 320x44 | Language 320x44→hit 320x44 | Posts & Activity 320x44→hit 320x44 | Job Posting Account 320x44→hit 320x44 | Sign Out 320x44→hit 320x44
+Me menu Escape -> focus :: button.gitem "Me"
+composer types :: Project update 125x36→hit 126x44 | Question 87x36→hit 88x44 | Event 64x36→hit 64x44 | Idea 55x36→hit 56x44 | Learning opportunity 168x36→hit 168x44 | Employee community 171x36→hit 171x44 | Poll 51x36→hit 52x44
+composer close/select :: Close 40x40→hit 44x44 | Entire Organization My Dep 504x44→hit 504x44
+composer Post :: Post 66x40→hit 66x44
+profile Ana buttons :: Message Ana Ribeiro on Lin 100x40→hit 100x44 | Message on Google Chat 240x40→hit 242x44 | Follow 101x40→hit 102x44
+profile button gap :: 8
+profile close :: Close profile 40x40→hit 44x44
+notification pills :: All 43x36→hit 44x44 | Jobs 59x36→hit 60x44 | My posts 87x36→hit 88x44 | Mentions 88x36→hit 90x44
+notification … menus :: More options for this noti 40x40→hit 44x44 | More options for this noti 40x40→hit 44x44 | More options for this noti 40x40→hit 44x44 | More options for this noti 40x40→hit 44x44
+notification rows (hit capped at 81 tall) :: Unread. Rhea Kapoor commen 360x96→hit 360x81 | GUnread. LinkedIn Inside · 360x92→hit 360x81
+notification menu rows :: Mark as read 220x44→hit 220x44 | Delete notification 220x44→hit 220x44
+notification menu Escape -> focus :: button.ibtn "More options for this notifica"
+home shortcuts :: Video 92x48→hit 92x48 | Photo 93x48→hit 94x48 | Write article 140x48→hit 142x48
+
+## 1366x768 (mouse)
+media: any-pointer:coarse / max-width:480 :: [false,false]
+doc width :: [1366,1366]
+header :: LinkedIn Home 34x34→hit 34x34 | Home 80x52→hit 80x52 | Network 80x52→hit 80x52 | Jobs 80x52→hit 80x52 | 1 Messaging 80x52→hit 80x52 | 5 Notifications 80x52→hit 80x52 | Inside 80x52→hit 80x52 | Me 80x52→hit 80x52 | For Business 94x52→hit 95x52 | Advertise 80x52→hit 80x52
+header min gap :: 0
+header accessible names :: ["(none)","Home","Network","Jobs","1 Messaging","5 Notifications","Inside","Me","For Business","Advertise"]
+feed pills :: All Company 111x32→hit 112x32 | My Department 131x32→hit 132x32 | My Office 91x32→hit 92x32 | Projects 82x32→hit 82x32 | Questions 94x32→hit 95x32 | Events 71x32→hit 72x32 | Learning 85x32→hit 86x32
+pill min gap :: 8
+sort :: Sort by: Top 89x20→hit 90x20
+search clear :: Clear search 24x24→hit 24x24 covered 16%
+post 1: avatar, name, … :: View profile of Priya Nair 48x53→hit 48x53 | Priya Nair 73x20→hit 74x20 | More options for Priya Nai 32x32→hit 32x32
+post 1: …more, comment count, actions :: See more of this post 68x20→hit 70x20 | Show 1 comment 62x16→hit 62x16 | Like. 119 reactions 132x40→hit 132x40 | Comment. 1 comment 132x40→hit 132x40 | Save 132x40→hit 132x40 | Send 132x40→hit 132x40
+metadata separators :: {"segments":168,"problems":[]}
+poll options :: Ask a designer directly 526x36→hit 526x36 | Build a one-off in my prod 526x36→hit 526x36 | Adapt the closest existing 526x36→hit 526x36 | Wait for the design system 526x36→hit 526x36
+poll option gap :: 8
+Me menu :: View Profile 288x28→hit 288x28 | Settings & Privacy 320x40→hit 320x40 | Help 320x40→hit 320x40 | Language 320x40→hit 320x40 | Posts & Activity 320x40→hit 320x40 | Job Posting Account 320x40→hit 320x40 | Sign Out 320x40→hit 320x40
+Me menu Escape -> focus :: button.gitem "Me"
+composer types :: Project update 125x32→hit 126x32 | Question 87x32→hit 88x32 | Event 64x32→hit 64x32 | Idea 55x32→hit 56x32 | Learning opportunity 168x32→hit 168x32 | Employee community 171x32→hit 171x32 | Poll 51x32→hit 52x32
+composer close/select :: Close 40x40→hit 40x40 | Entire Organization My Dep 504x40→hit 504x40
+composer Post :: Post 66x32→hit 66x32
+profile Ana buttons :: Message Ana Ribeiro on Lin 100x32→hit 100x32 | Message on Google Chat 240x32→hit 241x32 | Follow 101x32→hit 102x32
+profile button gap :: 8
+profile close :: Close profile 40x40→hit 40x40
+notification pills :: All 43x32→hit 44x32 | Jobs 59x32→hit 60x32 | My posts 87x32→hit 88x32 | Mentions 88x32→hit 90x32
+notification … menus :: More options for this noti 36x36→hit 36x36 | More options for this noti 36x36→hit 36x36 | More options for this noti 36x36→hit 36x36 | More options for this noti 36x36→hit 36x36
+notification rows (hit capped at 81 tall) :: Unread. Rhea Kapoor commen 504x80→hit 504x80 | GUnread. LinkedIn Inside · 504x80→hit 504x80
+notification menu rows :: Mark as read 220x40→hit 220x40 | Delete notification 220x40→hit 220x40
+notification menu Escape -> focus :: button.ibtn "More options for this notifica"
+home shortcuts :: Video 92x48→hit 92x48 | Photo 93x48→hit 94x48 | Write article 140x48→hit 141x48
+
+## 1440x900 (mouse)
+media: any-pointer:coarse / max-width:480 :: [false,false]
+doc width :: [1440,1440]
+header :: LinkedIn Home 34x34→hit 34x34 | Home 80x52→hit 80x52 | Network 80x52→hit 80x52 | Jobs 80x52→hit 80x52 | 1 Messaging 80x52→hit 80x52 | 5 Notifications 80x52→hit 80x52 | Inside 80x52→hit 80x52 | Me 80x52→hit 80x52 | For Business 94x52→hit 95x52 | Advertise 80x52→hit 80x52
+header min gap :: 0
+header accessible names :: ["(none)","Home","Network","Jobs","1 Messaging","5 Notifications","Inside","Me","For Business","Advertise"]
+feed pills :: All Company 111x32→hit 112x32 | My Department 131x32→hit 132x32 | My Office 91x32→hit 92x32 | Projects 82x32→hit 82x32 | Questions 94x32→hit 95x32 | Events 71x32→hit 72x32 | Learning 85x32→hit 86x32
+pill min gap :: 8
+sort :: Sort by: Top 89x20→hit 90x20
+search clear :: Clear search 24x24→hit 24x24 covered 16%
+post 1: avatar, name, … :: View profile of Priya Nair 48x53→hit 48x53 | Priya Nair 73x20→hit 74x20 | More options for Priya Nai 32x32→hit 32x32
+post 1: …more, comment count, actions :: See more of this post 68x20→hit 70x20 | Show 1 comment 62x16→hit 62x16 | Like. 119 reactions 132x40→hit 132x40 | Comment. 1 comment 132x40→hit 132x40 | Save 132x40→hit 132x40 | Send 132x40→hit 132x40
+metadata separators :: {"segments":168,"problems":[]}
+poll options :: Ask a designer directly 526x36→hit 526x36 | Build a one-off in my prod 526x36→hit 526x36 | Adapt the closest existing 526x36→hit 526x36 | Wait for the design system 526x36→hit 526x36
+poll option gap :: 8
+Me menu :: View Profile 288x28→hit 288x28 | Settings & Privacy 320x40→hit 320x40 | Help 320x40→hit 320x40 | Language 320x40→hit 320x40 | Posts & Activity 320x40→hit 320x40 | Job Posting Account 320x40→hit 320x40 | Sign Out 320x40→hit 320x40
+Me menu Escape -> focus :: button.gitem "Me"
+composer types :: Project update 125x32→hit 126x32 | Question 87x32→hit 88x32 | Event 64x32→hit 64x32 | Idea 55x32→hit 56x32 | Learning opportunity 168x32→hit 168x32 | Employee community 171x32→hit 171x32 | Poll 51x32→hit 52x32
+composer close/select :: Close 40x40→hit 40x40 | Entire Organization My Dep 504x40→hit 504x40
+composer Post :: Post 66x32→hit 66x32
+profile Ana buttons :: Message Ana Ribeiro on Lin 100x32→hit 100x32 | Message on Google Chat 240x32→hit 241x32 | Follow 101x32→hit 102x32
+profile button gap :: 8
+profile close :: Close profile 40x40→hit 40x40
+notification pills :: All 43x32→hit 44x32 | Jobs 59x32→hit 60x32 | My posts 87x32→hit 88x32 | Mentions 88x32→hit 90x32
+notification … menus :: More options for this noti 36x36→hit 36x36 | More options for this noti 36x36→hit 36x36 | More options for this noti 36x36→hit 36x36 | More options for this noti 36x36→hit 36x36
+notification rows (hit capped at 81 tall) :: Unread. Rhea Kapoor commen 504x80→hit 504x80 | GUnread. LinkedIn Inside · 504x80→hit 504x80
+notification menu rows :: Mark as read 220x40→hit 220x40 | Delete notification 220x40→hit 220x40
+notification menu Escape -> focus :: button.ibtn "More options for this notifica"
+home shortcuts :: Video 92x48→hit 92x48 | Photo 93x48→hit 94x48 | Write article 140x48→hit 141x48

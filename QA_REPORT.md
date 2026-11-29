@@ -2,19 +2,15 @@
 
 | | |
 |---|---|
-| Build tested | Deployed: `84074e0` (https://linked-in-inside.vercel.app/). Since then, a local improvement pass is **not committed, pushed or deployed**: see `qa_final/pass2/IMPROVEMENT_PASS.md`. |
+| Build tested | Deployed with the content and profile-activity pass (2026-11-28, see `qa_final/pass3/CONTENT_ACTIVITY_PASS.md`), on top of `3214063` (`qa_final/pass2/IMPROVEMENT_PASS.md`). |
 | Latest layout fixes | `eec4dca` ("Fix narrow-screen layout…") and `65731f4` ("Make the Topics & events chip jump instantly…") |
 | Date | 2026-11-28 |
 | Method | Headless Chrome on macOS. Scripted DOM checks, an iframe harness for exact viewport sizes (including 320 px and 390 px), and real keyboard input sent through the Chrome DevTools Protocol. Every open finding was first re-run on the `4ca878a` baseline, then on this build. |
 | Test data | Only `[QA TEST]` text, in local copies, in memory. No existing content was changed, and nothing was sent anywhere. |
 
-**Latest pass (2026-11-28, local only).** The live findings in `QA_REPORT_LIVE.md` and `qa_final/FINAL_VERIFICATION.md` were reproduced on the deployed site, then fixed or improved in the working tree:
-- the saved-search empty state, the Google Chat button's accessible name and the poll notification wording
-- search at narrow widths, touch targets on all touch devices, and the post-filter scope labels
-- a note on Home's media shortcuts, "…more" placement, metadata wrapping, the active header item and the search placeholder
-- a pre-existing overlap on the profile ×
+**Latest pass (2026-11-28): content and profile activity.** Richer Inside feed content across all seven categories, Diego Salazar's two Kubernetes / agentic AI posts, seeded comments, reactions and poll votes, and a "Recent internal activity" section on every Inside profile (public Activity on profiles opened from LinkedIn), built from the same post records as the feed. Evidence: `qa_final/pass3/CONTENT_ACTIVITY_PASS.md`.
 
-All 247 regression checks pass locally. Full evidence, before and after, is in `qa_final/pass2/IMPROVEMENT_PASS.md`.
+**Previous pass (`3214063`).** Fixes for the live findings in `QA_REPORT_LIVE.md` and `qa_final/FINAL_VERIFICATION.md`: saved-search empty state, Google Chat accessible name, poll notification wording, narrow-width search, touch targets, filter scope labels, Home media shortcuts, "…more" placement, metadata wrapping, active header item, search placeholder, profile × overlap. Evidence: `qa_final/pass2/IMPROVEMENT_PASS.md`.
 
 Sections 1 to 8 describe the current build. The original review, which found these issues on `ac680a6`, is kept unchanged under **Historical record** at the end.
 

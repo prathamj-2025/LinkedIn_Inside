@@ -1,0 +1,112 @@
+PASS A1 feed shows all seven categories :: {"Employee community":7,"Learning opportunity":7,"Idea":5,"Project update":10,"Event":3,"Poll":3,"Question":7}
+PASS A2 "questions" filter shows only Question :: {"n":7,"bad":0,"noCm":[]}
+PASS A3 every question has comments (answers) :: []
+PASS A2 "events" filter shows only Event :: {"n":3,"bad":0,"noCm":[]}
+PASS A4 every visible event states a time and a time zone :: [true,true,true]
+PASS A2 "learning" filter shows only Learning opportunity :: {"n":7,"bad":0,"noCm":["l6"]}
+PASS A2 "projects" filter shows only Project update :: {"n":10,"bad":0,"noCm":[]}
+PASS A5 events rail lists the next four events Khush can see, in date order :: ["l3:DEC9Writing product briefsGoogle Meet · ","e7:DEC11Women in Engineering panelGoogle Me","l1:DEC16Research interview skillsGoogle Mee","e2:DEC18LA demo nightLos Angeles office · 5"]
+PASS A6 office-only event elsewhere (Tokyo) is not in the rail :: ["l3:DEC9Writing product briefsGoogle Meet · ","e7:DEC11Women in Engineering panelGoogle Me","l1:DEC16Research interview skillsGoogle Mee","e2:DEC18LA demo nightLos Angeles office · 5"]
+PASS A7 an event in the rail opens its post
+PASS A8 closing returns focus to the event :: button.erow.jpv "DEC18LA demo nightLos Angeles office · 5"
+INFO topics rail :: ["Agentic AI on Kubernetes2 posts","Data definitions3 posts","Design system v33 posts","Incident review process3 posts","Onboarding funnel2 posts","Women in Engineering3 posts"]
+PASS C1 every displayed comment count equals the comments in the thread :: []
+INFO C seeded comments on visible posts :: 89
+INFO C coverage :: 39 of 42 posts have comments
+PASS C2 seeded poll (Khush voted): results shown, percentages add to 100 :: {"pct":[16,34,9,41],"sum":100,"total":"258 votes","mine":"One quarter ✓"}
+PASS C2b percentages match counts 41/88/23/106 of 258 :: [16,34,9,41]
+PASS C3 voting adds Khush's vote (216 → 217) to the chosen option :: {"before":"216 votes · select an option to see results","pct":[34,24,29,13],"sum":100,"total":"217 votes","mine":"Adapt the closest existing component ✓"}
+PASS C3b new percentages match 74/52/62/29 of 217 :: [34,24,29,13]
+PASS C4 reactions, comment counts and votes unchanged after navigating away and back
+PASS C5 Khush's seeded reaction is shown as pressed and counted
+PASS E1 "Kubernetes" finds Diego :: {"people":["diego"],"posts":["d1","d2"],"count":"2 posts match “Kubernetes”"}
+PASS E2 "Kubernetes" finds both new posts :: {"people":["diego"],"posts":["d1","d2"],"count":"2 posts match “Kubernetes”"}
+INFO E2 Kubernetes results :: {"people":["diego"],"posts":["d1","d2"],"count":"2 posts match “Kubernetes”"}
+PASS E3 "agentic" finds d1,d2 :: ["d1","d2"]
+PASS E3 "observability" finds d2 :: ["d2"]
+PASS E3 "roundtable" finds e6 :: ["e6"]
+PASS E3 "interview guide" finds k1 :: ["k1"]
+PASS E3 "installment" finds p1 :: ["p1"]
+PASS B1 Diego post 1 title :: Taking an agentic AI prototype to Kubernetes
+PASS B2 Diego post 1 is internal, company-wide, Project update :: 3dInternalEntire OrganizationProject update
+PASS B3 "…more" reveals Diego's full post
+PASS B4 Diego's replies carry the Author label
+PASS E4 comment author opens their profile (Lars)
+PASS D1 post author opens Diego's profile
+PASS D2 Inside profile shows "Recent internal activity" below About :: Recent internal activity
+PASS D3 Diego's activity starts with both new posts, newest first :: ["d2","d1","l4"]
+PASS D4 activity card: title, excerpt, time, category, audience, engagement :: Diego posted thisTaking an agentic AI prototype to KubernetesRecently helped a team prepare an internal AI agent for deployment on Kubernetes. My focus was the platform side: creating a repeatable deployment process, configuring workload resources, and making failures easier to investigate. We also reviewed what happens when a tool call fails, a task takes longer than expected, or an agent run needs human intervention. Those situations deserve attention alongside the successful demo. If your team is moving an agentic AI project beyond a local prototype, happy to compare deployment approaches and share what we learned.3dInternalEntire OrganizationProject update72·4 comments
+PASS D5 "Show all" lists every eligible Diego post :: ["d2","d1","l4","p6","i1"]
+PASS D5b focus stays on the Show all/fewer button :: button.jactall "Show fewer posts"
+PASS D6 activity opens the full post with its discussion :: {"open":true,"title":"Diego Salazar’s post","clamped":false,"comments":4,"cwrap":true}
+PASS D7 like in the viewer updates the viewer
+PASS D7b and the same post in the feed
+PASS D8 comment in the viewer appears in viewer and feed (5)
+PASS D9 closing the post returns focus to its activity card :: button.actopen@d1 "Taking an agentic AI prototype to Kubern"
+PASS D10 activity card reflects the new like and comment :: Diego posted thisTaking an agentic AI prototype to KubernetesRecently helped a team prepare an internal AI agent for deployment on Kubernetes. My focus was the platform side: creating a repeatable deployment process, configuring workload resources, and making failures easier to investigate. We also reviewed what happens when a tool call fails, a task takes longer than expected, or an agent run needs human intervention. Those situations deserve attention alongside the successful demo. If your team is moving an agentic AI project beyond a local prototype, happy to compare deployment approaches and share what we learned.3dInternalEntire OrganizationProject update73 · including you·5 comments
+PASS D10b profile still open, scrolled to activity
+PASS K1 Enter on an activity title opens the post
+PASS K2 Tab stays inside the post dialog :: button.act@d2 "Comment. 4 comments"
+PASS K3 Escape returns to the activity title :: button.actopen@d2 "Observability for AI agent workloads"
+PASS K4 the comment count opens the discussion with the comment box focused :: input.@d2 "Add a comment"
+PASS D11 author name in the viewer returns to the open profile
+PASS D12 commenter in the viewer opens their profile and activity (Priya) :: ["e7","c1","q5"]
+PASS E5 search context kept after closing profiles
+PASS E6 LinkedIn Message opens a conversation with Diego :: {"open":true,"name":"Diego Salazar","draft":"","body":"Diego SalazarStaff Software Engineer, PlatformLos Angeles, California"}
+PASS E7 no post text is copied into the message :: {"open":true,"name":"Diego Salazar","draft":"","body":"Diego SalazarStaff Software Engineer, PlatformLos Angeles, California"}
+INFO E7 conversation disclosure :: Diego SalazarStaff Software Engineer, PlatformLos Angeles, California
+PASS E8 Google Chat hand-off names Diego and Google Chat :: {"ttl":"Message on Google Chat","body":"Diego SalazarStaff Software Engineer, Platform · Los Angeles, CaliforniaDirect message · Google ChatYou’re about to open a direct conversation with Diego Salazar in Google Chat, Google’s work chat.Nothing from LinkedIn Inside is copied over. Posts and comments stay here, and you start the chat yourself."}
+PASS E9 hand-off result is disclosed as simulated, recipient Diego :: Diego SalazarStaff Software Engineer, Platform · Los Angeles, CaliforniaDirect message · Google ChatHand-off simulatedIn the real product, Google Chat would now
+PASS E10 directory result opens Diego with activity
+PASS E11 directory keeps its search after closing the profile
+PASS D13 diego: activity = eligible posts, newest first :: ["d2","d1","l4","p6","i1"]
+PASS D13 priya: activity = eligible posts, newest first :: ["e7","c1","q5","g1"]
+PASS D14 priya: restricted posts not shown (dp1,e5) :: ["e7","c1","q5","g1"]
+PASS D13 yuki: activity = eligible posts, newest first :: ["pl3","l5"]
+PASS D14 yuki: restricted posts not shown (e1) :: ["pl3","l5"]
+PASS D13 lars: activity = eligible posts, newest first :: ["p2"]
+PASS D14 lars: restricted posts not shown (e3) :: ["p2"]
+PASS D13 tom: activity = eligible posts, newest first :: ["dp2","pl1","q2","i2"]
+PASS D13 hannah: activity = eligible posts, newest first :: ["l1","k1","q7"]
+PASS D13 aiko: activity = eligible posts, newest first :: ["p4","i3","pl2","c6"]
+PASS D14 owen: Dublin office event not shown :: ["q4","i5"]
+PASS D15 group post visible to a member, labelled with the group
+PASS D16 group post can be sent only to group members :: ["Ana Ribeiro","Nadia Haddad","Grace Lim","Yuki Tanaka","Hannah Okoye","Priya Nair","Aiko Mori","Renee Okafor","Fatima Zahra"]
+PASS D17 department post from another department is not in the feed
+PASS D17b own-department post is in the feed
+PASS D18 Khush's Inside activity starts empty with a clear message ::  Recent internal activityYour posts inside Google. Only colleagues in each post’s audience can see them.You haven’t posted inside Google yet. Posts you share on Inside will appear here.
+PASS D19 drafts never appear as activity
+PASS D20 new post appears at the top of Khush's activity :: {"mine":["n1795935575224"],"mineTxt":"You posted this[QA TEST] Looking for advice on deploying our agentic AI project as an internal service.Just nowInternalEntire OrganizationQuestion"}
+PASS D21 delete in the viewer shows Undo there
+PASS D22 Undo restores the post in the viewer, focus on its menu :: button.pmore@n1795935575224 "More options for Khush Nandecha’s post"
+PASS D23 after delete, closing the viewer leaves the profile with the post gone :: []
+PASS D23b focus lands on the activity heading :: #actHd "Recent internal activity"
+PASS D24 the feed shows the deleted post's Undo card
+PASS D25 Undo in the feed puts it back in activity
+PASS D26 saving from the viewer updates Saved items :: 0
+PASS D27 Diego opened from Home shows public Activity only :: {"pubHead":"Activity","pubIds":["h2"]}
+PASS D28 no internal markers in public activity
+PASS D29 public search does not find internal posts
+PASS D30 external person's profile shows their public post
+PASS D31 Khush's new public post appears in public activity :: ["h1795935583711","h4"]
+PASS D32 public post is not in Inside activity :: []
+PASS L 320x568: no sideways scroll; activity fits the profile :: {"scrollW":320,"bad":[],"modalW":304,"hscroll":false}
+PASS L 320x568: post viewer fits the width :: {"l":8,"r":312,"hs":false}
+INFO L 320 viewer action heights :: [43,52,52,52,52]
+INFO L 320 activity tap heights :: ["actopen 20→44","actcm 16→44","actopen 40→64","actcm 16→44"]
+PASS L 390x844: no sideways scroll; activity fits the profile :: {"scrollW":390,"bad":[],"modalW":374,"hscroll":false}
+PASS L 390x844: post viewer fits the width :: {"l":8,"r":382,"hs":false}
+INFO L 390 viewer action heights :: [43,52,52,52,52]
+INFO L 390 activity tap heights :: ["actopen 20→44","actcm 16→44","actopen 20→44","actcm 16→44"]
+PASS L 768x1024: no sideways scroll; activity fits the profile :: {"scrollW":768,"bad":[],"modalW":736,"hscroll":false}
+PASS L 768x1024: post viewer fits the width :: {"l":108,"r":660,"hs":false}
+INFO L 768 viewer action heights :: [43,40,40,40,40]
+INFO L 768 activity tap heights :: ["actopen 20→44","actcm 16→44","actopen 20→44","actcm 16→44"]
+PASS L 1024x768: no sideways scroll; activity fits the profile :: {"scrollW":1024,"bad":[],"modalW":744,"hscroll":false}
+PASS L 1024x768: post viewer fits the width :: {"l":236,"r":788,"hs":false}
+PASS L 1366x768: no sideways scroll; activity fits the profile :: {"scrollW":1366,"bad":[],"modalW":744,"hscroll":false}
+PASS L 1366x768: post viewer fits the width :: {"l":407,"r":959,"hs":false}
+PASS L 1440x900: no sideways scroll; activity fits the profile :: {"scrollW":1440,"bad":[],"modalW":744,"hscroll":false}
+PASS L 1440x900: post viewer fits the width :: {"l":444,"r":996,"hs":false}
+PASS no JavaScript errors in the final load
+SUMMARY 100 passed, 0 failed

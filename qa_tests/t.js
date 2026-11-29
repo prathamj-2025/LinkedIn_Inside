@@ -16,7 +16,7 @@ try{
  var ids=feedIds();
  ok("other-office posts hidden", ["e1","e3","e4","e5"].every(function(i){return ids.indexOf(i)<0;}), ids.join(","));
  ok("LA office posts visible", ids.indexOf("e2")>-1&&ids.indexOf("c6")>-1, ids.join(","));
- ok("34 posts visible", ids.length===34, ids.length);
+ ok("42 posts visible", ids.length===42, ids.length);
  ok("office label", /My Office \(Los Angeles\)/.test($('#feed article[data-p="e2"] .pmeta').textContent), $('#feed article[data-p="e2"] .pmeta').textContent);
  // Post card: counts row, labelled actions, "...more"
  var pc=$$("#feed article.post")[0], pcid=pc.getAttribute("data-p");
@@ -65,7 +65,7 @@ try{
  ok("Recent newest first", sorted, ages.join(","));
  clk("#sortBtn"); ok("Top restored", feedIds().join()===o1.join());
  var tr=$$("#topics .jtop"); var counts=tr.map(function(b){return b.querySelector(".c").textContent;});
- ok("topic counts real", counts.join("|")==="1 post|2 posts|3 posts|3 posts|2 posts|2 posts", counts.join("|"));
+ ok("topic counts real", counts.join("|")==="2 posts|3 posts|3 posts|3 posts|2 posts|3 posts", counts.join("|"));
  clk($$("#pills .pill")[4]);
  clk(tr[2]);
  var t=feedIds();
@@ -73,7 +73,7 @@ try{
  ok("pill reset to All", $$("#pills .pill")[0].classList.contains("on")&&$$("#pills .pill.on").length===1);
  ok("topic banner", /Topic: Design system v3/.test($("#feed").textContent));
  $$("#topics .jtop").forEach(function(b,i){ clk(b); var n=feedIds().length, c=parseInt(b.querySelector(".c").textContent,10); ok("topic "+i+" count matches", n===c, n+" vs "+c); });
- clk("#topicClear"); ok("topic cleared", feedIds().length===34 && !$("#topicClear"));
+ clk("#topicClear"); ok("topic cleared", feedIds().length===42 && !$("#topicClear"));
  typ("#fs","Kubernetes");
  ok("Kubernetes finds people", $$("#feed .pprow").length>0, $("#feed").textContent.slice(0,200));
  ok("why chip skills", /Skills:/.test(($("#feed .ppl")||{}).textContent||""));
@@ -84,7 +84,7 @@ try{
  typ("#fs","product"); var np=$$("#feed .pprow").length, all=$(".jallp");
  if(all){ clk(all); ok("show all people", $$("#feed .pprow").length>np, np+" -> "+$$("#feed .pprow").length); } else ok("show all toggle n/a", np<=3, np);
  typ("#fs","zzqqxx"); ok("no-match empty state", /No people or posts match/.test($("#feed").textContent));
- clk("#fclear"); ok("search cleared", feedIds().length===34, feedIds().length);
+ clk("#fclear"); ok("search cleared", feedIds().length===42, feedIds().length);
  clk("#dirBtn"); ok("directory search box", !!$("#dirQ"));
  var before=$$("#dirList .lrow").length; typ("#dirQ","kubernetes");
  ok("directory filters", $$("#dirList .lrow").length>0 && $$("#dirList .lrow").length<before, before+" -> "+$$("#dirList .lrow").length);

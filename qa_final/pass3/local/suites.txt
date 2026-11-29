@@ -1,0 +1,248 @@
+== run.sh
+PASS default route is Inside
+PASS prototype note removed
+PASS other-office posts hidden
+PASS LA office posts visible
+PASS 42 posts visible
+PASS office label
+PASS card has counts row + 4 labelled actions
+PASS long post is clamped with ...more
+PASS ...more expands and takes focus
+PASS expanded post stays expanded after a like
+PASS short post has no ...more
+PASS comment button reports expanded
+PASS like keeps feed order
+PASS like keeps focus
+PASS second click unlikes same post
+PASS comment box stays open
+PASS comment draft kept
+PASS Enter posts comment
+PASS thread stays open after post
+PASS comment input cleared+focused
+PASS new comment visible
+PASS comment toggle closes
+PASS Recent newest first
+PASS Top restored
+PASS topic counts real
+PASS topic returns its posts
+PASS pill reset to All
+PASS topic banner
+PASS topic 0 count matches
+PASS topic 1 count matches
+PASS topic 2 count matches
+PASS topic 3 count matches
+PASS topic 4 count matches
+PASS topic 5 count matches
+PASS topic cleared
+PASS Kubernetes finds people
+PASS why chip skills
+PASS pricing finds Ana
+PASS onboarding people
+PASS show all people
+PASS no-match empty state
+PASS search cleared
+PASS directory search box
+PASS directory filters
+PASS directory no-match
+PASS public composer empty
+PASS public publish disabled
+PASS internal draft restored
+PASS group picker shown
+PASS needs a group
+PASS chip shows group
+PASS group post published
+PASS composer reset
+PASS draft cleared after publish
+PASS share list limited to group
+PASS send toast honest
+PASS office post share limited
+PASS public draft kept
+PASS public published
+PASS home comment via Enter, thread open
+PASS profile ana opens
+PASS chat btn ana
+PASS handoff ana
+PASS profile lars opens
+PASS chat btn lars
+PASS handoff lars
+PASS profile fatima opens
+PASS chat btn fatima
+PASS ext no chat btn
+== find.sh
+PASS QA-17a accent folding finds Ana for 'Sao Paulo' :: people=ana
+PASS QA-17b 'Ana' shows Ana as a person :: posts=6
+PASS QA-17c result count shown :: 6 posts match “Ana”
+INFO QA-17 'payments berlin' posts=1 people=0
+PASS QA-18 feed/top-bar search stay in sync :: kubern||data||true
+PASS QA-34a spaces-only hides clear button
+PASS QA-34b searching yourself returns something :: people=1 posts=0
+PASS QA-34c search-specific empty state
+PASS QA-20 hidden post leaves saved count and saved view :: count 1->0 inSavedView=false
+PASS QA-21 own post with 1 like shows 1 reaction icon :: icons=1
+PASS QA-22 long word wraps :: scrollW=550 clientW=550
+PASS QA-28a focus kept after voting :: DIV.poll
+PASS QA-28b focus kept after Save from post menu :: BUTTON.pmore
+PASS QA-27 Tab stays inside the open dialog :: fwd=true back=true inert=true
+PASS QA-26 route change closes profile and unlocks scroll :: modalOpen=false overflow=
+PASS QA-24 drafts kept per recipient :: diegoStart="" anaPopup="[QA TEST] draft for Ana" anaPage="[QA TEST] draft for Ana"
+PASS QA-25 focus on a visible control after Back :: BUTTON#mNew.ibtn
+PASS QA-29 whole right rail reachable, clear of the dock :: pos=sticky top=-432px railH=1049 vh=681 gapBelowRail=64
+PASS QA-29 rail bottom visible after a short scroll (600px) :: railBottom=617 vh=681
+PASS QA-30a every page has an h1 :: missing=
+PASS QA-30b Messaging has a main landmark
+PASS QA-30c filter pills expose aria-pressed
+PASS QA-30d menu has an accessible name :: Me menu
+PASS QA-30e composer textarea shows focus :: outline=none shadow=rgb(10, 102, 194) 0px 0px 0px 2px inset
+PASS QA-31a reduced motion stops highlight + smooth scroll :: prefers-reduced-motion:reduce){*{transition:none!important;} html{scroll-behavior:auto!important;} .flash{animation:none!important;} .spin{animation-duration:2.
+== find.sh Teams (unknown tool)
+PASS QA-23 ana profile opens with Message and no broken chat button :: open=true msg=true chat=false
+PASS QA-23 ana LinkedIn Message opens
+PASS QA-23 fatima profile opens with Message and no broken chat button :: open=true msg=true chat=false
+PASS QA-23 fatima LinkedIn Message opens
+PASS QA-23 kofi profile opens with Message and no broken chat button :: open=true msg=true chat=false
+PASS QA-23 kofi LinkedIn Message opens
+== find.sh undefined
+PASS QA-23 ana profile opens with Message and no broken chat button :: open=true msg=true chat=false
+PASS QA-23 ana LinkedIn Message opens
+PASS QA-23 fatima profile opens with Message and no broken chat button :: open=true msg=true chat=false
+PASS QA-23 fatima LinkedIn Message opens
+PASS QA-23 kofi profile opens with Message and no broken chat button :: open=true msg=true chat=false
+PASS QA-23 kofi LinkedIn Message opens
+== lay.sh
+PASS 1280
+PASS 1176
+PASS 1100
+PASS 1060
+PASS 1024
+PASS 1001
+PASS 1000
+PASS 960
+PASS 910
+PASS 880
+PASS 861
+PASS 860
+PASS 820
+PASS 768
+PASS 700
+PASS 600
+PASS 500
+== resp.sh
+PASS 320x568 no sideways scroll on any page
+PASS 320x568 nav buttons named and on screen
+PASS 320x568 company directory entry visible
+PASS 320x568 directory dialog fits the width
+PASS 320x568 directory search usable
+PASS 320x568 Topics & events shortcut visible
+PASS 320x568 shortcut lands on topics
+PASS 320x568 rail link #lkSaved visible
+PASS 320x568 rail link #lkGroups visible
+PASS 320x568 rail link #lkDir visible
+PASS 320x568 composer fits the width
+PASS 320x568 composer Post button reachable
+PASS 320x568 profile Message button reachable
+PASS 320x568 profile Google Chat button reachable
+PASS 320x568 message pop-up input and Send on screen
+PASS 320x568 Messaging page input and Send on screen
+PASS 320x568 Messaging Back visible on narrow screens
+PASS 320x568 Back leaves focus on a visible control
+PASS 390x844 no sideways scroll on any page
+PASS 390x844 nav buttons named and on screen
+PASS 390x844 company directory entry visible
+PASS 390x844 directory dialog fits the width
+PASS 390x844 directory search usable
+PASS 390x844 Topics & events shortcut visible
+PASS 390x844 shortcut lands on topics
+PASS 390x844 rail link #lkSaved visible
+PASS 390x844 rail link #lkGroups visible
+PASS 390x844 rail link #lkDir visible
+PASS 390x844 composer fits the width
+PASS 390x844 composer Post button reachable
+PASS 390x844 profile Message button reachable
+PASS 390x844 profile Google Chat button reachable
+PASS 390x844 message pop-up input and Send on screen
+PASS 390x844 Messaging page input and Send on screen
+PASS 390x844 Messaging Back visible on narrow screens
+PASS 390x844 Back leaves focus on a visible control
+PASS 768x1024 no sideways scroll on any page
+PASS 768x1024 nav buttons named and on screen
+PASS 768x1024 company directory entry visible
+PASS 768x1024 directory dialog fits the width
+PASS 768x1024 directory search usable
+PASS 768x1024 Topics & events shortcut visible
+PASS 768x1024 shortcut lands on topics
+PASS 768x1024 rail link #lkSaved visible
+PASS 768x1024 rail link #lkGroups visible
+PASS 768x1024 rail link #lkDir visible
+PASS 768x1024 composer fits the width
+PASS 768x1024 composer Post button reachable
+PASS 768x1024 profile Message button reachable
+PASS 768x1024 profile Google Chat button reachable
+PASS 768x1024 message pop-up input and Send on screen
+PASS 768x1024 Messaging page input and Send on screen
+PASS 768x1024 Messaging Back visible on narrow screens
+PASS 768x1024 Back leaves focus on a visible control
+PASS 1024x768 no sideways scroll on any page
+PASS 1024x768 nav buttons named and on screen
+PASS 1024x768 company directory entry visible
+PASS 1024x768 directory dialog fits the width
+PASS 1024x768 directory search usable
+PASS 1024x768 right rail fully reachable, clear of dock
+PASS 1024x768 rail link #lkSaved visible
+PASS 1024x768 rail link #lkGroups visible
+PASS 1024x768 rail link #lkDir visible
+PASS 1024x768 composer fits the width
+PASS 1024x768 composer Post button reachable
+PASS 1024x768 profile Message button reachable
+PASS 1024x768 profile Google Chat button reachable
+PASS 1024x768 message pop-up input and Send on screen
+PASS 1024x768 Messaging page input and Send on screen
+PASS 1366x768 no sideways scroll on any page
+PASS 1366x768 nav buttons named and on screen
+PASS 1366x768 company directory entry visible
+PASS 1366x768 directory dialog fits the width
+PASS 1366x768 directory search usable
+PASS 1366x768 right rail fully reachable, clear of dock
+PASS 1366x768 rail link #lkSaved visible
+PASS 1366x768 rail link #lkGroups visible
+PASS 1366x768 rail link #lkDir visible
+PASS 1366x768 composer fits the width
+PASS 1366x768 composer Post button reachable
+PASS 1366x768 profile Message button reachable
+PASS 1366x768 profile Google Chat button reachable
+PASS 1366x768 message pop-up input and Send on screen
+PASS 1366x768 Messaging page input and Send on screen
+PASS 1440x900 no sideways scroll on any page
+PASS 1440x900 nav buttons named and on screen
+PASS 1440x900 company directory entry visible
+PASS 1440x900 directory dialog fits the width
+PASS 1440x900 directory search usable
+PASS 1440x900 right rail fully reachable, clear of dock
+PASS 1440x900 rail link #lkSaved visible
+PASS 1440x900 rail link #lkGroups visible
+PASS 1440x900 rail link #lkDir visible
+PASS 1440x900 composer fits the width
+PASS 1440x900 composer Post button reachable
+PASS 1440x900 profile Message button reachable
+PASS 1440x900 profile Google Chat button reachable
+PASS 1440x900 message pop-up input and Send on screen
+PASS 1440x900 Messaging page input and Send on screen
+== keys
+PASS composer opened by keyboard
+PASS QA-27 real Tab/Shift+Tab (80 presses) never leave the composer
+PASS QA-27 Tab stays in the top dialog when two are stacked
+PASS background interactive again after closing
+PASS QA-28 Space on Like keeps focus
+PASS QA-28 Enter on Save keeps focus
+PASS QA-28 Enter on a poll option keeps focus
+PASS QA-28 Enter posts comment and keeps focus in the input
+== keys reduced
+PASS composer opened by keyboard
+PASS QA-27 real Tab/Shift+Tab (80 presses) never leave the composer
+PASS QA-27 Tab stays in the top dialog when two are stacked
+PASS background interactive again after closing
+PASS QA-28 Space on Like keeps focus
+PASS QA-28 Enter on Save keeps focus
+PASS QA-28 Enter on a poll option keeps focus
+PASS QA-28 Enter posts comment and keeps focus in the input
+PASS QA-31 reduced motion: no highlight animation
+PASS QA-31 reduced motion: scroll-behavior auto

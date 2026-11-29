@@ -191,7 +191,9 @@
      ends with "·". */
   .pmeta.mwrap{display:block;overflow:hidden;}
   .pmeta .pmlist{display:flex;flex-wrap:wrap;align-items:center;margin-left:-13px;}
-  .pmeta .mseg{display:inline-flex;align-items:center;white-space:nowrap;}
+  .pmeta .mseg{display:inline-flex;align-items:center;white-space:nowrap;max-width:100%;}
+  .pmeta .mseg::before{flex-shrink:0;}
+  .pmeta .mseg > .mtx{white-space:normal;min-width:0;} /* a label wider than the whole line (narrow phones) wraps inside itself */
   .pmeta .mseg::before{content:"\00b7";display:inline-block;width:13px;text-align:center;}
   .pmeta .mseg:nth-child(2)::before{content:"\2022";}
   .pmore{width:32px;height:32px;border-radius:50%;color:var(--t2);display:flex;align-items:center;
@@ -212,6 +214,12 @@
   .act .lb{white-space:nowrap;}
   .pbw{position:relative;}
   .pbody.clamp{max-height:72px;overflow:hidden;padding-bottom:0;margin-bottom:8px;} /* 12px top padding + 3 lines of 20px */
+  /* Optional post title (a few seeded posts open with one); the body follows with 3 preview lines. */
+  .pttl{padding:12px 12px 0;font-size:16px;line-height:22px;font-weight:600;color:var(--t1);overflow-wrap:anywhere;}
+  .pbody.hasttl{padding-top:4px;}
+  .pbody.hasttl.clamp{max-height:64px;}
+  .cauth{display:inline-block;vertical-align:1px;margin-left:6px;padding:0 6px;border-radius:4px;background:#56687a;color:#fff;
+         font-size:12px;line-height:16px;font-weight:600;}
   .seemore{position:absolute;right:12px;bottom:0;background:var(--card);padding-left:24px;font-size:14px;line-height:20px;color:var(--t2);
            background:linear-gradient(90deg,rgba(255,255,255,0),var(--card) 20px);}
   .seemore:hover{color:var(--blue);text-decoration:underline;}
@@ -243,6 +251,10 @@
     #aud{min-height:44px;}
     .menu .mi{min-height:44px;padding-top:12px;padding-bottom:12px;} /* Me and notification menus */
     .menu .mvp{min-height:36px!important;}
+    /* profile activity: the title and comment-count buttons reach 44px; the card around them opens the same post */
+    .actopen,.actcm{position:relative;}
+    .actopen::after{content:"";position:absolute;left:0;right:0;top:-12px;bottom:-12px;}
+    .actcm::after{content:"";position:absolute;inset:-14px -8px;}
     .menu .mvp::after{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px;}
     #nfList .ibtn{width:40px;height:40px;}
     #nfList .ibtn::after{content:"";position:absolute;inset:-2px -4px -2px 0;} /* not leftward, over the notification itself */
@@ -294,6 +306,36 @@
   .dbox .d{font-size:16px;font-weight:600;line-height:22px;}
   .erow .t{font-size:14px;line-height:17.5px;font-weight:600;color:var(--ink);}
   .erow .s{font-size:12px;line-height:18px;color:var(--meta);}
+  button.erow{width:100%;text-align:left;}
+  button.erow:hover{background:var(--hover-soft);}
+  button.erow:hover .t{color:var(--blue);text-decoration:underline;}
+  .dbox .m,.dbox .d,.erow .t,.erow .s{display:block;}
+
+  /* Post viewer: the same post card, shown whole in a dialog */
+  #pvBody > .card{box-shadow:none;border-radius:0;margin:0;}
+  /* Profile activity: compact cards for posts, using the same records as the feed */
+  .actsec h3{display:flex;align-items:center;gap:8px;}
+  .actsec h3:focus{outline:none;}
+  .actsec h3:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
+  .actsec .actsub{margin:-8px 0 12px;color:var(--t2);}
+  .actlist{list-style:none;margin:0 -24px;padding:0;}
+  .actitem{padding:12px 24px;border-top:1px solid var(--line);cursor:pointer;}
+  .actitem:hover{background:var(--hover-soft);}
+  .actby{font-size:12px;line-height:16px;color:var(--t2);}
+  .actopen{display:block;width:100%;text-align:left;margin-top:4px;font-size:14px;line-height:20px;font-weight:600;color:var(--t1);overflow-wrap:anywhere;}
+  .actopen:hover{color:var(--blue);text-decoration:underline;}
+  .actex{font-size:14px;line-height:20px;color:var(--t1);margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+         overflow:hidden;overflow-wrap:anywhere;white-space:normal;}
+  .pmeta.actmeta{margin-top:8px;}
+  .acteng{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:12px;line-height:16px;color:var(--t2);}
+  .acteng .rxwrap{display:flex;align-items:center;gap:4px;}
+  .acteng .rxs{margin-left:0;}
+  .actcm{font-size:12px;line-height:16px;color:var(--t2);}
+  .actcm:hover{color:var(--blue);text-decoration:underline;}
+  .actfoot{margin:0 -24px -12px;border-top:1px solid var(--line);}
+  .actfoot button{display:block;width:100%;padding:12px;font-size:16px;line-height:20px;font-weight:600;color:var(--t75);border-radius:0 0 8px 8px;}
+  .actfoot button:hover{background:var(--hover);color:var(--t1);}
+  .actempty{font-size:14px;line-height:20px;color:var(--t2);padding:0 0 12px;}
   .rfoot{padding:4px 16px 4px;}
   .rfoot button{font-size:14px;line-height:17.5px;font-weight:600;color:var(--t75);display:flex;align-items:center;gap:4px;
                 padding:6px 8px;margin-left:-8px;border-radius:4px;}
@@ -557,6 +599,7 @@
     .ptop{padding:0 16px 16px;}
     .ptop .av{width:104px;height:104px;margin-top:-72px;font-size:34px;}
     .psec{padding:16px 16px 8px;}
+    .actlist{margin:0 -16px;} .actitem{padding:12px 16px;} .actfoot{margin:0 -16px -8px;}
     .toast{left:16px;bottom:16px;max-width:calc(100% - 32px);}
   }
   /* Smallest phones (320px): tighter header so all seven nav items fit (QA-31). */
@@ -1236,6 +1279,18 @@
   </div>
 </div>
 
+<div class="scrim" id="postModal" hidden>
+  <div class="mdl pvmdl" role="dialog" aria-modal="true" aria-labelledby="pvTtl">
+    <div class="mhead">
+      <h2 id="pvTtl">Post</h2>
+      <button class="xbtn" data-close="postModal" aria-label="Close post">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M13.4 12 19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6z"/></svg>
+      </button>
+    </div>
+    <div id="pvBody"></div>
+  </div>
+</div>
+
 <div class="scrim" id="chatModal" hidden>
   <div class="mdl" role="dialog" aria-modal="true" aria-labelledby="chatTtl">
     <div class="mhead">
@@ -1512,120 +1567,238 @@
       skills:["Engineering Management","Platform Engineering","Agile Planning"]}
   };
 
+  /* Seeded Inside posts (fictional demo data). One record per post: the feed, search, the events rail and
+     profile activity all read these same objects, so reactions, comments, votes, saves and deletes stay in step.
+     Comment authors can always see the post they comment on (audience rules below). rx counts include
+     Khush's own reaction when lk is true; poll counts include his vote when voted is set.
+     ev: date details for the "Upcoming company events" rail (the post body carries the full details). */
   var POSTS=[
     /* ---------- Project update ---------- */
+    {id:"d2",a:"diego",cat:"Project update",t:"20h",aud:"Entire Organization",rx:49,lk:false,sv:false,
+     ttl:"Observability for AI agent workloads",
+     cm:[{by:"marcus",x:"Are tool-call failures logged as structured events? We would like to report on them next to the rest of our pipeline data."},
+         {by:"diego",x:"They are. Each run gets an ID, and every tool call, retry and human-review step is logged against it, so you can follow one run from start to finish."},
+         {by:"hannah",x:"I would like to sit in on the walkthrough. We are studying how people decide when to step in on automated work."},
+         {by:"diego",x:"You would be very welcome, Hannah. I will post the date in this thread once it is set."}],
+     b:"Sharing a few notes from our work on monitoring AI agent workloads running on Kubernetes.\n\nOur review covered individual agent runs, tool-call failures, retry patterns, resource usage, and tasks that needed human review. Connecting those signals helped us investigate where a workflow was getting stuck.\n\nI’m putting together a short walkthrough of our deployment and troubleshooting approach. If you’re working on a similar internal project, feel free to reach out."},
+    {id:"d1",a:"diego",cat:"Project update",t:"3d",aud:"Entire Organization",rx:72,lk:false,sv:false,
+     ttl:"Taking an agentic AI prototype to Kubernetes",
+     cm:[{by:"lars",x:"How are you handling agent runs that take several minutes? Keeping long work inside a request has bitten us before."},
+         {by:"diego",x:"We do not hold the request open. The service accepts the task and puts it on a queue, and separate workers process it, so a slow run never blocks the API. Happy to walk through the setup."},
+         {by:"priya",x:"Did you give tool calls their own timeouts, separate from the overall run?"},
+         {by:"diego",x:"Yes. Each tool call has a short timeout and a retry limit, and the run has a longer overall budget. When either runs out, the run pauses for a person to review instead of failing quietly."}],
+     b:"Recently helped a team prepare an internal AI agent for deployment on Kubernetes.\n\nMy focus was the platform side: creating a repeatable deployment process, configuring workload resources, and making failures easier to investigate.\n\nWe also reviewed what happens when a tool call fails, a task takes longer than expected, or an agent run needs human intervention. Those situations deserve attention alongside the successful demo.\n\nIf your team is moving an agentic AI project beyond a local prototype, happy to compare deployment approaches and share what we learned."},
     {id:"p1",a:"ana",cat:"Project update",t:"2h",aud:"Entire Organization",rx:34,lk:false,sv:false,
-     cm:[{by:"diego",x:"Platform can help with the routing changes if you want a second pair of eyes on the design."}],
-     b:"We are two weeks from locking scope on the unified checkout rollout. The LATAM pilot is showing a 12% drop in cart abandonment, but our assumptions about installment payments almost certainly do not transfer to EMEA or APAC.\n\nIf you work on payments in Berlin, Singapore or Tokyo, I would like 30 minutes with you before we finalize. Which local payment methods are non-negotiable in your market? Comment here or message me and I will open a working doc."},
-    {id:"p2",a:"lars",cat:"Project update",t:"6h",aud:"Entire Organization",rx:41,lk:false,sv:false,cm:[],
+     cm:[{by:"nadia",x:"For Germany, invoice payment and SEPA direct debit come up in almost every merchant conversation I hear. Happy to connect you with the Berlin merchant team."},
+         {by:"grace",x:"PayNow comes up constantly in our Singapore onboarding interviews. I will send you the two sessions where it came up."},
+         {by:"ana",x:"Thank you both. I have started a working doc for market requirements and will share it here on Friday."}],
+     b:"We are two weeks from locking scope on the unified checkout rollout. The LATAM pilot taught us a lot about installment payments, and I am fairly sure most of it does not transfer directly to EMEA or APAC.\n\nWhat we learned so far:\n• Customers expect to see the installment plan before they enter card details, not after.\n• Local wallets need to be on the first screen, not behind “More options”.\n• Error messages that name the customer’s bank are far easier for support to resolve.\n\nIf you work on payments in Berlin, Singapore or Tokyo, I would like 30 minutes with you before we finalize. Which local payment methods are non-negotiable in your market?"},
+    {id:"p2",a:"lars",cat:"Project update",t:"6h",aud:"Entire Organization",rx:41,lk:false,sv:false,
+     cm:[{by:"renee",x:"Does this include the brand asset library? My team searches it every day."},
+         {by:"lars",x:"Yes, it is in the nightly run as of this week. If something you published yesterday still is not showing, send me the title and I will check the indexing logs."}],
      b:"Search reindexing is now running nightly instead of weekly. In practice that means a newly published item shows up in results within a day rather than up to eight.\n\nIf your team owns content that people search for, you should notice fewer complaints. If you notice the opposite, tell me here rather than filing a ticket, I would rather hear it early."},
     {id:"p3",a:"grace",cat:"Project update",t:"1d",aud:"Entire Organization",rx:29,lk:false,sv:false,
-     cm:[{by:"hannah",x:"Happy to run two sessions with new accounts if you want qualitative alongside the funnel numbers."}],
-     b:"The onboarding funnel redesign shipped to 20% of new APAC accounts last Tuesday. Day-seven activation is up about four points, which is smaller than we hoped but holding steady.\n\nThe surprise is where people drop now. It moved from account setup to the first data import. That is a different problem and probably not one my team should solve alone."},
-    {id:"p4",a:"aiko",cat:"Project update",t:"2d",aud:"Entire Organization",rx:57,lk:false,sv:false,cm:[],
+     cm:[{by:"hannah",x:"Happy to run two sessions with new accounts if you want qualitative findings alongside the funnel data."},
+         {by:"grace",x:"Yes please. The week of 8 December would be ideal. I will message you with the accounts we picked."}],
+     b:"The onboarding funnel redesign shipped to a share of new APAC accounts last Tuesday. It is early, and I would rather not quote results until we have a full month of data.\n\nThe interesting change is where people get stuck. It has moved from account setup to the first data import, which is a different problem and probably not one my team should solve alone.\n\nIf you own anything in the import flow, I would like to compare notes before we plan January."},
+    {id:"p4",a:"aiko",cat:"Project update",t:"2d",aud:"Entire Organization",rx:57,lk:false,sv:false,
+     cm:[{by:"renee",x:"Does v3 include the updated colour tokens for marketing pages?"},
+         {by:"aiko",x:"Marketing tokens are in, under Brand. Email templates are the one gap, and those land in January."}],
      b:"Design system v3 is out of beta. Forty-one components, all with accessibility states, all documented.\n\nThe part I care about: teams no longer need to ask design for a button variant. If something is missing, open a request in the queue and we will either build it or explain why the existing pattern covers it."},
-    {id:"p5",a:"fatima",cat:"Project update",t:"3d",aud:"Entire Organization",rx:22,lk:false,sv:false,cm:[],
-     b:"We rolled the new renewal playbook across all EMEA enterprise accounts this quarter. Early signal is that the ninety-day-out check-in is doing most of the work.\n\nTwo renewals that would previously have gone to the wire closed a month early. Writing up what actually changed and will share it here rather than burying it in the CS drive."},
-    {id:"p6",a:"diego",cat:"Project update",t:"5d",aud:"Entire Organization",rx:38,lk:false,sv:false,cm:[],
-     b:"Deploy pipeline consolidation is done for the first eight services. Median deploy time went from 22 minutes to 6.\n\nRemaining services are the ones with custom build steps, which is exactly where the time is still going. If you own one of those, I will come find you, but you are welcome to find me first."},
+    {id:"k2",a:"marcus",cat:"Project update",t:"1d",aud:"Entire Organization",rx:39,lk:false,sv:false,
+     ttl:"What we are doing about four definitions of “active account”",
+     cm:[{by:"nadia",x:"Growth’s definition counts trial accounts. I have added a note to the draft explaining why, so nobody “fixes” it by accident."},
+         {by:"marcus",x:"Thanks, Nadia. That kind of context is exactly what the page was missing."}],
+     b:"Following up on my question from last week. Thanks to everyone who replied, here is the plan:\n\n• Finance’s definition stays as the reference, because it is tied to revenue recognition.\n• Every other dashboard states which definition it uses in the chart title.\n• A new definition needs a short written reason before it goes into a dashboard.\n\nThe draft definitions page is open for comments until Friday 12 December. If your team reports on accounts, please check that yours is described correctly."},
+    {id:"p5",a:"fatima",cat:"Project update",t:"3d",aud:"Entire Organization",rx:22,lk:false,sv:false,
+     cm:[{by:"sam",x:"Please send it my way. Most of the renewal surprises on the West Coast start with something said during the sales cycle."},
+         {by:"fatima",x:"Will do, Sam. I will tag you when the draft is up."}],
+     b:"We moved every EMEA enterprise account onto the new renewal playbook this quarter. The biggest change is a ninety-day-out check-in that asks one question: what would make this an easy renewal?\n\nWhat we have learned so far is that the answers are rarely about price. They are about a feature that was promised in a sales call, or a team that changed owners.\n\nI am writing up the playbook and will share it here rather than burying it in the CS drive. If you work with enterprise accounts in other regions, I would value your read on the draft."},
+    {id:"p6",a:"diego",cat:"Project update",t:"5d",aud:"Entire Organization",rx:38,lk:false,sv:false,
+     cm:[{by:"priya",x:"Identity owns two of the services with custom build steps. Can we pick a time in January?"},
+         {by:"diego",x:"Yes. I will send a hold for the second week of January and bring the template changes."}],
+     b:"Deploy pipeline consolidation is done for the first eight services. They now share one build template and one set of deploy checks, so a failed deploy looks the same no matter which team owns the service.\n\nThe remaining services are the ones with custom build steps. If you own one of those, I will come find you, but you are welcome to find me first."},
+    {id:"dp1",a:"priya",cat:"Project update",t:"2d",aud:"My Department",rx:31,lk:false,sv:false,
+     cm:[{by:"diego",x:"Platform will add the token setup to the shared deploy template, so services already on it get most of this for free."},
+         {by:"priya",x:"That makes a big difference. Let us pair on the template change next week."}],
+     b:"Identity update for Engineering: service-to-service credentials are moving to short-lived tokens, starting with internal tools in January.\n\nWhat this means for your team: if a service still uses a long-lived key, you will get a migration ticket with a suggested date. Most migrations are a configuration change and a redeploy.\n\nPlease ask questions here, so the answers are visible to everyone in Engineering."},
+    {id:"dp2",a:"tom",cat:"Project update",t:"4h",aud:"My Department",rx:18,lk:false,sv:false,
+     cm:[{by:"ana",x:"Will the dependency table be shared with the teams we name, or only with leadership?"},
+         {by:"tom",x:"With the named teams. The point is that nobody finds out about a dependency for the first time in the review."}],
+     b:"For Product Strategy: H1 planning documents are due Friday 9 January. The template is in the team drive under Planning.\n\nTwo changes from last cycle:\n• Each document opens with the decisions you need from leadership.\n• Dependencies on other teams go in a table, with a named contact for each.\n\nI am holding drop-in office hours on Tuesday 16 December and Tuesday 6 January, 9:00 to 10:00 AM PT on Google Meet. The link is on the Product Strategy calendar."},
 
     /* ---------- Question ---------- */
-    {id:"q1",a:"marcus",cat:"Question",t:"5h",aud:"Entire Organization",rx:47,lk:false,sv:false,
+    {id:"q1",a:"marcus",cat:"Question",t:"1w",aud:"Entire Organization",rx:47,lk:false,sv:false,
      cm:[{by:"ana",x:"Payments hit this in 2023 and half-solved it for the merchant side. I will dig out the doc."},
-         {by:"owen",x:"Finance uses a fourth one for revenue recognition and we cannot change it without audit sign-off. Worth knowing before you standardise."}],
+         {by:"owen",x:"Finance uses a fourth one for revenue recognition and we cannot change it without audit sign-off. Worth knowing before you standardise."},
+         {by:"marcus",x:"That is really useful, Owen. I will treat the Finance definition as fixed and map the others to it, rather than trying to replace it."}],
      b:"Running into something I suspect is not new. We have four different definitions of active account living in different dashboards, and Finance and Growth are reporting different numbers to leadership every month.\n\nBefore I propose a fix, has anyone already tried to standardize this? I would rather build on existing work than invent a fifth definition."},
-    {id:"q2",a:"tom",cat:"Question",t:"9h",aud:"Entire Organization",rx:33,lk:false,sv:false,cm:[],
+    {id:"q2",a:"tom",cat:"Question",t:"9h",aud:"Entire Organization",rx:33,lk:false,sv:false,
+     cm:[{by:"nadia",x:"Growth sends the document 48 hours ahead, and the meeting starts with the decisions needed, not updates. Anything that is only an update stays in the doc."},
+         {by:"aiko",x:"Our design reviews improved when every proposal had to include one line: what would change your mind?"},
+         {by:"tom",x:"Both are going into the draft. Nadia, could I sit in on your next review?"}],
      b:"How does your team actually run roadmap reviews? Not the official process, the real one.\n\nI am rewriting ours because the current version produces a lot of slides and very few decisions. Before I design something new I would like to know what already works somewhere in this company."},
     {id:"q3",a:"sam",cat:"Question",t:"1d",aud:"Entire Organization",rx:26,lk:false,sv:false,
-     cm:[{by:"owen",x:"Anything over 25% comes to Finance, under that it is the regional director. I will post the actual threshold doc."}],
+     cm:[{by:"owen",x:"It depends on the size of the discount. Up to the regional threshold it is your regional director; above it, the deal comes to the Finance deal desk. I will post the current threshold doc here so it is written down."},
+         {by:"sam",x:"That is the clearest answer I have had. This deal is under the threshold, so I am taking it to my regional director today."}],
      b:"Genuine question and I have asked three people already: who approves non-standard pricing on an enterprise deal?\n\nI have been told regional director, then VP Sales, then Finance. Each of them pointed at one of the others. If someone knows the real answer, a customer is waiting on me."},
-    {id:"q4",a:"owen",cat:"Question",t:"2d",aud:"Entire Organization",rx:19,lk:false,sv:false,cm:[],
+    {id:"q4",a:"owen",cat:"Question",t:"2d",aud:"Entire Organization",rx:19,lk:false,sv:false,
+     cm:[{by:"marcus",x:"Data & Analytics keeps a list for our own tools. It is partial, but it already separates data platforms from analytics tools. Happy to share it as a starting point."},
+         {by:"diego",x:"The rule we use in engineering: if production breaks when it goes away, it is infrastructure. Otherwise it is tooling."},
+         {by:"owen",x:"That rule is going straight into the doc. Marcus, yes please, I will build on your list."}],
      b:"Every quarter I spend two days recategorising engineering vendor spend because teams book similar tools under different categories.\n\nIs anyone maintaining a canonical list of what counts as infrastructure versus tooling versus data? If not I will write one, but I would rather not add a document nobody asked for."},
     {id:"q5",a:"priya",cat:"Question",t:"3d",aud:"Entire Organization",rx:44,lk:false,sv:false,
-     cm:[{by:"diego",x:"We do a written handoff in the incident channel. Not perfect but it survives people being asleep."}],
+     cm:[{by:"diego",x:"We do a written handoff in the incident channel. Not perfect, but it survives people being asleep."},
+         {by:"lars",x:"Berlin uses a handoff note with three fields: what we know, what we ruled out, what is next. It is short enough that people actually fill it in."},
+         {by:"priya",x:"The “ruled out” field is exactly what we are missing. Trying it on the next rotation."}],
      b:"On-call handoff between Bengaluru and Los Angeles keeps losing context. The incoming engineer inherits an open issue with no history of what was already ruled out.\n\nHas any team here solved this properly across time zones? I am interested in what you actually do, not what the runbook says you do."},
-    {id:"q6",a:"renee",cat:"Question",t:"4d",aud:"Entire Organization",rx:31,lk:false,sv:false,cm:[],
+    {id:"q6",a:"renee",cat:"Question",t:"4d",aud:"Entire Organization",rx:31,lk:false,sv:false,
+     cm:[{by:"aiko",x:"The design system site has the current wordmark and logo files under Brand. The shared drive folders all predate it."},
+         {by:"renee",x:"Found it, thank you. I will archive the old folders and point them at the design system instead."}],
      b:"Where is the current logo pack? I have found four folders, three of them outdated, and someone used a 2022 wordmark in a customer deck last week.\n\nI am happy to own the source of truth. I mostly need to know whether one already exists so I am not creating folder number five."},
-    {id:"q7",a:"hannah",cat:"Question",t:"6d",aud:"Entire Organization",rx:37,lk:false,sv:false,cm:[],
-     b:"Does any team have a good way of recruiting internal participants for research? Specifically people who use our own tooling daily.\n\nCold messaging works about one time in eight and I suspect there is a better channel I do not know about."},
+    {id:"q7",a:"hannah",cat:"Question",t:"6d",aud:"Entire Organization",rx:37,lk:false,sv:false,
+     cm:[{by:"yuki",x:"New joiners are often keen to help, and they see our tools with fresh eyes. I can include your call in the next New Joiners update."},
+         {by:"priya",x:"Engineering has an opt-in dogfooding list. I will ask whether research sessions can be added to it."},
+         {by:"hannah",x:"Both of these are better than cold messages. Thank you, I will send details to each of you."}],
+     b:"Does any team have a good way of recruiting internal participants for research? Specifically people who use our own tooling daily.\n\nCold messaging rarely gets a reply, and I suspect there is a better channel I do not know about."},
 
     /* ---------- Event ---------- */
-    {id:"e1",a:"yuki",cat:"Event",t:"8h",aud:"My Office",rx:62,lk:false,sv:false,cm:[],
-     b:"The Tokyo office is hosting our winter open house on 12 December, 4pm to 7pm, in the 14th floor commons.\n\nFood, a short demo showcase from the hardware team, and no slides. Partners and family are welcome. If you are visiting Tokyo that week you are already on the list, just reply here so we can count you."},
-    {id:"e2",a:"renee",cat:"Event",t:"1d",aud:"My Office",rx:48,lk:false,sv:false,cm:[],
-     b:"LA demo night is back on 18 December, 5pm, in the ground floor space.\n\nSix teams showing something they built this quarter, five minutes each, and a hard stop at 7pm. Sign up in the thread if you want a slot. Two are already taken."},
-    {id:"e3",a:"lars",cat:"Event",t:"2d",aud:"My Office",rx:35,lk:false,sv:false,cm:[],
-     b:"Berlin hack day is on 15 January. One day, any project, one rule: you have to demo something at the end even if it does not work.\n\nRemote colleagues are welcome to join a team, we will keep a video room open all day. Last year two of the hacks ended up shipping."},
-    {id:"e4",a:"owen",cat:"Event",t:"4d",aud:"My Office",rx:21,lk:false,sv:false,cm:[],
-     b:"The Dublin office is moving two floors up in February and we are running an open house on the new floor on 22 January, 4pm.\n\nCome look at where you will be sitting and tell us what is wrong with it while we can still change things. Coffee and far too many pastries."},
-    {id:"e5",a:"priya",cat:"Event",t:"5d",aud:"My Office",rx:53,lk:false,sv:false,cm:[],
-     b:"Bengaluru volunteering day is on 30 January. We are partnering with a local school on their computer lab, which mostly means setting up machines and running a short intro session for students.\n\nNo technical requirement beyond patience. Twelve spots, sign up in the thread."},
-    {id:"e6",a:"grace",cat:"Event",t:"1w",aud:"Entire Organization",rx:27,lk:false,sv:false,cm:[],
-     b:"We are running a customer roundtable in Singapore on 5 February and opening the viewing room to anyone in the company.\n\nSix APAC customers talking about onboarding, unedited. If you build anything they touch, this is a better use of an hour than reading a summary of it afterwards."},
+    {id:"e7",a:"priya",cat:"Event",t:"1d",aud:"Entire Organization",rx:66,lk:false,sv:false,
+     ev:{ds:"2025-12-11",t:"Women in Engineering panel",s:"Google Meet · 8:00 AM PT"},
+     cm:[{by:"grace",x:"The time works from Singapore only as a recording. Will it be posted here?"},
+         {by:"priya",x:"Yes, the recording goes in this thread the next day, with the questions we did not get to answered in the comments."}],
+     b:"Women in Engineering year-end panel: four engineers on moving from individual contributor to lead, and in one case back again.\n\nThursday 11 December, 4:00 to 5:00 PM GMT (8:00 AM PT, 9:30 PM IST), on Google Meet. The link is on the Women in Engineering calendar, and everyone in the company is welcome.\n\nPost your questions in the comments ahead of time and we will start with those."},
+    {id:"e1",a:"yuki",cat:"Event",t:"8h",aud:"My Office",rx:62,lk:false,sv:false,
+     ev:{ds:"2025-12-12",t:"Tokyo winter open house",s:"Tokyo office · 4:00 PM JST"},cm:[],
+     b:"The Tokyo office winter open house is on Friday 12 December, 4:00 to 7:00 PM JST, in the 14th floor commons.\n\nFood, a short demo showcase from the hardware team, and no slides. Partners and family are welcome. If you are visiting Tokyo that week, comment here and we will add you to the guest list at reception."},
+    {id:"e2",a:"renee",cat:"Event",t:"1d",aud:"My Office",rx:48,lk:false,sv:false,
+     ev:{ds:"2025-12-18",t:"LA demo night",s:"Los Angeles office · 5:00 PM PT"},
+     cm:[{by:"aiko",x:"Design systems would like a slot. We will show the new component request queue."},
+         {by:"renee",x:"You are in, Aiko. That makes three of six."}],
+     b:"LA demo night is back on Thursday 18 December, 5:00 to 7:00 PM PT, in the ground floor event space at the Los Angeles office.\n\nSix teams show something they built this quarter, five minutes each, then food. Hard stop at 7. If your team wants a slot, comment here by Friday 12 December. Two are already taken."},
+    {id:"e3",a:"lars",cat:"Event",t:"2d",aud:"My Office",rx:35,lk:false,sv:false,
+     ev:{ds:"2026-01-15",t:"Berlin hack day",s:"Berlin office · 9:30 AM CET"},
+     cm:[{by:"nadia",x:"I will bring an experiment-analysis idea. Looking for one engineer who likes messy data."}],
+     b:"Berlin hack day is on Thursday 15 January, 9:30 AM to 6:00 PM CET, in the third floor project rooms.\n\nOne day, any project, one rule: you demo something at 5 PM even if it does not work. Remote colleagues can join a team through the hack day Meet room, which stays open all day. Comment with an idea if you want people to join you."},
+    {id:"e4",a:"owen",cat:"Event",t:"4d",aud:"My Office",rx:21,lk:false,sv:false,
+     ev:{ds:"2026-01-22",t:"Dublin new floor open house",s:"Dublin office · 4:00 PM GMT"},cm:[],
+     b:"The Dublin office moves two floors up in February, and we are holding an open house on the new floor on Thursday 22 January, 4:00 to 6:00 PM GMT. Take the lifts to floor 6 and follow the signs.\n\nCome and see where you will be sitting, and tell us what is wrong with it while we can still change things. Coffee and far too many pastries."},
+    {id:"e5",a:"priya",cat:"Event",t:"5d",aud:"My Office",rx:53,lk:false,sv:false,
+     ev:{ds:"2026-01-30",t:"Bengaluru volunteering day",s:"Local school · 9:00 AM IST"},cm:[],
+     b:"Bengaluru volunteering day is on Friday 30 January, 9:00 AM to 2:00 PM IST. We are helping a local school set up their computer lab and running a short intro session for students.\n\nThe shared bus leaves the main lobby at 8:30 AM. No technical requirement beyond patience. Twelve spots; comment here to take one."},
+    {id:"e6",a:"grace",cat:"Event",t:"1w",aud:"Entire Organization",rx:27,lk:false,sv:false,
+     ev:{ds:"2026-02-05",t:"APAC customer roundtable",s:"Singapore office and Google Meet · 10:00 AM SGT"},
+     cm:[{by:"ana",x:"Would it be possible to add one question about how customers pay for add-ons?"},
+         {by:"grace",x:"Yes. Send me the wording and I will include it in the moderator guide."}],
+     b:"We are running a customer roundtable on Thursday 5 February, 10:00 to 11:30 AM SGT, and opening the viewing room to anyone in the company. That is 6:00 PM PT on Wednesday 4 February.\n\nSix APAC customers will talk about onboarding, unedited. Watch from the viewing room on level 4 of the Singapore office, or join on Google Meet; the link is in the APAC Product calendar entry.\n\nIf you build anything they touch, this is a better use of an hour than reading the summary afterwards."},
 
     /* ---------- Learning opportunity ---------- */
-    {id:"l1",a:"hannah",cat:"Learning opportunity",t:"1d",aud:"Entire Organization",rx:88,lk:false,sv:false,
-     cm:[{by:"khush",x:"Signing up. Half my discovery calls turn into me pitching, which is the opposite of the point."}],
-     b:"I am running an internal session on moderating usability interviews without leading the participant. Two dates, both recorded and posted here afterwards.\n\nIt is aimed at PMs and engineers who sit in on research and want to run their own sessions. No research background needed. Bring a study you are planning and we will work through it together."},
-    {id:"l2",a:"marcus",cat:"Learning opportunity",t:"2d",aud:"Entire Organization",rx:76,lk:false,sv:false,cm:[],
-     b:"Running SQL for people who do not write SQL, three sessions over three weeks.\n\nThe goal is not to make you an analyst. It is to get you to the point where you can answer your own simple questions instead of waiting four days for me to answer them. Bring a question you actually have."},
+    {id:"l1",a:"hannah",cat:"Learning opportunity",t:"1d",aud:"Entire Organization",rx:88,lk:true,sv:false,
+     ev:{ds:"2025-12-16",t:"Research interview skills",s:"Google Meet · 9:00 AM PT"},
+     cm:[{by:"khush",x:"Signing up. Half my discovery calls turn into me pitching, which is the opposite of the point."},
+         {by:"hannah",x:"Added you, Khush. Bring one of those calls and we will rewrite the opening questions together."},
+         {by:"grace",x:"Is there a slot for APAC? 9 AM PT is 1 AM in Singapore."},
+         {by:"hannah",x:"Yes. I am repeating it on Wednesday 17 December at 10:00 AM SGT and will add the details here."}],
+     b:"I am running an internal session on moderating usability interviews without leading the participant.\n\nTuesday 16 December, 9:00 to 10:30 AM PT (5:00 PM GMT), on Google Meet. Comment here and I will add you to the invite. The recording will be posted in this thread afterwards.\n\nIt is aimed at PMs and engineers who sit in on research and want to run their own sessions. No research background needed. Bring a study you are planning and we will work through it together."},
+    {id:"k1",a:"hannah",cat:"Learning opportunity",t:"2d",aud:"Entire Organization",rx:93,lk:false,sv:false,
+     ttl:"Three questions I cut from every interview guide",
+     cm:[{by:"ana",x:"The pricing one is painful and true. We learned it the hard way during the LATAM pilot."},
+         {by:"hannah",x:"If you still have notes from that, I would love to use them as an example in the December session."},
+         {by:"tom",x:"Could you add one example of a good replacement for each? I would share this with the whole product org."}],
+     b:"I review a lot of internal research plans, and these are the questions I now remove first:\n\n• “Would you use this?” People are generous about hypothetical futures.\n• “How much would you pay?” Answers in an interview rarely match what people do at checkout.\n• “Do you like it?” It measures politeness, not usefulness.\n\nWhat I ask instead: tell me about the last time you did this. Then I stay quiet for longer than feels comfortable.\n\nIf you have a guide you would like a second opinion on, share it in the comments."},
+    {id:"l2",a:"marcus",cat:"Learning opportunity",t:"2d",aud:"Entire Organization",rx:76,lk:false,sv:false,
+     ev:{ds:"2026-01-07",t:"SQL for people who don’t write SQL",s:"Google Meet · 11:00 AM CT"},
+     cm:[{by:"tom",x:"Signing up. My question: how many roadmap items slipped by more than a quarter last year?"},
+         {by:"marcus",x:"Perfect example, Tom. We will write that query together in session two."}],
+     b:"SQL for people who do not write SQL: three sessions on Wednesdays 7, 14 and 21 January, 11:00 AM to 12:00 PM CT, on Google Meet.\n\nThe goal is not to make you an analyst. It is to get you to the point where you can answer your own simple questions instead of waiting days for me to answer them.\n\nComment with a question you actually have, and I will build the exercises from those."},
     {id:"l3",a:"nadia",cat:"Learning opportunity",t:"3d",aud:"Entire Organization",rx:64,lk:false,sv:false,
-     cm:[{by:"tom",x:"Would love a version of this aimed at people writing their first brief. Happy to co-run it."}],
-     b:"Session on writing a product brief that survives contact with engineering. One hour, examples from real internal briefs, including two of mine that were bad.\n\nOpen to anyone who writes documents that ask other people to build things. That is a much wider group than product."},
-    {id:"l4",a:"diego",cat:"Learning opportunity",t:"4d",aud:"Entire Organization",rx:49,lk:false,sv:false,cm:[],
-     b:"Walking through a real incident review, start to finish, using a genuine outage from October.\n\nYou will see the timeline, the wrong hypotheses we chased, and how the writeup ended up. Useful if you have ever been added to an incident channel and had no idea what was expected of you."},
-    {id:"l5",a:"yuki",cat:"Learning opportunity",t:"6d",aud:"Entire Organization",rx:58,lk:false,sv:false,cm:[],
-     b:"Workshop for new and nearly-new managers on running difficult conversations. Two hours, small group, a lot of role play which everyone dreads and then finds useful.\n\nOpen to anyone managing people or about to. Also open to people who just want to be better at disagreeing."},
+     ev:{ds:"2025-12-09",t:"Writing product briefs",s:"Google Meet · 8:00 AM PT"},
+     cm:[{by:"tom",x:"Would love a version of this aimed at people writing their first brief. Happy to co-run it."},
+         {by:"nadia",x:"Yes, let us do a first-brief version in January, Tom. I will send you the outline."}],
+     b:"Session on writing a product brief that survives contact with engineering: Tuesday 9 December, 5:00 to 6:00 PM CET (8:00 AM PT), on Google Meet. The invite is on the Product Strategy Guild calendar.\n\nOne hour, with examples from real internal briefs, including two of mine that were bad.\n\nOpen to anyone who writes documents that ask other people to build things. That is a much wider group than product."},
+    {id:"l4",a:"diego",cat:"Learning opportunity",t:"4d",aud:"Entire Organization",rx:49,lk:false,sv:false,
+     cm:[{by:"sam",x:"Useful even for people outside engineering. I finally understand the difference between mitigated and resolved."},
+         {by:"diego",x:"That distinction trips up almost everyone. It is the first thing I explain now."}],
+     b:"I recorded a walkthrough of a real incident review, start to finish, using a genuine outage from October. The recording and the final writeup are on the Platform team’s incident review page.\n\nYou will see the timeline, the wrong hypotheses we chased, and how the writeup ended up. Useful if you have ever been added to an incident channel and had no idea what was expected of you."},
+    {id:"l5",a:"yuki",cat:"Learning opportunity",t:"6d",aud:"Entire Organization",rx:58,lk:false,sv:false,
+     ev:{ds:"2026-01-14",t:"Difficult conversations workshop",s:"Tokyo office and Google Meet · 10:00 AM JST"},
+     cm:[{by:"priya",x:"Recommending this to two new leads on my team."},
+         {by:"yuki",x:"Thank you, Priya. If the Tokyo time does not work for them, the Americas session has space."}],
+     b:"Workshop for new and nearly-new managers on running difficult conversations. Two hours, small group, and a lot of role play, which everyone dreads and then finds useful.\n\nWednesday 14 January, 10:00 AM to 12:00 PM JST, in the Tokyo office or on Google Meet. A second session for the Americas runs on Thursday 15 January, 9:00 to 11:00 AM PT on Google Meet. Comment with your preferred session and I will send the invite.\n\nOpen to anyone managing people or about to. Also open to people who just want to be better at disagreeing."},
     {id:"l6",a:"fatima",cat:"Learning opportunity",t:"1w",aud:"Entire Organization",rx:33,lk:false,sv:false,cm:[],
-     b:"How to read a customer contract without a legal background. Forty-five minutes on the clauses that actually change what we can promise.\n\nAimed at anyone in CS, sales, or product who has ever agreed to something in a call and then found out it was not ours to agree to."},
+     b:"How to read a customer contract without a legal background. The recording of last week’s 45-minute session is now in the Customer Success learning library, with the slides.\n\nIt covers the clauses that actually change what we can promise. Aimed at anyone in CS, sales or product who has agreed to something in a call and then found out it was not ours to agree to."},
 
     /* ---------- Idea ---------- */
-    {id:"i1",a:"diego",cat:"Idea",t:"1d",aud:"Entire Organization",rx:53,lk:false,sv:false,cm:[],
+    {id:"i1",a:"diego",cat:"Idea",t:"6d",aud:"Entire Organization",rx:53,lk:false,sv:false,
+     cm:[{by:"lars",x:"Search would try it. Our deploy logs are one of the worst offenders."},
+         {by:"diego",x:"Great. I will send you the one-page sketch this week."}],
      b:"Half our services log deploy events in a format nobody agreed on, so incident review starts with twenty minutes of archaeology.\n\nRough idea: one shared deploy-event schema, adopted service by service, no big migration. I have a one-page sketch. Looking for two or three teams willing to try it on a low-risk service first."},
     {id:"i2",a:"tom",cat:"Idea",t:"2d",aud:"Entire Organization",rx:91,lk:false,sv:false,
-     cm:[{by:"nadia",x:"Strongly in favour. My team spends about a day a week on that deck and I could not tell you who reads it."}],
-     b:"Proposal: kill the weekly status deck and replace it with a written update in this space.\n\nThe deck takes roughly forty person-hours a week across the org and I cannot find anyone who reads it end to end. A written update is searchable, and people can respond to it, which the deck never allowed."},
-    {id:"i3",a:"aiko",cat:"Idea",t:"3d",aud:"Entire Organization",rx:42,lk:false,sv:false,cm:[],
+     cm:[{by:"nadia",x:"Strongly in favour. My team spends most of Monday morning on that deck and I could not tell you who reads it."},
+         {by:"grace",x:"One request: a fixed structure, so I can find the risks quickly."},
+         {by:"tom",x:"Agreed. I will draft a template with Decisions, Risks and Asks at the top and share it here."}],
+     b:"Proposal: replace the weekly status deck with a short written update posted here.\n\nThe deck takes a lot of time to assemble, and I cannot find anyone who reads it end to end. A written update is searchable, links to the actual work, and people can respond to it, which the deck never allowed.\n\nI would like to trial this with two teams in January. What would you need from a written update to stop missing the deck?"},
+    {id:"i3",a:"aiko",cat:"Idea",t:"3d",aud:"Entire Organization",rx:42,lk:false,sv:false,
+     cm:[{by:"renee",x:"This would help marketing a lot. We never know who to ask."},
+         {by:"aiko",x:"That is exactly the gap. The queue will also show who picked up each request."}],
      b:"Every team that needs a new component currently DMs a designer. That means the request depends on who you happen to know.\n\nIdea: one open queue where anyone can request a component and see what is already requested. Slower for the well-connected, considerably faster for everyone else."},
-    {id:"i4",a:"sam",cat:"Idea",t:"5d",aud:"Entire Organization",rx:36,lk:false,sv:false,cm:[],
-     b:"Sales hears the same four objections constantly and product hears them second-hand, months later, filtered through a QBR.\n\nIdea: log objections in one place at the moment they happen, tagged by product area. Five seconds per call. I will run it manually for a quarter to prove it is worth building."},
-    {id:"i5",a:"owen",cat:"Idea",t:"1w",aud:"Entire Organization",rx:24,lk:false,sv:false,cm:[],
-     b:"Most budget questions I get are things a dashboard could answer. What have we spent, against what, how much is left.\n\nIdea: a self-serve view for team leads, updated weekly. I would rather spend my time on the decisions than on being a lookup service."},
+    {id:"i4",a:"sam",cat:"Idea",t:"5d",aud:"Entire Organization",rx:36,lk:false,sv:false,
+     cm:[{by:"grace",x:"Onboarding would love the “did not understand setup” objections. Could the tags include onboarding?"},
+         {by:"sam",x:"Adding an onboarding tag now."}],
+     b:"Sales hears the same four objections constantly, and product hears them second-hand, months later, filtered through a QBR.\n\nIdea: log objections in one place at the moment they happen, tagged by product area. Five seconds per call. I will run it manually for a quarter to see whether it is worth building. Which product areas should the tags cover?"},
+    {id:"i5",a:"owen",cat:"Idea",t:"1w",aud:"Entire Organization",rx:24,lk:false,sv:false,
+     cm:[{by:"priya",x:"Team leads in Bengaluru would use this every week. Please include committed spend, not just actuals."},
+         {by:"owen",x:"Good call. Committed spend is the number people actually ask me about."}],
+     b:"Most budget questions I get are things a dashboard could answer. What have we spent, against what, and how much is left.\n\nIdea: a self-serve view for team leads, updated weekly. I would rather spend my time on the decisions than on being a lookup service. What would you want to see on it first?"},
+
+    /* ---------- Poll ---------- */
+    {id:"pl1",a:"tom",cat:"Poll",t:"7h",aud:"Entire Organization",rx:58,lk:false,sv:false,
+     cm:[{by:"nadia",x:"One quarter, with a lighter outline of the next one. Anything longer turns into fiction for us."},
+         {by:"tom",x:"That two-level version keeps coming up. I will build the template around it."}],
+     b:"Before I rewrite the planning template: how far ahead does your team commit to a plan that actually holds?",
+     poll:{voted:1,opts:[{t:"Two to four weeks",v:41},{t:"One quarter",v:88},{t:"Two quarters",v:23},{t:"We don’t commit to a fixed horizon",v:106}]}},
+    {id:"pl2",a:"aiko",cat:"Poll",t:"3d",aud:"Entire Organization",rx:44,lk:false,sv:false,
+     cm:[{by:"sam",x:"Closest existing one, every time. I did not know requests were an option until this post."}],
+     b:"Design system question. When a component you need does not exist yet, what do you usually do?",
+     poll:{voted:null,opts:[{t:"Ask a designer directly",v:74},{t:"Build a one-off in my product",v:52},{t:"Adapt the closest existing component",v:61},{t:"Wait for the design system team",v:29}]}},
+    {id:"pl3",a:"yuki",cat:"Poll",t:"4d",aud:"Entire Organization",rx:37,lk:false,sv:false,
+     cm:[{by:"lars",x:"Written guide, as long as it has real examples. I watch recordings at double speed and still miss things."},
+         {by:"yuki",x:"That matches what we hear in onboarding feedback. Next year we will publish a written guide alongside every recording."}],
+     b:"Planning next year’s learning programme. When you need to learn a new internal tool, which format helps you most?",
+     poll:{voted:null,opts:[{t:"Live session with Q&A",v:46},{t:"Recorded walkthrough",v:83},{t:"Written guide with examples",v:112},{t:"Pairing with a colleague",v:57}]}},
 
     /* ---------- Employee community ---------- */
-    /* ---------- Poll ---------- */
-    {id:"pl1",a:"tom",cat:"Poll",t:"7h",aud:"Entire Organization",rx:58,lk:false,sv:false,cm:[],
-     b:"Quick one before I rewrite the planning template. How far ahead does your team actually plan, in a way that survives contact with reality?",
-     poll:{voted:null,opts:[{t:"Two weeks",v:41},{t:"One quarter",v:88},{t:"Two quarters",v:23},{t:"We plan, then improvise",v:106}]}},
-    {id:"pl2",a:"aiko",cat:"Poll",t:"3d",aud:"Entire Organization",rx:44,lk:false,sv:false,cm:[],
-     b:"Design system question. When a component you need does not exist yet, what do you actually do?",
-     poll:{voted:null,opts:[{t:"Ask a designer directly",v:74},{t:"Build a one-off",v:52},{t:"Use the closest existing one",v:61},{t:"Ship it slightly ugly",v:29}]}},
-
     {id:"c1",a:"priya",cat:"Employee community",t:"2d",aud:"Entire Organization",rx:119,lk:false,sv:false,
      cm:[{by:"yuki",x:"Adding this to the APAC newsletter so the Tokyo and Bengaluru teams see it in time."}],
      b:"Our Women in Engineering network is opening our monthly mentoring circles to anyone across the company, not just engineering.\n\nThe next circle is on negotiating scope, which is the thing most people tell us they struggle with. Sign-ups close Friday. Everyone is welcome, including people who only want to listen."},
-    {id:"c2",a:"nadia",cat:"Employee community",t:"3d",aud:"Entire Organization",rx:67,lk:false,sv:false,cm:[],
-     b:"The working parents network meets on the first Wednesday of every month, and we have moved it to a time that works for both European and US colleagues.\n\nNo agenda. Mostly logistics, school holidays, and the ongoing question of what to do in August. New parents especially welcome."},
-    {id:"c3",a:"fatima",cat:"Employee community",t:"4d",aud:"Entire Organization",rx:54,lk:false,sv:false,cm:[],
-     b:"Language exchange is starting again in January. Thirty minutes a week, paired with someone learning your language while you learn theirs.\n\nWe have people offering Arabic, Portuguese, Japanese, German and Tamil so far. Beginners are the point, not a problem."},
+    {id:"g1",a:"priya",cat:"Employee community",t:"5d",aud:"Selected Employee Groups",groups:["Women in Engineering Network"],rx:42,lk:false,sv:false,
+     cm:[{by:"hannah",x:"More sessions in European afternoons, please. Most of the current ones land late in the evening for London."},
+         {by:"aiko",x:"A design track. Several of us would come."},
+         {by:"priya",x:"Both noted. We will share the draft programme with members in January."}],
+     b:"For network members: we are planning next year’s programme and would like your input before we fix anything.\n\nReply with one thing you would like more of, and one thing we could stop doing. Short answers are perfect.\n\nThis post is shared with network members only, so please be candid."},
+    {id:"c2",a:"nadia",cat:"Employee community",t:"3d",aud:"Entire Organization",rx:67,lk:false,sv:false,
+     cm:[{by:"sam",x:"Joining from LA for the first time next month. Thank you for moving the time."}],
+     b:"The working parents network meets on the first Wednesday of every month, now at 5:00 PM CET (8:00 AM PT) on Google Meet, so it works for both European and US colleagues.\n\nNo agenda. Mostly logistics, school holidays, and the ongoing question of what to do in August. New parents especially welcome."},
+    {id:"c3",a:"fatima",cat:"Employee community",t:"4d",aud:"Entire Organization",rx:54,lk:false,sv:false,
+     cm:[{by:"ana",x:"Happy to offer Portuguese. I would like to learn Arabic in return."},
+         {by:"fatima",x:"Then we are a pair, Ana. I will send you a first slot in January."}],
+     b:"Language exchange is starting again in January. Thirty minutes a week, paired with someone learning your language while you learn theirs.\n\nWe have people offering Arabic, Portuguese, Japanese, German and Tamil so far. Comment with what you can offer and what you want to learn. Beginners are the point, not a problem."},
     {id:"c4",a:"marcus",cat:"Employee community",t:"5d",aud:"Entire Organization",rx:71,lk:false,sv:false,cm:[],
-     b:"Coffee roulette is back and this round is aimed at people who joined in the last six months.\n\nYou get paired with someone random from another department for a half-hour call. No agenda, no follow-up expected. It is the cheapest way I know to find out what other teams actually do."},
-    {id:"c5",a:"ana",cat:"Employee community",t:"6d",aud:"Entire Organization",rx:46,lk:false,sv:false,cm:[],
-     b:"The LATAM employee network is now formally a thing, covering S\u00e3o Paulo, Mexico City and everyone working remotely across the region.\n\nFirst meeting is on 20 January. We will talk about what the group should actually do, rather than me deciding that on everyone's behalf."},
-    {id:"c6",a:"aiko",cat:"Employee community",t:"1w",aud:"My Office",rx:39,lk:false,sv:false,cm:[],
+     b:"Coffee roulette is back, and this round is aimed at people who joined in the last six months.\n\nYou get paired with someone random from another department for a half-hour call. No agenda, no follow-up expected. It is the cheapest way I know to find out what other teams actually do."},
+    {id:"c5",a:"ana",cat:"Employee community",t:"6d",aud:"Entire Organization",rx:46,lk:false,sv:false,
+     ev:{ds:"2026-01-20",t:"LATAM employee network kickoff",s:"Google Meet · 12:00 PM BRT"},cm:[],
+     b:"The LATAM employee network is now formally a thing, covering São Paulo, Mexico City and everyone working remotely across the region.\n\nFirst meeting is on Tuesday 20 January, 12:00 to 1:00 PM BRT, on Google Meet. We will talk about what the group should actually do, rather than me deciding that on everyone’s behalf."},
+    {id:"c6",a:"aiko",cat:"Employee community",t:"1w",aud:"My Office",rx:39,lk:false,sv:false,
+     cm:[{by:"diego",x:"The Thursday group is a good start if you have never run with others. Nobody checks pace."}],
      b:"The LA running club goes out Tuesdays at 7am and Thursdays at 6pm. Roughly five kilometres, deliberately slow, nobody gets left behind.\n\nWe have people who have never run before and one person training for a marathon. Both are fine. Meet at the lobby."}
   ];
 
   /* Topics are tags on real posts; the counts in the rail are computed from them. */
-  var TOPICS=[{n:"Unified checkout rollout",ids:["p1"]},{n:"Data definitions",ids:["q1","q4"]},
+  var TOPICS=[{n:"Agentic AI on Kubernetes",ids:["d1","d2"]},{n:"Data definitions",ids:["q1","q4","k2"]},
               {n:"Design system v3",ids:["p4","i3","pl2"]},{n:"Incident review process",ids:["l4","i1","q5"]},
-              {n:"Onboarding funnel",ids:["p3","e6"]},{n:"Mentoring circles",ids:["c1","l5"]}];
+              {n:"Onboarding funnel",ids:["p3","e6"]},{n:"Women in Engineering",ids:["c1","e7","g1"]}];
   TOPICS.forEach(function(t){t.ids.forEach(function(id){
     var po=POSTS.filter(function(x){return x.id===id;})[0]; if(po) po.topics=(po.topics||[]).concat(t.n);});});
-  var EVENTS=[{m:"DEC",d:"12",t:"Tokyo winter open house",s:"Tokyo office \u00b7 4:00 PM JST"},
-              {m:"DEC",d:"16",t:"Research skills session",s:"Online \u00b7 Open to all employees"},
-              {m:"DEC",d:"18",t:"LA demo night",s:"Los Angeles office \u00b7 5:00 PM PST"},
-              {m:"JAN",d:"15",t:"Berlin hack day",s:"Berlin office \u00b7 All day"}];
 
   var GROUPS=[{t:"Women in Engineering Network",s:"1,240 members \u00b7 You are a member"},
               {t:"Product Strategy Guild",s:"318 members \u00b7 You are a member"},
@@ -1778,7 +1951,7 @@
     }return true;}
 
   function passQ(po){var ts=toks(st.q); if(!ts.length)return true; var a=P[po.a];
-    var hay=fold([po.b,po.cat,a.name,a.title,a.dept,a.office].concat(po.topics||[]).join(" "));
+    var hay=fold([po.ttl||"",po.b,po.cat,a.name,a.title,a.dept,a.office].concat(po.topics||[]).join(" "));
     return ts.every(function(t){return hit(hay,t);});}
 
   function list(){
@@ -1837,6 +2010,13 @@
     var keep=[true, others>=15, others>=40];
     return '<span class="rxs" aria-hidden="true">'+parts.filter(function(p,i){return keep[i];}).join("")+'</span>';
   }
+  /* Whole-number percentages that add up to 100 (largest remainder), from the same counts as the total. */
+  function pollPcts(opts,total){
+    if(!total) return opts.map(function(){return 0;});
+    var raw=opts.map(function(o){return o.v*100/total;}), out=raw.map(Math.floor), left=100-out.reduce(function(a,b){return a+b;},0);
+    raw.map(function(r,i){return {i:i,f:r-out[i]};}).sort(function(a,b){return b.f-a.f||a.i-b.i;}).slice(0,left).forEach(function(x){out[x.i]++;});
+    return out;
+  }
   function pollHTML(po){
     if(!po.poll) return "";
     var total=po.poll.opts.reduce(function(s,o){return s+o.v;},0);
@@ -1845,8 +2025,9 @@
       body=po.poll.opts.map(function(o,i){
         return '<button class="popt jvote" data-i="'+i+'">'+esc(o.t)+'</button>';}).join("");
     } else {
+      var pcts=pollPcts(po.poll.opts,total);
       body=po.poll.opts.map(function(o,i){
-        var pct= total? Math.round(o.v/total*100) : 0;
+        var pct=pcts[i];
         return '<div class="pres'+(po.poll.voted===i?" mine":"")+'">'+
           '<div class="fill" style="width:'+pct+'%"></div>'+
           '<div class="lab"><span>'+esc(o.t)+(po.poll.voted===i?" \u2713":"")+'</span><span>'+pct+'%</span></div></div>';}).join("");
@@ -1857,9 +2038,9 @@
   }
 
   /* Long posts show three lines and "…more", like the LinkedIn feed; fixClamps() drops it when the text fits. */
-  function bodyHTML(po){
-    var u=cui(po.id), long=!u.more&&(po.b.length>180||/\n/.test(po.b));
-    return '<div class="pbw"><div class="pbody'+(long?' clamp':'')+'" tabindex="-1">'+esc(po.b)+'</div>'+
+  function bodyHTML(po,full){
+    var u=cui(po.id), long=!full&&!u.more&&(po.b.length>180||/\n/.test(po.b));
+    return (po.ttl?'<div class="pttl">'+esc(po.ttl)+'</div>':'')+'<div class="pbw"><div class="pbody'+(po.ttl?' hasttl':'')+(long?' clamp':'')+'" tabindex="-1">'+esc(po.b)+'</div>'+
       (long?'<button class="seemore" aria-label="See more of this post" aria-expanded="false">…more</button>':'')+'</div>';
   }
   function fixClamps(root){
@@ -1878,12 +2059,12 @@
     return '<div class="psoc">'+(po.rx?'<span class="rxwrap">'+rxHTML(po)+'<span class="rxn">'+po.rx+'</span></span>':'<span></span>')+
       (n?'<button class="cmct" data-a="comment" aria-label="Show '+n+' comment'+(n===1?'':'s')+'">'+n+' comment'+(n===1?'':'s')+'</button>':'')+'</div>';
   }
-  function postHTML(po){
+  function postHTML(po,full){
     if(po.hid) return hidHTML(po);
     var a=P[po.a], pub=!!po.pub;
     var cms=po.cm.map(function(c){var cp=P[c.by];
       return '<div class="cmt"><button class="opro cav" data-per="'+c.by+'" aria-label="View profile of '+esc(cp.name)+'">'+av(cp,"s32")+'</button>'+
-        '<div class="bub"><div class="n"><button class="opro cnm" data-per="'+c.by+'">'+esc(cp.name)+'</button></div>'+
+        '<div class="bub"><div class="n"><button class="opro cnm" data-per="'+c.by+'">'+esc(cp.name)+'</button>'+(c.by===po.a?'<span class="cauth">Author</span>':'')+'</div>'+
         '<div class="r">'+esc(pub?headline(cp):cp.title)+'</div><div class="x">'+esc(c.x)+'</div></div></div>';}).join("");
 
     return '<article class="card post" data-p="'+po.id+'">'+
@@ -1895,11 +2076,11 @@
           '<div class="phl">'+(pub?esc(headline(a)):esc(a.title)+' · '+esc(a.office))+'</div>'+
           (pub?'<div class="pmeta">'+esc(po.t)+' '+DOT+' '+globe(12)+'</div>'
              :'<div class="pmeta mwrap"><span class="pmlist"><span class="mseg">'+esc(po.t)+'</span><span class="mseg"><span class="pin">'+LOCK+'Internal</span></span>'+
-              '<span class="mseg">'+esc(audLabel(po))+'</span><span class="mseg">'+esc(po.cat)+'</span></span></div>')+
+              '<span class="mseg"><span class="mtx">'+esc(audLabel(po))+'</span></span><span class="mseg">'+esc(po.cat)+'</span></span></div>')+
         '</div>'+
         '<button class="pmore" aria-haspopup="menu" aria-expanded="false" aria-label="More options for '+esc(a.name)+'’s post"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>'+
       '</div>'+
-      bodyHTML(po)+
+      bodyHTML(po,full)+
       pollHTML(po)+
       socHTML(po)+
       '<div class="pacts">'+
@@ -1952,7 +2133,7 @@
     $("#feed").innerHTML=h; fixClamps($("#feed"));
     $("#savedCt").textContent=nSaved;
     $("#lkSaved").classList.toggle("on",st.view==="saved");
-    renderHome();
+    renderHome(); railLists();
   }
 
   function rails(){
@@ -1960,13 +2141,25 @@
       return '<button class="prow opro" data-per="'+id+'">'+av(p)+
         '<span><span class="n">'+esc(p.name)+'</span><br><span class="r">'+esc(p.title)+'<br>'+
         esc(p.office)+'</span></span></button>';}).join("");
-    $("#topics").innerHTML=TOPICS.map(function(t){
-      var n=POSTS.filter(function(p){return canSee(p,ME)&&(p.topics||[]).indexOf(t.n)>-1;}).length;
+    railLists();
+  }
+  /* Topic counts and upcoming events come from the posts the viewer can see right now, so hiding a post,
+     or an office-only event elsewhere, never shows up here. Each event opens its post. */
+  var MON=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+  var railH={};
+  function setHTML(sel,h){ if(railH[sel]!==h){ railH[sel]=h; $(sel).innerHTML=h; } }  /* unchanged lists keep their elements (and focus) */
+  function railLists(){
+    var live=POSTS.filter(function(p){return !p.hid&&canSee(p,ME);});
+    setHTML("#topics",TOPICS.map(function(t){
+      var n=live.filter(function(p){return (p.topics||[]).indexOf(t.n)>-1;}).length;
       return '<button class="trow jtop" data-t="'+esc(t.n)+'"><span class="n">'+esc(t.n)+
-        '</span><span class="c">'+n+' post'+(n===1?'':'s')+'</span></button>';}).join("");
-    $("#events").innerHTML=EVENTS.map(function(e){
-      return '<div class="erow"><div class="dbox"><div class="m">'+e.m+'</div><div class="d">'+e.d+'</div></div>'+
-        '<div><div class="t">'+esc(e.t)+'</div><div class="s">'+esc(e.s)+'</div></div></div>';}).join("");
+        '</span><span class="c">'+n+' post'+(n===1?'':'s')+'</span></button>';}).join(""));
+    var evs=live.filter(function(p){return p.ev;}).sort(function(a,b){return a.ev.ds<b.ev.ds?-1:a.ev.ds>b.ev.ds?1:0;}).slice(0,4);
+    setHTML("#events",evs.length?evs.map(function(p){var d=p.ev.ds.split("-");
+      return '<button class="erow jpv" data-pv="'+p.id+'"><span class="dbox" aria-hidden="true"><span class="m">'+MON[+d[1]-1]+'</span><span class="d">'+(+d[2])+'</span></span>'+
+        '<span><span class="t">'+esc(p.ev.t)+'</span><span class="s">'+esc(p.ev.s)+'</span>'+
+        '<span class="sr">, '+MON[+d[1]-1].charAt(0)+MON[+d[1]-1].slice(1).toLowerCase()+' '+(+d[2])+'. Open the post.</span></span></button>';}).join("")
+      :'<div class="erow"><span class="s">No upcoming events you can see.</span></div>');
   }
 
   /* modals can stack (profile -> company-chat handoff); each remembers where focus came from */
@@ -1981,8 +2174,19 @@
   function focusables(root){return Array.prototype.filter.call(root.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])'),
     function(e){return !e.disabled&&e.offsetParent!==null&&!e.closest("[inert]");});}
   function closeAllM(){ mstack.forEach(function(m){$("#"+m.id).hidden=true;}); mstack=[]; document.body.style.overflow=""; syncInert(); }
+  /* A selector for the control that opened a dialog, so focus can return to its re-rendered copy
+     (a like in the post viewer re-renders the feed and the profile activity underneath). */
+  function selOf(el){
+    if(!el||!el.getAttribute||el===document.body) return null; if(el.id) return "#"+el.id;
+    var s=(el.classList[0]?"."+el.classList[0]:el.tagName.toLowerCase());
+    Array.prototype.forEach.call(el.attributes,function(a){ if(/^data-/.test(a.name)) s+='['+a.name+'="'+a.value+'"]'; });
+    var art=el.closest("[data-p],[data-act]");
+    if(art&&art!==el) s=(art.hasAttribute("data-act")?'[data-act="'+art.getAttribute("data-act")+'"]':'[data-p="'+art.getAttribute("data-p")+'"]')+" "+s;
+    var box=(art&&art!==el?art:el).parentNode; box=box&&box.closest&&box.closest("[id]"); if(box) s="#"+box.id+" "+s;
+    return s;
+  }
   function openM(id){
-    if($("#"+id).hidden) mstack.push({id:id,f:document.activeElement});
+    if($("#"+id).hidden) mstack.push({id:id,f:document.activeElement,sel:selOf(document.activeElement)});
     $("#"+id).hidden=false; $("#"+id).style.zIndex=String(120+mstack.length); document.body.style.overflow="hidden"; syncInert();  /* newest dialog on top */
     var f=$("#"+id).querySelector("button,textarea,input,select"); if(f)f.focus();}
   function closeM(id){
@@ -1991,8 +2195,11 @@
     var i=-1; mstack.forEach(function(m,k){if(m.id===id)i=k;});
     var ent= i>=0 ? mstack.splice(i,1)[0] : null;
     if(!mstack.length) document.body.style.overflow="";
+    if(id==="postModal"){ pvId=null; if(!$("#profModal").hidden) renderAct(); }
     syncInert();
-    if(ent&&ent.f&&ent.f.focus&&document.body.contains(ent.f)) ent.f.focus();}
+    if(ent&&ent.f&&!document.body.contains(ent.f)&&ent.sel){ try{ ent.f=document.querySelector(ent.sel); }catch(x){ ent.f=null; } }
+    if(ent&&ent.f&&ent.f.focus&&document.body.contains(ent.f)) ent.f.focus();
+    else if(ent&&id==="postModal"&&!$("#profModal").hidden){ var ah=$("#actHd"); if(ah) ah.focus(); }}
 
   document.addEventListener("click",function(e){
     var c=e.target.closest("[data-close]"); if(c) closeM(c.getAttribute("data-close"));
@@ -2015,8 +2222,71 @@
     if(!$("#convo").hidden && $("#convo").contains(document.activeElement)) closeConvo();
   });
 
+  /* ---------- profile activity ----------
+     The same post records as the feed. On Inside, a Google employee's profile lists their internal posts that
+     the viewer is allowed to see (the same canSee() audience check as the feed). Profiles opened anywhere else
+     in LinkedIn list public posts only. Internal posts never appear there, and drafts are not posts. */
+  var prof={id:null,ctx:"public",all:false}, pvId=null;
+  function actPosts(id){
+    if(prof.ctx==="inside") return P[id].ext?[]:POSTS.filter(function(po){return po.a===id&&!po.hid&&canSee(po,ME);});
+    return PUB.filter(function(po){return po.a===id&&!po.hid;});
+  }
+  function firstSentence(b){ var m=/^([^\n]*?[.?!])(\s|$)/.exec(b), f=(m?m[1]:b.split("\n")[0]);
+    if(f.length>90){ f=f.slice(0,88).replace(/\s+\S*$/,"")+"\u2026"; } return f; }
+  function actItemHTML(po){
+    var ttl=po.ttl||firstSentence(po.b), rest=po.ttl?po.b:po.b.slice(firstSentence(po.b).replace(/\u2026$/,"").length).replace(/^\s+/,"");
+    var n=po.cm.length, eng=[];
+    if(po.rx) eng.push('<span class="rxwrap">'+rxHTML(po)+'<span>'+po.rx+(po.lk?' \u00b7 including you':'')+'</span></span>');
+    if(po.poll){ var tv=po.poll.opts.reduce(function(s,o){return s+o.v;},0); eng.push('<span>'+tv+' vote'+(tv===1?'':'s')+(po.poll.voted!==null?' \u00b7 you voted':'')+'</span>'); }
+    if(n) eng.push('<button class="actcm" data-act-open="'+po.id+'">'+n+' comment'+(n===1?'':'s')+'</button>');
+    var meta=po.pub?esc(po.t)+' '+DOT+' '+globe(12)+' Public'
+      :'<span class="mseg">'+esc(po.t)+'</span><span class="mseg"><span class="pin">'+LOCK+'Internal</span></span><span class="mseg"><span class="mtx">'+esc(audLabel(po))+'</span></span><span class="mseg">'+esc(po.cat)+'</span>';
+    return '<li class="actitem" data-act="'+po.id+'">'+
+      '<div class="actby">'+esc(po.a===ME?"You":firstName(P[po.a]))+' posted this</div>'+
+      '<button class="actopen" data-act-open="'+po.id+'">'+esc(ttl)+'</button>'+
+      (rest?'<div class="actex">'+esc(rest)+'</div>':'')+
+      '<div class="pmeta'+(po.pub?'':' mwrap')+' actmeta">'+(po.pub?meta:'<span class="pmlist">'+meta+'</span>')+'</div>'+
+      (eng.length?'<div class="acteng">'+eng.join('<span aria-hidden="true">\u00b7</span>')+'</div>':'')+'</li>';
+  }
+  function actHTML(id){
+    var p=P[id], me=(id===ME), ins=(prof.ctx==="inside"&&!p.ext), L=actPosts(id).slice().sort(function(a,b){return age(a.t)-age(b.t);});
+    var show=prof.all?L:L.slice(0,3), fn=me?"You":firstName(p);
+    var sub=ins?(me?"Your posts inside Google. Only colleagues in each post\u2019s audience can see them."
+                   :"Posts "+fn+" shared inside Google that you can see.")
+               :(me?"Your public LinkedIn posts.":"Public posts on LinkedIn.");
+    return '<section class="psec actsec" aria-labelledby="actHd"><h3 id="actHd" tabindex="-1">'+(ins?LOCK.replace('width="12" height="12"','width="16" height="16"')+' Recent internal activity':'Activity')+'</h3>'+
+      '<p class="actsub">'+esc(sub)+(L.length?' '+L.length+' post'+(L.length===1?'':'s')+'.':'')+'</p>'+
+      (L.length?'<ul class="actlist">'+show.map(actItemHTML).join("")+'</ul>'+
+        (L.length>3?'<div class="actfoot"><button class="jactall" aria-expanded="'+prof.all+'">'+(prof.all?'Show fewer posts':'Show all '+L.length+' posts')+'</button></div>':'')
+       :'<div class="actempty">'+esc(ins?(me?"You haven\u2019t posted inside Google yet. Posts you share on Inside will appear here."
+                                          :fn+" hasn\u2019t shared any posts inside Google that you can see.")
+                                       :(me?"You haven\u2019t posted publicly yet.":fn+" hasn\u2019t posted publicly yet."))+'</div>')+
+      '</section>';
+  }
+  function renderAct(){ var el=$("#profAct"); if(el&&prof.id) el.innerHTML=actHTML(prof.id); }
+
+  /* Full post or discussion in a dialog. It renders the same record with the same handlers as the feed. */
+  function renderPV(force){
+    if(!pvId||(!force&&$("#postModal").hidden)) return; var po=findPost(pvId); if(!po) return;
+    $("#pvTtl").textContent=(po.a===ME?"Your":P[po.a].name+"\u2019s")+" post";
+    $("#pvBody").innerHTML=postHTML(po,true);
+  }
+  function openPostView(pid,discuss){
+    var po=findPost(pid); if(!po) return;
+    var from=document.activeElement;
+    if(!$("#postModal").hidden){ closeM("postModal"); if(from&&document.body.contains(from)) from.focus(); }
+    pvId=pid; if(discuss||po.cm.length) cui(pid).open=true;
+    renderPV(true); openM("postModal");
+    if(discuss){ var ci=$("#pvBody .cform input"); if(ci) ci.focus(); }
+  }
+
   function openProfile(id){
     var p=P[id]; if(!p) return; var me=(id===ME);
+    var wasOpen=!$("#profModal").hidden;
+    if(wasOpen&&!$("#postModal").hidden){ closeM("postModal"); if(id===prof.id) return; }
+    if(!wasOpen) prof.ctx=(cur==="inside")?"inside":"public";
+    if(id!==prof.id||!wasOpen) prof.all=false;
+    prof.id=id;
     var exp=p.exp.map(function(x){
       var logo = x.c==="Google" ? '<div class="xlogo g">'+GT(40,26)+'</div>'
         : '<div class="xlogo" style="background:'+p.c+'">'+esc(x.c.charAt(0))+'</div>';
@@ -2042,11 +2312,13 @@
       '</div>';
     $("#profBody").innerHTML=
       '<section class="psec"><h3>About</h3><p>'+esc(p.about)+'</p></section>'+
+      '<div id="profAct">'+actHTML(id)+'</div>'+
       '<section class="psec"><h3>Experience</h3>'+exp+'</section>'+
       (p.edu.length?'<section class="psec"><h3>Education</h3>'+edu+'</section>':'')+
       '<section class="psec"><h3>Skills</h3><ul class="skills">'+
         p.skills.map(function(s){return '<li>'+esc(s)+'</li>';}).join("")+'</ul></section>';
-    openM("profModal");
+    if(wasOpen){ $("#profModal").scrollTop=0; $("#profModal [data-close]").focus(); }
+    else openM("profModal");
   }
 
   function extContactHTML(p){
@@ -2566,6 +2838,7 @@
         (hMiss?'<button class="b-out b-sm jclr" data-where="home" style="margin-top:16px">Clear search</button>':'')+'</div>';
     $("#hSavedCt").textContent=hSaved;
     $("#hkSaved").classList.toggle("on",hv==="saved");
+    renderPV();
   }
   function renderAdd(){
     $("#addFeed").innerHTML=["tomasz","leila","kofi"].map(function(id){var p=P[id];
@@ -2964,13 +3237,20 @@
     if(nv){ var n=nv.getAttribute("data-nav");
       if(NAVR[n]) go(NAVR[n]); else if(n==="Me") meMenu(nv); else if(n==="For Business") bizMenu(nv); else notPart(n);
       return; }
+    var pv=e.target.closest(".jpv");
+    if(pv){ openPostView(pv.getAttribute("data-pv")); return; }
+    var ao=e.target.closest("[data-act-open]");
+    if(ao){ openPostView(ao.getAttribute("data-act-open"),ao.classList.contains("actcm")); return; }
+    var ai=e.target.closest(".actitem");   /* the whole card is clickable with a pointer; keyboard uses its title button */
+    if(ai&&!e.target.closest("button,a")&&!(window.getSelection&&String(window.getSelection()).length)){ openPostView(ai.getAttribute("data-act")); return; }
+    if(e.target.closest(".jactall")){ prof.all=!prof.all; renderAct(); var aa=$("#profAct .jactall"); if(aa) aa.focus(); return; }
     var jp=e.target.closest(".jpub");
     if(jp){ openComposer("public",jp.getAttribute("data-kind")); return; }
     var pm=e.target.closest(".pmore");
     if(pm){ var pa=pm.closest("[data-p]"), pp=pa&&findPost(pa.getAttribute("data-p")); if(pp) postMenu(pm,pp); return; }
     var un=e.target.closest(".jundo");
-    if(un){ var up=findPost(un.getAttribute("data-p")); if(up){up.hid=null; render();
-      var back=document.querySelector('[data-p="'+up.id+'"] .pmore'); if(back) back.focus();} return; }
+    if(un){ var up=findPost(un.getAttribute("data-p")), ubox=un.closest("[id]"); if(up){up.hid=null; render();
+      var back=(ubox&&document.getElementById(ubox.id)||document).querySelector('[data-p="'+up.id+'"] .pmore'); if(back) back.focus();} return; }
     if(e.target.closest("#hBack")){ hv="feed"; hq=""; $("#gs").value=""; renderHome(); return; }
     var cn=e.target.closest(".jcon"); if(cn){ toggleConn(cn.getAttribute("data-con")); return; }
     var iv=e.target.closest("[data-inv]");
