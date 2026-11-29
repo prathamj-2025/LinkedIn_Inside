@@ -146,9 +146,11 @@ Raw output: `local/suites.txt`, `local/flow-results.txt`, `local/targets2-result
   - the post dialog fits the width
   - activity title and comment-count tap areas are 44 px tall on touch
 
-### Deployed site
+### Deployed site (https://linked-in-inside.vercel.app/, commit `0cf520f`)
 
-Results are in section 6.
+- The live `index.html` is byte-identical to the committed file (SHA-1 `eb1aa0ec65f6…`).
+- `flow.mjs` against the live URL: **100 passed, 0 failed**. The results match the local run line for line, apart from the IDs generated for new test posts (`live/flow-results.txt`, `live/screenshots/`).
+- The `qa_tests` regression suites and the `targets2` probe ran on the local copy of this same file. They were not re-run against the live URL.
 
 ## 4. Screenshots (`local/screenshots/`)
 
@@ -181,4 +183,6 @@ Results are in section 6.
 
 ## 6. Commit and deployment
 
-Committed to `main` and pushed. Vercel deploys from `main`; the live checks are below.
+- Committed to `main` as `0cf520f` and pushed.
+- Vercel deployed it to https://linked-in-inside.vercel.app/, and the live page matches the commit byte for byte.
+- The `[QA TEST]` posts, comments and votes made during testing exist only in each test browser's memory. Nothing persists on the site.
