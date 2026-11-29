@@ -42,6 +42,11 @@
   button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;padding:0;text-align:inherit;}
   input,select,textarea{font:inherit;color:inherit;}
   :focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px;}
+  /* QA-36: skip link, shown only while focused */
+  .skip{position:fixed;left:8px;top:8px;z-index:200;transform:translateY(-200%);background:#fff;color:var(--blue);font-size:14px;font-weight:600;
+        padding:10px 16px;border-radius:4px;box-shadow:0 0 0 2px var(--blue),0 4px 12px rgba(0,0,0,.2);}
+  .skip:focus{transform:none;}
+  #feed:focus,.view:focus{outline:none;}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;} html{scroll-behavior:auto!important;} .flash{animation:none!important;} .spin{animation-duration:2.4s;}}
   .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;margin:-1px;padding:0;border:0;}
   svg{display:block;}
@@ -202,6 +207,17 @@
   .pbody:focus{outline:none;}
   @media (max-width:480px){
     .act{flex-direction:column;gap:2px;height:52px;font-size:12px;line-height:14px;padding:4px 2px;}
+    /* QA-38: pills 36 px tall with a 44 px hit area (the 8 px row gap absorbs the extra 4 px above and below;
+       the pseudo-element is measured inside the 1 px border, hence -5px) */
+    .pill{height:36px;position:relative;}
+    .pill::after{content:"";position:absolute;left:0;right:0;top:-5px;bottom:-5px;}
+    .pmore,.sortbtn{position:relative;}
+    .pmore::after{content:"";position:absolute;inset:-6px;}
+    .sortbtn::after{content:"";position:absolute;left:-4px;right:-4px;top:-14px;bottom:-10px;} /* stops short of the first post's "…" */
+    .seemore::after{content:"";position:absolute;left:0;right:0;top:-12px;bottom:-12px;}
+    .fclear::after{content:"";position:absolute;inset:-11px -10px;}
+    #nfList .ibtn{position:relative;}
+    #nfList .ibtn::after{content:"";position:absolute;inset:-4px -4px -4px 0;} /* not leftward, over the notification itself */
   }
   .act:hover{background:var(--hover);color:var(--t1);}
   .act.on{color:var(--blue);}
@@ -214,6 +230,8 @@
   .cwrap{padding:4px 12px 12px;}
   .cmt{display:flex;gap:4px;margin-top:12px;}
   .cmt .av{margin-right:4px;}
+  .cmt .cav{align-self:flex-start;flex-shrink:0;border-radius:50%;}
+  .cnm:hover{color:var(--blue);text-decoration:underline;}
   .bub{background:#f2f2f2;border-radius:0 8px 8px 8px;padding:8px 12px;flex:1;min-width:0;}
   .bub .n{font-size:14px;line-height:17.5px;font-weight:600;}
   .bub .r{font-size:12px;line-height:15px;color:var(--t2);margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -396,6 +414,7 @@
   .hrec .n{font-size:16px;line-height:20px;font-weight:600;}
   .hrec .r{font-size:14px;line-height:17.5px;color:var(--t2);}
   .hchan{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;line-height:15px;font-weight:600;color:var(--t75);}
+  .hchan.off{font-weight:400;color:var(--t2);}
   .hmsg{margin:16px 0 0;font-size:14px;line-height:20px;}
   .hmsg + .hmsg{margin-top:8px;}
   .hstate{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:12px 16px;border-radius:8px;font-size:14px;line-height:20px;}
@@ -595,6 +614,7 @@
 
   /* messaging page */
   .msg{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);height:calc(100vh - 52px - 48px);min-height:460px;}
+  .page.mpage{padding-bottom:24px;} /* QA-39: 52 + 24 + card + 24 = window height, so the page itself doesn't scroll */
   .mlist{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;}
   .mlh{display:flex;align-items:center;gap:4px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line);min-height:48px;}
   .mlh h1{margin:0;font-size:16px;line-height:20px;font-weight:600;flex:1;}
@@ -703,10 +723,11 @@
 </style>
 </head>
 <body>
+<button class="skip" id="skipMain">Skip to feed</button>
 
 <header class="gnav">
   <div class="gnav-in">
-    <div class="logo" aria-label="LinkedIn">in</div>
+    <button class="logo" data-nav="Home" aria-label="LinkedIn Home">in</button>
     <div class="gsearch">
       <span class="mag"><svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="stroke-width:2.4"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6"/></svg></span>
       <input type="search" id="gs" placeholder="I'm looking for…" aria-label="Search" />
@@ -732,7 +753,7 @@
       </button>
       <button class="gitem" data-nav="Notifications">
         <svg width="24" height="24" viewBox="0 0 24 24" class="ico"><path d="M6 16.5V11a6 6 0 0112 0v5.5l1.8 2H4.2z"/><path d="M10 20.5a2 2 0 004 0"/></svg>
-        <span class="gdot" id="notifDot">5</span>
+        <span class="gdot" id="notifDot" hidden></span>
         <span class="lbl">Notifications</span>
       </button>
       <button class="gitem inside" data-nav="Inside">
@@ -1795,7 +1816,8 @@
     if(po.hid) return hidHTML(po);
     var a=P[po.a], pub=!!po.pub;
     var cms=po.cm.map(function(c){var cp=P[c.by];
-      return '<div class="cmt">'+av(cp,"s32")+'<div class="bub"><div class="n">'+esc(cp.name)+'</div>'+
+      return '<div class="cmt"><button class="opro cav" data-per="'+c.by+'" aria-label="View profile of '+esc(cp.name)+'">'+av(cp,"s32")+'</button>'+
+        '<div class="bub"><div class="n"><button class="opro cnm" data-per="'+c.by+'">'+esc(cp.name)+'</button></div>'+
         '<div class="r">'+esc(pub?headline(cp):cp.title)+'</div><div class="x">'+esc(c.x)+'</div></div></div>';}).join("");
 
     return '<article class="card post" data-p="'+po.id+'">'+
@@ -1884,7 +1906,7 @@
   function closeAllM(){ mstack.forEach(function(m){$("#"+m.id).hidden=true;}); mstack=[]; document.body.style.overflow=""; syncInert(); }
   function openM(id){
     if($("#"+id).hidden) mstack.push({id:id,f:document.activeElement});
-    $("#"+id).hidden=false; document.body.style.overflow="hidden"; syncInert();
+    $("#"+id).hidden=false; $("#"+id).style.zIndex=String(120+mstack.length); document.body.style.overflow="hidden"; syncInert();  /* newest dialog on top */
     var f=$("#"+id).querySelector("button,textarea,input,select"); if(f)f.focus();}
   function closeM(id){
     if($("#"+id).hidden) return;
@@ -2103,7 +2125,8 @@
     var p=P[hand.id], t=TOOL(), fn=esc(firstName(p)), co=esc(COMPANY.name), tn=esc(t.name);
     var body='<div class="hrec">'+av(p)+'<div style="min-width:0"><div class="n">'+esc(p.name)+'</div>'+
       '<div class="r">'+esc(p.title)+' · '+esc(p.office)+'</div>'+
-      '<div class="hchan">'+t.icon(14)+'Direct message · '+tn+'</div></div></div>';
+      (state==="unavailable" ? '<div class="hchan off">'+tn+' · not linked</div>'   /* QA-33 */
+                             : '<div class="hchan">'+t.icon(14)+'Direct message · '+tn+'</div>')+'</div></div>';
     var tag='<span class="ptag">Prototype simulation</span>', foot;
     var two=function(a,b){return tag+'<span style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">'+a+b+'</span>';};
     if(state==="confirm"){
@@ -2132,7 +2155,7 @@
     var id=hand.id;
     if(k==="back"){ closeM("chatModal"); return; }
     if(k==="done"){ closeM("chatModal"); closeM("profModal"); return; }
-    if(k==="linkedin"){ closeM("chatModal"); closeM("profModal"); startMsg(id); return; }
+    if(k==="linkedin"){ closeAllM(); startMsg(id); return; }
     if(k==="go"){
       hand.tries++; renderHand("opening"); $("#chatModal .xbtn").focus();
       clearTimeout(hand.timer);
@@ -2193,8 +2216,7 @@
 
   document.addEventListener("click",function(e){
     var pr=e.target.closest(".opro");
-    if(pr){ if(!$("#listModal").hidden) closeM("listModal");
-      openProfile(pr.getAttribute("data-per")); return; }
+    if(pr){ openProfile(pr.getAttribute("data-per")); return; }  /* QA-32: stacks over the directory, which keeps its search */
 
     var tp=e.target.closest(".jtop");
     if(tp){ st.topic=tp.getAttribute("data-t"); st.view="feed"; st.f="all"; st.q=""; fs.value=""; $("#gs").value="";
@@ -2206,7 +2228,7 @@
     if(e.target.closest(".jallp")){ st.allPeople=!st.allPeople; render(); var ap=$(".jallp"); if(ap) ap.focus(); return; }
 
     var mg=e.target.closest(".jmsg");
-    if(mg){ var mid=mg.getAttribute("data-per"); closeM("profModal"); startMsg(mid); return; }
+    if(mg){ var mid=mg.getAttribute("data-per"); closeAllM(); startMsg(mid); return; }
     var hc=e.target.closest(".jchat");
     if(hc){ openHandoff(hc.getAttribute("data-per")); return; }
     var hx=e.target.closest("[data-h]");
@@ -2328,6 +2350,9 @@
       var opts=Array.prototype.map.call(d_pollInputs(),function(i){return i.value.trim();})
                  .filter(function(s){return s.length;});
       if(opts.length<2){ toast("A poll needs at least two options."); return; }
+      var seen={}, dupIn=null;   /* QA-37: options must differ (ignoring case and spaces) */
+      Array.prototype.forEach.call(d_pollInputs(),function(i){var k=i.value.trim().toLowerCase(); if(!k) return; if(seen[k]&&!dupIn) dupIn=i; seen[k]=1;});
+      if(dupIn){ toast("Poll options must be different."); dupIn.focus(); return; }
       poll={voted:null,opts:opts.map(function(o){return {t:o,v:0};})};
     }
     var aud=$("#aud").value, groups=null;
@@ -2459,7 +2484,7 @@
     txt.value=drafts[mode]; syncCount();
     $("#ptext").setAttribute("placeholder",pub?"What do you want to talk about?":
       (type==="Poll"?"Ask your question…":"What are you working on, stuck on, or organizing?"));
-    openM("compModal");
+    openM("compModal"); txt.focus();  /* QA-36: start in the text box, not on Close */
   }
 
   /* ---------- lists in the shared list modal ---------- */
@@ -2662,7 +2687,10 @@
         '<span class="x">'+(n.un?'<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Unread. </span>':'')+n.x+'</span></button>'+
         '<div class="nfside"><span class="tm">'+esc(n.t)+'</span><button class="ibtn" data-nm="'+n.id+'" aria-label="More options for this notification">'+IC2.more+'</button></div></div>';}).join("")
       :'<div class="empty"><h3>No notifications</h3><p>'+(nf==="all"?"You’re all caught up.":"Nothing in this filter right now.")+'</p></div>';
+    notifBadge();
   }
+  /* QA-35: the badge always shows how many notifications are unread. */
+  function notifBadge(){var n=NOTIFS.filter(function(x){return x.un;}).length, d=$("#notifDot"); d.textContent=n; d.hidden=!n;}
   function notifById(id){return NOTIFS.filter(function(n){return n.id===id;})[0];}
   $("#nfPills").addEventListener("click",function(e){
     var b=e.target.closest("[data-nf]"); if(!b) return; nf=b.getAttribute("data-nf");
@@ -2777,13 +2805,14 @@
     each(".gitem[data-nav]",function(b){var on=NAVR[b.getAttribute("data-nav")]===r;
       b.classList.toggle("sel",on); if(on) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");});
     document.title=TITLES[r]; document.body.className="r-"+r;
+    $("#skipMain").textContent=r==="inside"?"Skip to feed":"Skip to main content";
     $("#gs").value=r==="inside"?fs.value:(r==="home"?hq:"");
     $("#gs").setAttribute("placeholder",r==="inside"?"I'm looking for…":"Search");
     if(r==="home") renderHome();
     if(r==="network") renderNetwork();
     if(r==="jobs") renderJobs();
     if(r==="messaging"){ if(!$("#convo").hidden) closeConvo(); renderMsgList(); renderMsgThread(); }
-    if(r==="notifications"){ $("#notifDot").hidden=true; renderNotifs(); }
+    if(r==="notifications") renderNotifs();
     if(r==="inside") render();
     window.scrollTo(0,0); fitRails(); fixClamps($("#feed")); fixClamps($("#homeFeed"));
     if(pendPost&&r==="home"){
@@ -2797,6 +2826,11 @@
     }
   }
   window.addEventListener("hashchange",route);
+  /* QA-36: jump past the header, filters and rails; the next Tab lands in the first post. */
+  $("#skipMain").addEventListener("click",function(){
+    var t=cur==="inside"?$("#feed"):$("#v-"+cur); t.setAttribute("tabindex","-1");
+    window.scrollTo(0,cur==="inside"?t.getBoundingClientRect().top+window.pageYOffset-76:0); t.focus({preventScroll:true});
+  });
 
   /* Toggle buttons expose their state: pills and the Saved rail links mirror their "on" class (QA-30). */
   function syncPressed(el){ if(el.matches&&el.matches(".pill,#lkSaved,#hkSaved")) el.setAttribute("aria-pressed",el.classList.contains("on")?"true":"false"); }
@@ -2847,7 +2881,7 @@
     var mt=e.target.closest("[data-mt]"); if(mt){ selectThread(mt.getAttribute("data-mt")); return; }
     var nw=e.target.closest(".jnew"); if(nw){ closeM("listModal"); startMsg(nw.getAttribute("data-per")); return; }
     var ng=e.target.closest("[data-ngo]");
-    if(ng){ var no=notifById(ng.getAttribute("data-ngo")); no.un=false;
+    if(ng){ var no=notifById(ng.getAttribute("data-ngo")); no.un=false; notifBadge();
       if(no.post) pendPost={id:no.post,open:!!no.open}; go(no.go); return; }
     var nm=e.target.closest("[data-nm]");
     if(nm){ var nn=notifById(nm.getAttribute("data-nm"));
@@ -2882,7 +2916,7 @@
   $("#hName").textContent=P[ME].name; $("#hTitle").textContent=headline(P[ME]); $("#hOffice").textContent=P[ME].office;
   var FOOT=document.querySelector(".sitefoot").outerHTML;
   each(".footslot",function(s){s.innerHTML=FOOT;});
-  renderAdd(); renderDock(); msgBadge();
+  renderAdd(); renderDock(); msgBadge(); notifBadge();
 
   rails(); render(); route();
 })();

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Build tested | Working tree on top of `4ca878ace993ce33308080e26a60d51c87ccd82b` (main, "Remove the prototype note from the Inside header"). **Not committed, pushed or deployed**: the live site still serves `4ca878a`. |
+| Build tested | Working tree on top of `a828d01` (main, "Fix remaining QA findings, refine post cards, update QA report"), with the follow-up fixes for QA-32, 33, 35, 36, 37 (duplicate options), 38 and 39. **These follow-up fixes are not committed, pushed or deployed**: the live site serves `a828d01`. See `REMAINING_QA_VERIFICATION.md` for the before and after evidence. |
 | Latest layout fixes | `eec4dca` ("Fix narrow-screen layout…") and `65731f4` ("Make the Topics & events chip jump instantly…") |
 | Date | 2026-11-28 |
 | Method | Headless Chrome on macOS. Scripted DOM checks, an iframe harness for exact viewport sizes (including 320 px and 390 px), and real keyboard input sent through the Chrome DevTools Protocol. Every open finding was first re-run on the `4ca878a` baseline, then on this build. |
@@ -15,10 +15,10 @@ Sections 1 to 8 describe the current build. The original review, which found the
 ## 1. Current verdict
 
 **Ready to demo on desktop, laptop, tablet and phone.** All 42 original findings now have a recorded status:
-- Fixed: 28.
-- Partly fixed: 2 (QA-38, QA-39).
+- Fixed: 34 (QA-32, 33, 35, 36, 38 and 39 added in the follow-up pass).
+- Partly fixed: 1 (QA-37: duplicate poll options are now rejected; edit, vote change and poll duration are optional and absent).
 - Open by the owner's decision: 1 (QA-14).
-- Open and outside this pass: 8 (QA-15, 16, 19, 32, 33, 35, 36, 37; see section 2).
+- Optional features not built: 3 (QA-15, 16, 19).
 - Prototype behavior by design: 3 (QA-40, 41, 42).
 
 **What works now:**
@@ -77,14 +77,14 @@ Abbreviations used in the evidence column:
 | QA-29 | **Fixed (this pass)** | F at 1366×768: the right rail sticks by its bottom edge, so all of it is reachable and its end sits 64 px clear of the dock. Baseline: the rail bottom was at 1125 px in a 681 px window. |
 | QA-30 | **Fixed (this pass)** | F: an h1 on every page; `role="main"` on Messaging; `aria-pressed` on every pill and Saved link; menus named (e.g. "Me menu"); focus ring on the composer text box. Baseline: all 5 checks failed. |
 | QA-31 | **Fixed (this pass)** | K (reduced motion): no highlight animation; scroll behavior auto; topic-scroll calls respect the setting. S: 320×568 has no sideways scroll and the whole header is visible. Baseline: animation ran, and the page was 334 px wide with "Me" off-screen. |
-| QA-32 | Open (optional) | The directory still closes when a profile opens. |
-| QA-33 | Open (optional) | The unavailable hand-off still shows the channel chip. |
+| QA-32 | **Fixed (follow-up)** | A profile opened from the directory now stacks on top of it. Escape returns to the same row with the search kept. Message and hand-off paths close every dialog. Comment authors' names and avatars open the right profile. |
+| QA-33 | **Fixed (follow-up)** | In the unavailable state the chip reads "Google Chat · not linked" in grey, with no Chat icon. The available state is unchanged. |
 | QA-34 | **Fixed (this pass)** | F: a spaces-only query hides the × button; searching "Khush Nandecha" lists you as "(you)"; there's a search-specific empty state. Baseline: two of three failed. |
-| QA-35 | Open (optional) | The notification badge is still static. |
-| QA-36 | Open (optional) | The composer still focuses Close first, and there is no skip link. |
-| QA-37 | Open (optional) | Votes can't be changed, and there is no edit for your own posts. |
-| QA-38 | Partly fixed | On phones, post actions are now 52 px tall. Pills and "…" are still 32 px. |
-| QA-39 | Partly fixed | Fixed: the like label pluralizes ("1 reaction"), and long posts show three lines with "…more". Not done: the logo link and the 66 px scroll on the Messaging page (untested). |
+| QA-35 | **Fixed (follow-up)** | The badge is computed from unread notifications. It follows mark read and unread (5 → 4 → 2 → 5), deletes and opened items, and hides at 0. |
+| QA-36 | **Fixed (follow-up)** | The composer opens with focus in the text box. The first Tab reaches a "Skip to feed" button ("Skip to main content" on other pages); Enter on it, then Tab, lands on the first post. |
+| QA-37 | Partly fixed (follow-up) | Duplicate poll options are rejected ("Poll options must be different.", focus on the repeat). Optional and absent: editing your own post, changing a vote, poll duration. Delete has no confirmation, but Undo works; that is acceptable. |
+| QA-38 | **Fixed (follow-up)** | On phones the listed controls now have hit areas of about 44 px, measured by hit-testing: pills 36 px tall with 44 px hit areas, post "…" 44×44, Sort 98×44, "…more" 70×44, clear × 44×43, notification "…" 40×44. Nothing overlaps. Post actions were already 52 px. |
+| QA-39 | **Fixed** | The logo is a button that goes Home (by mouse or Enter). The Messaging page no longer scrolls at any size (66 px → 0). Reaction wording and "…more" were already fixed. |
 | QA-40, 41, 42 | By design | The hand-off is simulated and labelled; Lars's first attempt fails on purpose; there is a single in-memory user. |
 
 ---
@@ -151,7 +151,8 @@ The harness and raw outputs are in `qa_tests/` (results in `qa_tests/results/`, 
 | Responsive, 320 to 1440 px | Pass | QA-04, 05, 06, 29, 31 |
 | Accessibility structure | Pass | QA-30; no screen reader used (section 8) |
 | Reduced motion | Pass | QA-31 |
-| Optional items (QA-19, 32, 33, 35 to 37) | Not addressed | Still open |
+| Follow-up items (QA-32, 33, 35 to 39) | Pass | `qa_verification/remaining.mjs` before and after runs; see `REMAINING_QA_VERIFICATION.md` |
+| Optional features (QA-15, 16, 19; parts of 37) | Not built | Out of scope |
 
 ---
 
@@ -190,12 +191,12 @@ The harness and raw outputs are in `qa_tests/` (results in `qa_tests/results/`, 
 
 ## 8. Remaining limitations
 
-- **Not committed or deployed.** The live site still runs `4ca878a`. `qa_tests/` and `qa_screenshots/` are untracked.
+- **Follow-up fixes not committed or deployed.** The live site runs `a828d01`. `REMAINING_QA_VERIFICATION.md` and `qa_verification/` are untracked.
 - **Chrome only, headless.** No Safari, Firefox or real phones. 320 and 390 px were rendered in an exact-size iframe, not with device emulation.
 - **No screen reader.** Names, roles, `inert` and `aria-pressed` were checked in the DOM. Announcements weren't heard.
 - **Reaction types are a demo-data rule** (section 3), not real per-type data.
 - **Single simulated user, in-memory data** (QA-42). A reload resets everything.
-- **Optional findings still open:** QA-19, QA-32, QA-33 and QA-35 to QA-37, plus parts of QA-38 and QA-39.
+- **Optional features still absent:** QA-15, QA-16, QA-19, and editing posts, changing votes and poll duration (QA-37).
 
 ---
 

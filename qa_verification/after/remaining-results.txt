@@ -1,0 +1,177 @@
+build :: LinkedIn Inside | Google | lines=3050 | url=index.html
+
+## QA-32
+directory open :: true
+focus after open :: INPUT#dirQ "Search the company directory"
+rows for 'design' :: ["Aiko Mori","Tom Beckley","Hannah Okoye","Priya Nair"]
+directory scroll container :: none
+clicked row :: Tom Beckley
+profile open :: true
+profile name :: Tom Beckley
+directory still open under profile :: true
+screenshot :: qa32-profile-from-directory-1366.png
+after Escape: profile open :: false
+after Escape: directory open :: true
+after Escape: focus :: BUTTON.lrow.opro "Tom BeckleyProduct Operations ManagerPro"
+after Escape: directory query kept :: design
+screenshot :: qa32-after-closing-profile-1366.png
+second Escape closes the directory; focus :: BUTTON#dirBtn "View company directory"
+reopened directory: query :: (empty)
+reopened directory: scrollTop :: n/a
+comment author element :: {"name":"Yuki Tanaka","buttons":2,"nameTag":"DIV","cursor":"auto"}
+click comment author name -> profile open :: true
+comment author profile name :: Yuki Tanaka
+focus after closing comment-author profile :: BUTTON.opro.cnm "Yuki Tanaka"
+click comment author avatar -> profile open :: true
+comment author (avatar) profile name :: Yuki Tanaka
+screenshot :: qa32-comment-author-profile-1366.png
+post author click :: {"author":"Priya Nair","profileOpen":true,"profileName":"Priya Nair"}
+
+## QA-33
+Fatima profile buttons :: ["Message","Message on Google Chat","Follow"]
+Fatima hand-off :: {"title":"Message on Google Chat","chip":"Google Chat · not linked","chipColor":"rgba(0, 0, 0, 0.6)","chipOpacity":"1","state":"Google Chat isn’t available for FatimaFatima doesn’t have a Google Chat account linked to LinkedIn Inside yet. Your IT team manages these links.","footer":["Back to profile","Message on LinkedIn"],"tag":"Prototype simulation"}
+screenshot :: qa33-fatima-unavailable-1366.png
+Ana hand-off (available, for comparison) :: {"chip":"Direct message · Google Chat","chipColor":"rgba(0, 0, 0, 0.75)","footer":["Cancel","Open Google Chat"]}
+screenshot :: qa33-ana-available-1366.png
+
+## QA-35
+badge on load :: shown "5"
+on Notifications: badge :: shown "5"
+on Notifications: unread rows :: 5
+menu items for unread n1 :: ["Mark as read","Delete notification"]
+after Mark as read n1: unread rows / badge :: [4,"shown \"4\""]
+after marking n2, n3 read: unread rows / badge :: [2,"shown \"2\""]
+after Mark as unread n1-n3: unread rows / badge :: [5,"shown \"5\""]
+back on Inside with 5 unread: badge :: shown "5"
+screenshot :: qa35-badge-after-marking-unread-1366.png
+Messaging badge for comparison (computed by msgBadge()) :: shown
+
+## QA-36
+skip link present :: ["<button class=\"skip\" id=\"skipMain\">Skip to feed</button>"]
+Tab presses from page start to first post control :: 29 (BUTTON.opro.pav "View profile of Priya Nair")
+first Tab lands on :: BUTTON#skipMain.skip "Skip to feed"
+skip link visible when focused :: true
+screenshot :: qa36-skip-link-focused-1366.png
+after Enter on skip link: focus :: DIV#feed "Priya Nair• EngineeringEngineering Manag"
+next Tab after skip :: BUTTON.opro.pav "View profile of Priya Nair"
+composer opened with Enter: initial focus :: TEXTAREA#ptext "Your post"
+composer focusable order (first 5) :: ["BUTTON Close","BUTTON Project update","BUTTON Question","BUTTON Event","BUTTON Idea"]
+Tab presses from initial focus to the text box :: 0
+screenshot :: qa36-composer-initial-focus-1366.png
+focus after closing composer :: BUTTON#openComp.cbtn "Share with Google employees"
+
+## QA-39
+logo element :: {"tag":"BUTTON","role":null,"tabindex":null,"cursor":"pointer","aria":"LinkedIn Home"}
+logo click from Messaging :: {"hashBefore":"#messaging","hashAfter":"#home","messagingStillShown":false,"homeShown":true}
+logo by keyboard (Enter) from Messaging :: #home
+Messaging geometry 1366x768 :: {"viewport":"1366x768","docScrollHeight":768,"pageOverflow":0,"msgTop":76,"msgBottom":744,"msgHeight":668,"pageBottom":768,"pagePadBottom":"24px","pageChildren":["card:76-744"],"listScrolls":false,"bodyChildrenBelow":[],"threadBodyScrolls":{"scrollH":466,"clientH":466,"scrolls":false},"pageOverflowWithThread":0}
+screenshot :: qa39-messaging-1366x768-scrolled-to-bottom.png
+Messaging geometry 1440x900 :: {"viewport":"1440x900","docScrollHeight":900,"pageOverflow":0,"msgTop":76,"msgBottom":876,"msgHeight":800,"pageBottom":900,"pagePadBottom":"24px","pageChildren":["card:76-876"],"listScrolls":false,"bodyChildrenBelow":[],"threadBodyScrolls":{"scrollH":598,"clientH":598,"scrolls":false},"pageOverflowWithThread":0}
+Messaging geometry 1024x768 :: {"viewport":"1024x768","docScrollHeight":768,"pageOverflow":0,"msgTop":76,"msgBottom":744,"msgHeight":668,"pageBottom":768,"pagePadBottom":"24px","pageChildren":["card:76-744"],"listScrolls":false,"bodyChildrenBelow":[],"threadBodyScrolls":{"scrollH":466,"clientH":466,"scrolls":false},"pageOverflowWithThread":0}
+Messaging geometry 768x1024 :: {"viewport":"768x1024","docScrollHeight":1024,"pageOverflow":0,"msgTop":68,"msgBottom":1008,"msgHeight":940,"pageBottom":1024,"pagePadBottom":"16px","pageChildren":["card:68-1008"],"listScrolls":false,"bodyChildrenBelow":[],"threadBodyScrolls":{"scrollH":738,"clientH":738,"scrolls":false},"pageOverflowWithThread":0}
+Messaging geometry 390x844 :: {"viewport":"390x844","docScrollHeight":844,"pageOverflow":0,"msgTop":52,"msgBottom":844,"msgHeight":792,"pageBottom":844,"pagePadBottom":"0px","pageChildren":["card:52-844"],"listScrolls":false,"bodyChildrenBelow":[],"threadBodyScrolls":{"scrollH":590,"clientH":590,"scrolls":false},"pageOverflowWithThread":0}
+Messaging geometry 320x568 :: {"viewport":"320x568","docScrollHeight":568,"pageOverflow":0,"msgTop":52,"msgBottom":568,"msgHeight":516,"pageBottom":568,"pagePadBottom":"0px","pageChildren":["card:52-568"],"listScrolls":false,"bodyChildrenBelow":[],"threadBodyScrolls":{"scrollH":366,"clientH":314,"scrolls":true},"pageOverflowWithThread":0}
+reaction labels in feed (distinct) :: ["N comment","N","N comments"]
+[QA TEST] post created :: n1795921685123
+after Like on own post :: {"soc":"1","label":"Like. 1 reaction"}
+after one comment :: {"soc":"11 comment","label":"Show 1 comment"}
+screenshot :: qa39-singular-wording-1366.png
+see more in feed :: {"clamped":32,"seeMore":32}
+see more click :: {"post":"p1","heightBefore":72,"heightAfter":160,"stillClamped":false,"focus":"DIV.pbody \"We are two weeks from locking scope on t\""}
+
+## QA-37
+own post '…' menu :: ["SaveSave to your internal saves","Delete postRemove it from the feed"]
+after voting: vote buttons left / change control :: {"options":0,"text":"Two weeks ✓16%One quarter34%Two quarters9%We plan, then improvise41%","changeCtl":0}
+screenshot :: qa37-poll-after-vote-1366.png
+poll composer fields :: {"inputs":4,"durationField":false,"text":"Poll options"}
+screenshot :: qa37-duplicate-options-composer-1366.png
+duplicate options: composer still open :: true
+duplicate options: focus :: INPUT.popt-in "Poll option 2"
+duplicate options: toast :: 
+  
+  Poll options must be different.
+
+duplicate options: published poll :: not published
+after Delete (no confirmation step?) :: {"dialog":false,"card":"Post deletedYour post was removed from the feed.Undo","focus":"Undo"}
+screenshot :: qa37-delete-undo-card-1366.png
+after Undo: post restored :: true
+
+## QA-15 / QA-16 / QA-19
+QA-15 composer post types :: ["Project update","Question","Event","Idea","Learning opportunity","Employee community","Poll"]
+QA-15 any Recognition/Accomplishment/Patent text in app :: false
+QA-19 feed filter pills :: ["All Company","My Department","My Office","Projects","Questions","Events","Learning"]
+QA-16 Events filter: posts :: [{"cat":"y Office (Los Angeles) · Event","rsvp":0,"structured":false},{"cat":"l ·Entire Organization · Event","rsvp":0,"structured":false}]
+screenshot :: qa16-events-filter-1366.png
+QA-16 events rail rows :: [{"tag":"DIV","text":"DEC12Tokyo winter open houseTokyo office · 4:00 PM JST","interactive":false},{"tag":"DIV","text":"DEC16Research skills sessionOnline · Open to all employees","interactive":false},{"tag":"DIV","text":"DEC18LA demo nightLos Angeles office · 5:00 PM PST","interactive":false},{"tag":"DIV","text":"JAN15Berlin hack dayBerlin office · All day","interactive":false}]
+QA-16 click first rail row :: {"hashChanged":false,"modal":false,"toast":"\n  \n  \n"}
+QA-16 composer with Event type: date/time/place fields :: 0
+QA-19 posts by category in All :: {"Employee community":6,"Idea":5,"Learning opportunity":6,"Poll":2,"Project update":6,"Event":2,"Question":7}
+
+## QA-14
+Inside header prototype note present :: false
+Inside header verification copy :: ["Verified employee","Verified Google employees only · Offices worldwide","Private space. Posts are visible only to verified Google employees.","Nothing here appears on your public LinkedIn profile or feed. Access depends on verified current employment and is removed if you leave the company."]
+footer copies visible on Inside at 1366 :: ["in Concept prototype · USC MOR 530"]
+hand-off confirm :: Message on Google Chat Ana Ribeiro Senior Product Manager, Payments · São Paulo, Brazil Direct message · Google Chat You’re about to open a direct conversation with Ana Ribeiro in Google Chat, Google’s work chat. Nothing from LinkedIn Inside is copied over. Posts and comments stay here, and you start the chat yourself. Prototype simulation Cancel Open Google Chat
+hand-off result :: Message on Google Chat Ana Ribeiro Senior Product Manager, Payments · São Paulo, Brazil Direct message · Google Chat Hand-off simulated In the real product, Google Chat would now open a direct chat with Ana Ribeiro. In this prototype nothing was opened and no message was sent. Prototype simulation Back to profile Done
+LinkedIn message window note :: ["Prototype · messages aren't delivered | visible=false","Prototype · messages aren't delivered | visible=true"]
+after sending a message: toast / last bubble :: ["\n  \n  \n","[QA TEST] disclosure check"]
+screenshot :: qa14-message-window-note-1366.png
+share dialog note :: Sending Priya Nair's post. Internal posts can only be sent to verified Google employees.
+share result toast :: 
+  
+  Prototype: nothing was sent. In the real product, 1 colleague would get this post inside Google.
+
+Messaging page note (thread open) :: ["Prototype · messages aren't delivered | visible=true"]
+Jobs page disclosures :: ["Concept prototype · USC MOR 530"]
+
+## QA-38 at 390x844
+feed filter pills :: [{"t":"All Company","w":111,"h":36,"hitW":112,"hitH":44,"x":32,"y":120,"hit":true},{"t":"My Department","w":131,"h":36,"hitW":132,"hitH":44,"x":151,"y":120,"hit":true},{"t":"My Office","w":91,"h":36,"hitW":92,"hitH":44,"x":32,"y":164,"hit":true},{"t":"Projects","w":82,"h":36,"hitW":82,"hitH":44,"x":131,"y":164,"hit":true},{"t":"Questions","w":94,"h":36,"hitW":95,"hitH":44,"x":221,"y":164,"hit":true},{"t":"Events","w":71,"h":36,"hitW":72,"hitH":44,"x":32,"y":208,"hit":true},{"t":"Learning","w":85,"h":36,"hitW":86,"hitH":44,"x":111,"y":208,"hit":true}]
+pill gaps / overlaps :: {"gaps":[8,"row",8,8,"row",8],"overlaps":0}
+pill row scrolls sideways :: {"overflowX":"visible","scrollW":326,"clientW":326,"wraps":true}
+sort control :: [{"t":"Sort by: Top","w":89,"h":20,"hitW":98,"hitH":44,"x":283,"y":308,"hit":true}]
+search field / Directory button :: [{"t":"Share with Google employees","w":270,"h":48,"hitW":1,"hitH":1,"x":88,"y":0,"hit":false},{"t":"Search inside Google","w":326,"h":36,"hitW":296,"hitH":36,"x":32,"y":256,"hit":true},{"t":"View company directory","w":199,"h":30,"hitW":null,"hitH":null,"x":24,"y":9915,"hit":null}]
+header nav items :: [{"t":"Home","w":40,"h":52,"hitW":40,"hitH":52,"x":94,"y":0,"hit":true},{"t":"Network","w":40,"h":52,"hitW":40,"hitH":52,"x":134,"y":0,"hit":true},{"t":"Jobs","w":40,"h":52,"hitW":40,"hitH":52,"x":174,"y":0,"hit":true},{"t":"1 Messaging","w":40,"h":52,"hitW":40,"hitH":52,"x":214,"y":0,"hit":true},{"t":"5 Notifications","w":40,"h":52,"hitW":40,"hitH":52,"x":254,"y":0,"hit":true},{"t":"Inside","w":40,"h":52,"hitW":40,"hitH":52,"x":294,"y":0,"hit":true},{"t":"Me","w":40,"h":52,"hitW":40,"hitH":52,"x":334,"y":0,"hit":true}]
+post '…' buttons (first 3) :: [{"t":"More options for Priya Nair’","w":32,"h":32,"hitW":44,"hitH":44,"x":333,"y":345,"hit":true},{"t":"More options for Tom Beckley","w":32,"h":32,"hitW":44,"hitH":44,"x":333,"y":608,"hit":true},{"t":"More options for Hannah Okoy","w":32,"h":32,"hitW":null,"hitH":null,"x":333,"y":871,"hit":null}]
+post action buttons (first post) :: [{"t":"Like. 119 reactions","w":84,"h":52,"hitW":84,"hitH":52,"x":25,"y":536,"hit":true},{"t":"Comment. 1 comment","w":84,"h":52,"hitW":84,"hitH":52,"x":111,"y":536,"hit":true},{"t":"Save","w":84,"h":52,"hitW":84,"hitH":52,"x":196,"y":536,"hit":true},{"t":"Send","w":84,"h":52,"hitW":84,"hitH":52,"x":282,"y":536,"hit":true}]
+'…more' links (first 2) :: [{"t":"See more of this post","w":68,"h":20,"hitW":70,"hitH":44,"x":293,"y":473,"hit":true},{"t":"See more of this post","w":68,"h":20,"hitW":70,"hitH":44,"x":293,"y":736,"hit":true}]
+topic chips (first 4) :: [{"t":"Unified checkout rollout1 po","w":358,"h":48,"hitW":null,"hitH":null,"x":16,"y":10009,"hit":null},{"t":"Data definitions2 posts","w":358,"h":48,"hitW":null,"hitH":null,"x":16,"y":10057,"hit":null},{"t":"Design system v33 posts","w":358,"h":48,"hitW":null,"hitH":null,"x":16,"y":10104,"hit":null},{"t":"Incident review process3 pos","w":358,"h":48,"hitW":null,"hitH":null,"x":16,"y":10152,"hit":null}]
+screenshot :: qa38-pills-sort-390x844.png
+search clear × :: [{"t":"Clear search","w":24,"h":24,"hitW":44,"hitH":43,"x":328,"y":410,"hit":true}]
+post '…' menu items :: [{"t":"SaveSave to your internal sa","w":261,"h":56,"hitW":262,"hitH":56,"x":104,"y":450,"hit":true},{"t":"Hide this postSee fewer post","w":261,"h":56,"hitW":262,"hitH":56,"x":104,"y":506,"hit":true},{"t":"Report postGoes to Google’s ","w":261,"h":56,"hitW":262,"hitH":56,"x":104,"y":562,"hit":true}]
+menu inside viewport :: {"left":104,"right":365,"top":442,"bottom":626,"vw":390,"vh":844}
+screenshot :: qa38-post-menu-390x844.png
+Me menu items :: [{"t":"View Profile","w":270,"h":28,"hitW":270,"hitH":28,"x":104,"y":136,"hit":true},{"t":"Settings & Privacy","w":302,"h":40,"hitW":302,"hitH":40,"x":88,"y":205,"hit":true},{"t":"Help","w":302,"h":40,"hitW":302,"hitH":40,"x":88,"y":245,"hit":true},{"t":"Language","w":302,"h":40,"hitW":302,"hitH":40,"x":88,"y":285,"hit":true},{"t":"Posts & Activity","w":302,"h":40,"hitW":302,"hitH":40,"x":88,"y":366,"hit":true},{"t":"Job Posting Account","w":302,"h":40,"hitW":302,"hitH":40,"x":88,"y":406,"hit":true},{"t":"Sign Out","w":302,"h":40,"hitW":302,"hitH":40,"x":88,"y":463,"hit":true}]
+composer type pills :: [{"t":"Project update","w":125,"h":36,"hitW":126,"hitH":44,"x":32,"y":195,"hit":true},{"t":"Question","w":87,"h":36,"hitW":88,"hitH":44,"x":165,"y":195,"hit":true},{"t":"Event","w":64,"h":36,"hitW":64,"hitH":44,"x":260,"y":195,"hit":true},{"t":"Idea","w":55,"h":36,"hitW":56,"hitH":44,"x":32,"y":239,"hit":true},{"t":"Learning opportunity","w":168,"h":36,"hitW":168,"hitH":44,"x":95,"y":239,"hit":true},{"t":"Employee community","w":171,"h":36,"hitW":172,"hitH":44,"x":32,"y":283,"hit":true},{"t":"Poll","w":51,"h":36,"hitW":52,"hitH":44,"x":211,"y":283,"hit":true}]
+composer type pill gaps :: {"gaps":[8,8,"row",8,"row",8],"overlaps":0}
+composer close / audience / Post :: [{"t":"Close","w":40,"h":40,"hitW":40,"hitH":40,"x":318,"y":32,"hit":true},{"t":"Entire Organization","w":174,"h":24,"hitW":174,"hitH":24,"x":92,"y":129,"hit":true},{"t":"Entire Organization My Depar","w":326,"h":40,"hitW":326,"hitH":40,"x":32,"y":532,"hit":true},{"t":"Post","w":66,"h":32,"hitW":66,"hitH":32,"x":292,"y":715,"hit":true}]
+screenshot :: qa38-composer-390x844.png
+composer: Post reachable by scrolling the dialog :: {"y":715,"inView":true,"hit":true}
+footer copies visible on Inside :: 1
+notification filter pills :: [{"t":"All","w":43,"h":36,"hitW":44,"hitH":44,"x":32,"y":190,"hit":true},{"t":"Jobs","w":59,"h":36,"hitW":60,"hitH":44,"x":83,"y":190,"hit":true},{"t":"My posts","w":87,"h":36,"hitW":88,"hitH":44,"x":150,"y":190,"hit":true},{"t":"Mentions","w":88,"h":36,"hitW":90,"hitH":44,"x":245,"y":190,"hit":true}]
+notification '…' buttons (first 3) :: [{"t":"More options for this notifi","w":36,"h":36,"hitW":40,"hitH":44,"x":330,"y":278,"hit":true},{"t":"More options for this notifi","w":36,"h":36,"hitW":40,"hitH":44,"x":330,"y":395,"hit":true},{"t":"More options for this notifi","w":36,"h":36,"hitW":40,"hitH":44,"x":330,"y":508,"hit":true}]
+
+## QA-38 at 320x568
+feed filter pills :: [{"t":"All Company","w":111,"h":36,"hitW":112,"hitH":44,"x":24,"y":120,"hit":true},{"t":"My Department","w":131,"h":36,"hitW":132,"hitH":44,"x":143,"y":120,"hit":true},{"t":"My Office","w":91,"h":36,"hitW":92,"hitH":44,"x":24,"y":164,"hit":true},{"t":"Projects","w":82,"h":36,"hitW":82,"hitH":44,"x":123,"y":164,"hit":true},{"t":"Questions","w":94,"h":36,"hitW":95,"hitH":44,"x":24,"y":208,"hit":true},{"t":"Events","w":71,"h":36,"hitW":72,"hitH":44,"x":126,"y":208,"hit":true},{"t":"Learning","w":85,"h":36,"hitW":86,"hitH":44,"x":206,"y":208,"hit":true}]
+pill gaps / overlaps :: {"gaps":[8,"row",8,"row",8,8],"overlaps":0}
+pill row scrolls sideways :: {"overflowX":"visible","scrollW":272,"clientW":272,"wraps":true}
+sort control :: [{"t":"Sort by: Top","w":89,"h":20,"hitW":98,"hitH":44,"x":221,"y":308,"hit":true}]
+search field / Directory button :: [{"t":"Share with Google employees","w":216,"h":48,"hitW":1,"hitH":1,"x":80,"y":-16,"hit":false},{"t":"Search inside Google","w":272,"h":36,"hitW":242,"hitH":36,"x":24,"y":256,"hit":true},{"t":"View company directory","w":199,"h":30,"hitW":null,"hitH":null,"x":16,"y":10266,"hit":null}]
+header nav items :: [{"t":"Home","w":36,"h":52,"hitW":36,"hitH":52,"x":60,"y":0,"hit":true},{"t":"Network","w":36,"h":52,"hitW":36,"hitH":52,"x":96,"y":0,"hit":true},{"t":"Jobs","w":36,"h":52,"hitW":36,"hitH":52,"x":132,"y":0,"hit":true},{"t":"1 Messaging","w":36,"h":52,"hitW":36,"hitH":52,"x":168,"y":0,"hit":true},{"t":"5 Notifications","w":36,"h":52,"hitW":36,"hitH":52,"x":204,"y":0,"hit":true},{"t":"Inside","w":36,"h":52,"hitW":36,"hitH":52,"x":240,"y":0,"hit":true},{"t":"Me","w":36,"h":52,"hitW":36,"hitH":52,"x":276,"y":0,"hit":true}]
+post '…' buttons (first 3) :: [{"t":"More options for Priya Nair’","w":32,"h":32,"hitW":44,"hitH":44,"x":271,"y":345,"hit":true},{"t":"More options for Tom Beckley","w":32,"h":32,"hitW":null,"hitH":null,"x":271,"y":623,"hit":null},{"t":"More options for Hannah Okoy","w":32,"h":32,"hitW":null,"hitH":null,"x":271,"y":886,"hit":null}]
+post action buttons (first post) :: [{"t":"Like. 119 reactions","w":70,"h":52,"hitW":null,"hitH":null,"x":17,"y":551,"hit":null},{"t":"Comment. 1 comment","w":70,"h":52,"hitW":null,"hitH":null,"x":89,"y":551,"hit":null},{"t":"Save","w":70,"h":52,"hitW":null,"hitH":null,"x":161,"y":551,"hit":null},{"t":"Send","w":70,"h":52,"hitW":null,"hitH":null,"x":233,"y":551,"hit":null}]
+'…more' links (first 2) :: [{"t":"See more of this post","w":68,"h":20,"hitW":70,"hitH":44,"x":231,"y":488,"hit":true},{"t":"See more of this post","w":68,"h":20,"hitW":null,"hitH":null,"x":231,"y":751,"hit":null}]
+topic chips (first 4) :: [{"t":"Unified checkout rollout1 po","w":304,"h":48,"hitW":null,"hitH":null,"x":8,"y":10361,"hit":null},{"t":"Data definitions2 posts","w":304,"h":48,"hitW":null,"hitH":null,"x":8,"y":10408,"hit":null},{"t":"Design system v33 posts","w":304,"h":48,"hitW":null,"hitH":null,"x":8,"y":10456,"hit":null},{"t":"Incident review process3 pos","w":304,"h":48,"hitW":null,"hitH":null,"x":8,"y":10503,"hit":null}]
+screenshot :: qa38-pills-sort-320x568.png
+search clear × :: [{"t":"Clear search","w":24,"h":24,"hitW":44,"hitH":43,"x":266,"y":272,"hit":true}]
+post '…' menu items :: [{"t":"SaveSave to your internal sa","w":261,"h":56,"hitW":262,"hitH":56,"x":42,"y":312,"hit":true},{"t":"Hide this postSee fewer post","w":261,"h":56,"hitW":262,"hitH":56,"x":42,"y":368,"hit":true},{"t":"Report postGoes to Google’s ","w":261,"h":56,"hitW":262,"hitH":56,"x":42,"y":424,"hit":true}]
+menu inside viewport :: {"left":42,"right":303,"top":304,"bottom":488,"vw":320,"vh":568}
+screenshot :: qa38-post-menu-320x568.png
+Me menu items :: [{"t":"View Profile","w":254,"h":28,"hitW":254,"hitH":28,"x":50,"y":136,"hit":true},{"t":"Settings & Privacy","w":286,"h":40,"hitW":286,"hitH":40,"x":34,"y":205,"hit":true},{"t":"Help","w":286,"h":40,"hitW":286,"hitH":40,"x":34,"y":245,"hit":true},{"t":"Language","w":286,"h":40,"hitW":286,"hitH":40,"x":34,"y":285,"hit":true},{"t":"Posts & Activity","w":286,"h":40,"hitW":286,"hitH":40,"x":34,"y":366,"hit":true},{"t":"Job Posting Account","w":286,"h":40,"hitW":286,"hitH":40,"x":34,"y":406,"hit":true},{"t":"Sign Out","w":286,"h":40,"hitW":286,"hitH":40,"x":34,"y":463,"hit":true}]
+composer type pills :: [{"t":"Project update","w":125,"h":36,"hitW":126,"hitH":44,"x":32,"y":205,"hit":true},{"t":"Question","w":87,"h":36,"hitW":88,"hitH":44,"x":165,"y":205,"hit":true},{"t":"Event","w":64,"h":36,"hitW":64,"hitH":44,"x":32,"y":249,"hit":true},{"t":"Idea","w":55,"h":36,"hitW":56,"hitH":44,"x":104,"y":249,"hit":true},{"t":"Learning opportunity","w":168,"h":36,"hitW":168,"hitH":44,"x":32,"y":293,"hit":true},{"t":"Employee community","w":171,"h":36,"hitW":172,"hitH":44,"x":32,"y":337,"hit":true},{"t":"Poll","w":51,"h":36,"hitW":52,"hitH":44,"x":211,"y":337,"hit":true}]
+composer type pill gaps :: {"gaps":[8,"row",8,"row","row",8],"overlaps":0}
+composer close / audience / Post :: [{"t":"Close","w":40,"h":40,"hitW":40,"hitH":40,"x":248,"y":37,"hit":true},{"t":"Entire Organization","w":174,"h":24,"hitW":174,"hitH":24,"x":92,"y":139,"hit":true},{"t":"Entire Organization My Depar","w":256,"h":40,"hitW":null,"hitH":null,"x":32,"y":586,"hit":null},{"t":"Post","w":66,"h":32,"hitW":null,"hitH":null,"x":222,"y":769,"hit":null}]
+screenshot :: qa38-composer-320x568.png
+composer: Post reachable by scrolling the dialog :: {"y":508,"inView":true,"hit":true}
+footer copies visible on Inside :: 1
+notification filter pills :: [{"t":"All","w":43,"h":36,"hitW":44,"hitH":44,"x":24,"y":190,"hit":true},{"t":"Jobs","w":59,"h":36,"hitW":60,"hitH":44,"x":75,"y":190,"hit":true},{"t":"My posts","w":87,"h":36,"hitW":88,"hitH":44,"x":142,"y":190,"hit":true},{"t":"Mentions","w":88,"h":36,"hitW":89,"hitH":44,"x":24,"y":234,"hit":true}]
+notification '…' buttons (first 3) :: [{"t":"More options for this notifi","w":36,"h":36,"hitW":40,"hitH":44,"x":268,"y":322,"hit":true},{"t":"More options for this notifi","w":36,"h":36,"hitW":40,"hitH":44,"x":268,"y":439,"hit":true},{"t":"More options for this notifi","w":36,"h":36,"hitW":null,"hitH":null,"x":268,"y":572,"hit":null}]
