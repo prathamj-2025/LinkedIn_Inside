@@ -1,0 +1,120 @@
+target :: file:///Users/prathamjain/Library/Application Support/Claude/scratch-workspaces/4e7e85e6-cc0d-406d-b4b7-e8f5452752e8/23cc7a2c-cca0-4ed1-9005-e927e40f41e4/scratch-2026-11-22-0f9511/LinkedIn_Inside/index.html
+
+## 1 Saved-search empty state (1366x768)
+Inside saved count / items :: ["1",1]
+Inside saved + no-match empty state :: No saved posts match “QA-nomatch-zz” | You have 1 saved post. Clear the search to see it. | Clear search
+Inside saved count after search :: 1
+after Clear search: query / items / focus :: ["",1,"#fs \"Search inside Google\""]
+Home saved, nothing saved :: Nothing here yet | Save a post from your feed and it will collect here.
+Home saved + no-match empty state :: No saved posts match “QA-nomatch-zz” | You have 1 saved post. Clear the search to see it. | Clear search
+Home saved count :: 1
+Home after Clear search: query / items / focus :: ["",1,"#gs \"Search posts\""]
+
+## 2 Google Chat button accessible names
+fatima: visible text :: Message on Google Chat
+fatima: AX name / description :: {"name":"Message on Google Chat","description":"Fatima doesn’t have a Google Chat account linked yet. Use Message to reach Fatima on LinkedIn.","role":"button"}
+fatima: hand-off state text :: Message on Google Chat | Fatima Zahra | Customer Success Manager, EMEA · Dubai, United Arab Emirates | Google Chat · not linked | Google Chat isn’t available for Fatima | Fatima doesn’t have a Google 
+fatima: focus :: button.b-pri "Message on LinkedIn"
+fatima: LinkedIn fallback -> convo open / name / modals open :: [true,"Fatima Zahra",0]
+ana: visible text :: Message on Google Chat
+ana: AX name / description :: {"name":"Message on Google Chat","description":"Message stays in LinkedIn. Message on Google Chat starts a direct chat with Ana in Google Chat, Google’s work chat.","role":"button"}
+
+## 3 Poll notification wording
+Kofi notification :: Kofi Mensah posted a poll. You haven’t voted yet.
+any 'ends in' text on page :: false
+
+## Header at 320x568 (touch)
+#inside: header search input visible / search button visible / placeholder :: [false,true,"Search"]
+#home: header search input visible / search button visible / placeholder :: [false,true,"Search"]
+doc width vs viewport :: [320,320]
+header items :: Search 38x52 | Home 38x52 | Network 38x52 | Jobs 38x52 | 1 Messaging 38x52 | 5 Notifications 38x52 | Inside 38x52 | Me 38x52
+selected nav item style :: {"item":"Home","color":"rgba(0, 0, 0, 0.9)","border":"3px rgba(0, 0, 0, 0.9)","iconStroke":"2.3px","labelVisible":false}
+
+## Header at 390x844 (touch)
+#inside: header search input visible / search button visible / placeholder :: [false,true,"Search"]
+#home: header search input visible / search button visible / placeholder :: [false,true,"Search"]
+doc width vs viewport :: [390,390]
+header items :: LinkedIn Home 34x34 | Search 40x52 | Home 40x52 | Network 40x52 | Jobs 40x52 | 1 Messaging 40x52 | 5 Notifications 40x52 | Inside 40x52 | Me 40x52
+selected nav item style :: {"item":"Home","color":"rgba(0, 0, 0, 0.9)","border":"3px rgba(0, 0, 0, 0.9)","iconStroke":"2.3px","labelVisible":false}
+
+## Header at 768x1024 (touch)
+#inside: header search input visible / search button visible / placeholder :: [false,true,"Search"]
+#home: header search input visible / search button visible / placeholder :: [false,true,"Search"]
+doc width vs viewport :: [768,768]
+header items :: LinkedIn Home 34x34 | Search 52x52 | Home 52x52 | Network 52x52 | Jobs 52x52 | 1 Messaging 52x52 | 5 Notifications 52x52 | Inside 52x52 | Me 52x52
+selected nav item style :: {"item":"Home","color":"rgba(0, 0, 0, 0.9)","border":"3px rgba(0, 0, 0, 0.9)","iconStroke":"2.3px","labelVisible":false}
+
+## Header at 1024x768 (touch)
+#inside: header search input visible / search button visible / placeholder :: [true,false,"Search"]
+#home: header search input visible / search button visible / placeholder :: [true,false,"Search"]
+doc width vs viewport :: [1024,1024]
+header items :: LinkedIn Home 34x34 | Home 68x52 | Network 68x52 | Jobs 68x52 | 1 Messaging 69x52 | 5 Notifications 80x52 | Inside 68x52 | Me 68x52 | For Business 94x52 | Advertise 68x52
+selected nav item style :: {"item":"Home","color":"rgba(0, 0, 0, 0.9)","border":"2px rgba(0, 0, 0, 0.9)","iconStroke":"1.6px","labelVisible":true}
+
+## Header at 1366x768
+#inside: header search input visible / search button visible / placeholder :: [true,false,"Search"]
+#home: header search input visible / search button visible / placeholder :: [true,false,"Search"]
+doc width vs viewport :: [1366,1366]
+header items :: LinkedIn Home 34x34 | Home 80x52 | Network 80x52 | Jobs 80x52 | 1 Messaging 80x52 | 5 Notifications 80x52 | Inside 80x52 | Me 80x52 | For Business 94x52 | Advertise 80x52
+selected nav item style :: {"item":"Home","color":"rgba(0, 0, 0, 0.9)","border":"2px rgba(0, 0, 0, 0.9)","iconStroke":"1.6px","labelVisible":true}
+
+## Header at 1440x900
+#inside: header search input visible / search button visible / placeholder :: [true,false,"Search"]
+#home: header search input visible / search button visible / placeholder :: [true,false,"Search"]
+doc width vs viewport :: [1440,1440]
+header items :: LinkedIn Home 34x34 | Home 80x52 | Network 80x52 | Jobs 80x52 | 1 Messaging 80x52 | 5 Notifications 80x52 | Inside 80x52 | Me 80x52 | For Business 94x52 | Advertise 80x52
+selected nav item style :: {"item":"Home","color":"rgba(0, 0, 0, 0.9)","border":"2px rgba(0, 0, 0, 0.9)","iconStroke":"1.6px","labelVisible":true}
+
+## 6 Search + My Office scope (1366)
+people heading + sub :: People across Google · 5 | Google employees whose profile matches “Engineering”. The “My Office” filter applies to posts only.
+people offices :: ["Bengaluru, India","Berlin, Germany","Los Angeles, California"]
+post count line :: 3 posts match “Engineering” in My Office
+posts shown (author office) :: ["Los Angeles, California","Los Angeles, California","Los Angeles, California"]
+filter group label :: Post filters
+
+## 7 Home Video / Photo / Write article
+Video: attrs / opened :: [{"ariaDisabled":null,"describedby":null},"Create a post | Khush Nandecha | Anyone | Video upload isn’t available in this prototype. You can share a text post. | 0 characters | Post","#ptext \"Your post\""]
+Video: focus after Escape :: button.ctype.jpub "Video"
+Photo: attrs / opened :: [{"ariaDisabled":null,"describedby":null},"Create a post | Khush Nandecha | Anyone | Photo upload isn’t available in this prototype. You can share a text post. | 0 characters | Post","#ptext \"Your post\""]
+Photo: focus after Escape :: button.ctype.jpub "Photo"
+Write article: attrs / opened :: [{"ariaDisabled":null,"describedby":null},"Create a post | Khush Nandecha | Anyone | Article writing isn’t available in this prototype. You can share a text post. | 0 characters | Post","#ptext \"Your post\""]
+Write article: focus after Escape :: button.ctype.jpub "Write article"
+Start a post (no shortcut): note shown? :: false
+
+## 8/9 at 320x568
+…more with no text on its line (Inside) :: []
+…more with no text on its line (Home) :: []
+…more checked (Inside/Home) :: [32,6]
+metadata dangling separators (Inside) :: {"checked":34,"dangling":[]}
+
+## 8/9 at 390x844
+…more with no text on its line (Inside) :: []
+…more with no text on its line (Home) :: []
+…more checked (Inside/Home) :: [32,6]
+metadata dangling separators (Inside) :: {"checked":34,"dangling":[]}
+
+## 8/9 at 768x1024
+…more with no text on its line (Inside) :: []
+…more with no text on its line (Home) :: []
+…more checked (Inside/Home) :: [32,6]
+metadata dangling separators (Inside) :: {"checked":34,"dangling":[]}
+
+## 8/9 at 1024x768
+…more with no text on its line (Inside) :: []
+…more with no text on its line (Home) :: []
+…more checked (Inside/Home) :: [32,6]
+metadata dangling separators (Inside) :: {"checked":34,"dangling":[]}
+
+## 8/9 at 1366x768
+…more with no text on its line (Inside) :: []
+…more with no text on its line (Home) :: []
+…more checked (Inside/Home) :: [32,6]
+metadata dangling separators (Inside) :: {"checked":34,"dangling":[]}
+
+## 8/9 at 1440x900
+…more with no text on its line (Inside) :: []
+…more with no text on its line (Home) :: []
+…more checked (Inside/Home) :: [32,6]
+metadata dangling separators (Inside) :: {"checked":34,"dangling":[]}
+after …more: clamp removed / button gone / focus :: [31,"none"]
+focus after …more :: div.pbody "Our Women in Engineering network is open"

@@ -68,6 +68,9 @@
   .gsearch input::placeholder{color:var(--t2);}
   .gsearch input:focus{outline:none;border-color:var(--t1);box-shadow:inset 0 0 0 1px var(--t1);}
   .gsearch .mag{position:absolute;left:14px;top:9px;color:var(--t1);}
+  .gitem.gsbtn,.gsclose{display:none;}
+  .gsclose{width:44px;height:44px;border-radius:50%;align-items:center;justify-content:center;color:var(--t2);flex-shrink:0;}
+  .gsclose:hover{background:var(--hover);color:var(--t1);}
   .gnav-right{display:flex;align-items:center;margin-left:auto;height:52px;flex-shrink:0;}
   .gitem{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
          min-width:80px;height:52px;color:var(--t2);font-size:12px;line-height:15px;
@@ -183,6 +186,14 @@
   .pmeta{font-size:12px;line-height:15px;color:var(--t2);display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:2px;}
   .pmeta .pin{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;}
   .pmeta svg{display:inline-block;}
+  /* Internal post details wrap between whole items. Each item draws its own leading separator, and the
+     separator of an item that starts a line falls into the clipped negative margin, so no line starts or
+     ends with "·". */
+  .pmeta.mwrap{display:block;overflow:hidden;}
+  .pmeta .pmlist{display:flex;flex-wrap:wrap;align-items:center;margin-left:-13px;}
+  .pmeta .mseg{display:inline-flex;align-items:center;white-space:nowrap;}
+  .pmeta .mseg::before{content:"\00b7";display:inline-block;width:13px;text-align:center;}
+  .pmeta .mseg:nth-child(2)::before{content:"\2022";}
   .pmore{width:32px;height:32px;border-radius:50%;color:var(--t2);display:flex;align-items:center;
          justify-content:center;flex-shrink:0;margin:-4px -4px 0 0;}
   .pmore:hover{background:var(--hover);color:var(--t1);}
@@ -207,17 +218,35 @@
   .pbody:focus{outline:none;}
   @media (max-width:480px){
     .act{flex-direction:column;gap:2px;height:52px;font-size:12px;line-height:14px;padding:4px 2px;}
-    /* QA-38: pills 36 px tall with a 44 px hit area (the 8 px row gap absorbs the extra 4 px above and below;
-       the pseudo-element is measured inside the 1 px border, hence -5px) */
+  }
+  /* Touch targets (QA-38, extended): narrow screens and any device with a touch screen (phones, tablets,
+     touch laptops) get hit areas of about 44px. Invisible pseudo-elements enlarge the clickable area without
+     moving anything; visible sizes grow only where the gap to the next control can't absorb the extension.
+     Extensions never reach into a neighbouring control. */
+  @media (max-width:480px), (any-pointer:coarse){
+    /* pills: 36px tall; the 8px row gap absorbs 4px above and below (measured inside the 1px border, hence -5px) */
     .pill{height:36px;position:relative;}
     .pill::after{content:"";position:absolute;left:0;right:0;top:-5px;bottom:-5px;}
-    .pmore,.sortbtn{position:relative;}
+    .pmore,.sortbtn,.cmct,.logo,.pbtns > button,.mhead .xbtn,.mfoot .b-pri,.menu .mvp,#nfList .ibtn{position:relative;}
     .pmore::after{content:"";position:absolute;inset:-6px;}
     .sortbtn::after{content:"";position:absolute;left:-4px;right:-4px;top:-14px;bottom:-10px;} /* stops short of the first post's "…" */
-    .seemore::after{content:"";position:absolute;left:0;right:0;top:-12px;bottom:-12px;}
+    .seemore::after{content:"";position:absolute;left:0;right:0;top:-24px;bottom:0;} /* upward only: the comment count sits below */
     .fclear::after{content:"";position:absolute;inset:-11px -10px;}
-    #nfList .ibtn{position:relative;}
-    #nfList .ibtn::after{content:"";position:absolute;inset:-4px -4px -4px 0;} /* not leftward, over the notification itself */
+    /* comment count: the counts row is 44px tall and the link fills its height */
+    .psoc{min-height:44px;padding:0;}
+    .cmct{align-self:stretch;display:flex;align-items:center;padding-left:12px;}
+    .poll .popt{padding-top:12px;padding-bottom:12px;}            /* poll options 44px */
+    .pbtns > button{min-height:40px;}                              /* profile Message / Google Chat / Follow */
+    .pbtns > button::after,.mfoot .b-pri::after{content:"";position:absolute;left:0;right:0;top:-2px;bottom:-2px;}
+    .mfoot .b-pri{min-height:40px;}                                /* composer Post */
+    .mhead .xbtn::after,.pcover .xbtn::after{content:"";position:absolute;inset:-2px;}
+    #aud{min-height:44px;}
+    .menu .mi{min-height:44px;padding-top:12px;padding-bottom:12px;} /* Me and notification menus */
+    .menu .mvp{min-height:36px!important;}
+    .menu .mvp::after{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px;}
+    #nfList .ibtn{width:40px;height:40px;}
+    #nfList .ibtn::after{content:"";position:absolute;inset:-2px -4px -2px 0;} /* not leftward, over the notification itself */
+    .logo::after{content:"";position:absolute;inset:-5px -4px -5px -6px;}
   }
   .act:hover{background:var(--hover);color:var(--t1);}
   .act.on{color:var(--blue);}
@@ -320,7 +349,7 @@
 
   .ptopcard{background:#fff;border-radius:8px;overflow:hidden;}
   .pcover{height:150px;background:linear-gradient(100deg,#8aa0a8 0 42%,#c3d0d5 42% 62%,#a9b9bf 62%);position:relative;}
-  .pcover .xbtn{position:absolute;top:12px;right:12px;background:#fff;color:var(--t75);box-shadow:0 0 0 1px var(--edge);}
+  .pcover .xbtn{position:absolute;top:12px;right:12px;background:#fff;color:var(--t75);box-shadow:0 0 0 1px var(--edge);z-index:3;} /* above .ptop, which overlaps the cover's lower edge */
   .ptop{padding:0 24px 24px;position:relative;z-index:2;}
   .ptop .av{width:152px;height:152px;margin-top:-112px;border:4px solid #fff;font-size:50px;position:relative;z-index:2;}
   .pgrid{display:flex;gap:24px;align-items:flex-start;margin-top:12px;}
@@ -408,6 +437,10 @@
   .tool{flex-shrink:0;}
   .pnote{margin-top:8px;font-size:12px;line-height:15px;color:var(--t2);display:flex;gap:6px;align-items:flex-start;}
   .pnote svg{flex-shrink:0;margin-top:1px;}
+  .knote{display:flex;gap:8px;align-items:flex-start;margin:0 0 16px;padding:8px 12px;border-radius:8px;
+         background:var(--hover-soft);font-size:14px;line-height:20px;color:var(--t75);}
+  .knote[hidden]{display:none;}
+  .knote svg{flex-shrink:0;margin-top:2px;color:var(--t2);}
   .ptag{display:inline-flex;align-items:center;gap:4px;border-radius:4px;background:#f1e8cf;color:#5d4a10;
         font-size:12px;line-height:15px;font-weight:600;padding:2px 6px;}
   .hrec{display:flex;gap:12px;align-items:center;padding:12px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--edge);}
@@ -493,7 +526,18 @@
     .grid > .rail-right{position:static;}
     .rlink.narrow{display:flex;}
     .gsearch{display:none;}
+    /* Search stays reachable: the magnifier opens the same search box over the header. */
+    .gitem.gsbtn{display:flex;}
+    .gnav.gs-open .gsearch{display:flex;align-items:center;gap:4px;position:absolute;left:0;right:0;top:0;height:52px;
+                           padding:0 8px 0 16px;background:#fff;z-index:3;}
+    .gnav.gs-open .gsearch input{flex:1;min-width:0;}
+    .gnav.gs-open .gsearch .mag{left:30px;top:18px;}
+    .gnav.gs-open .gsclose{display:flex;}
+    .gnav.gs-open .logo,.gnav.gs-open .gnav-right{visibility:hidden;}
     .gitem{min-width:52px;}
+    /* The current page is marked by a bolder icon as well as the underline, since labels are hidden. */
+    .gitem.sel .ico{stroke-width:2.3;}
+    .gitem.sel{border-bottom-width:3px;padding-top:3px;}
     /* Labels hidden visually only, so every nav button keeps its accessible name (QA-05). */
     .gitem .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;}
     .gitem.inside .lbl{position:static;width:auto;height:auto;overflow:visible;clip:auto;clip-path:none;}
@@ -506,7 +550,7 @@
   @media (max-width:560px){
     .gnav-in{gap:4px;}
     .gnav-right{flex:1;justify-content:flex-end;}
-    .gitem{min-width:40px;padding:2px 2px 0;}
+    .gitem{min-width:0;flex:0 1 44px;padding:2px 2px 0;} /* up to 44px each; shrinks evenly on 360-390px phones */
     .chead h1{font-size:20px;line-height:25px;}
     .ctype{font-size:14px;gap:6px;padding:10px 4px;}
     .scrim{padding:16px 8px;}
@@ -520,6 +564,11 @@
     .gnav-in{padding:0 8px;gap:4px;}
     .logo{width:30px;height:30px;font-size:20px;}
     .gitem{min-width:36px;padding:2px 0 0;}
+    /* Eight nav buttons (search + seven pages) only fit at 320px without the logo, which repeats Home. */
+    .gnav .logo{display:none;}
+    .gnav-right{justify-content:space-between;}
+    .gitem{flex:1 1 0;min-width:0;}
+    .gitem.sel{padding-top:3px;}
     .page{padding-left:8px;padding-right:8px;}
   }
   /* ---------------- pages outside Inside ---------------- */
@@ -730,10 +779,18 @@
     <button class="logo" data-nav="Home" aria-label="LinkedIn Home">in</button>
     <div class="gsearch">
       <span class="mag"><svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="stroke-width:2.4"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6"/></svg></span>
-      <input type="search" id="gs" placeholder="I'm looking for…" aria-label="Search" />
+      <input type="search" id="gs" placeholder="Search" aria-label="Search" />
+      <button class="gsclose" id="gsClose" aria-label="Close search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.4 12 19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6z"/></svg>
+      </button>
     </div>
 
     <nav class="gnav-right" aria-label="Primary">
+      <!-- Narrow screens hide the search box; this opens it over the header (same input, same search). -->
+      <button class="gitem gsbtn" id="gsBtn" aria-expanded="false" aria-controls="gs">
+        <svg width="24" height="24" viewBox="0 0 24 24" class="ico" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6"/></svg>
+        <span class="lbl">Search</span>
+      </button>
       <button class="gitem" data-nav="Home">
         <svg width="24" height="24" viewBox="0 0 24 24" class="ico"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v10.5a1 1 0 001 1h4v-6h3v6h4a1 1 0 001-1V9"/></svg>
         <span class="lbl">Home</span>
@@ -824,11 +881,11 @@
           <button class="cbtn jpub">Start a post</button>
         </div>
         <div class="ctypes">
-          <button class="ctype jpub">
+          <button class="ctype jpub" data-kind="video">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="#5f9b41"><path d="M3 5h12a1 1 0 011 1v3.5l5-3v11l-5-3V18a1 1 0 01-1 1H3a1 1 0 01-1-1V6a1 1 0 011-1z"/></svg> Video</button>
-          <button class="ctype jpub">
+          <button class="ctype jpub" data-kind="photo">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="#378fe9"><path d="M4 3h16a1 1 0 011 1v16a1 1 0 01-1 1H4a1 1 0 01-1-1V4a1 1 0 011-1zm4.5 4a2 2 0 100 4 2 2 0 000-4zM5 18h14l-4.5-6-3.5 4.5-2.5-3z"/></svg> Photo</button>
-          <button class="ctype jpub">
+          <button class="ctype jpub" data-kind="article">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="#e06847"><path d="M4 3h16a1 1 0 011 1v16a1 1 0 01-1 1H4a1 1 0 01-1-1V4a1 1 0 011-1zm2 4v2h12V7zm0 4v2h12v-2zm0 4v2h8v-2z"/></svg> Write article</button>
         </div>
       </section>
@@ -1036,7 +1093,7 @@
       </section>
 
       <section class="card filters">
-        <div class="pills" id="pills" role="group" aria-label="Feed filters">
+        <div class="pills" id="pills" role="group" aria-label="Post filters">
           <button class="pill on" data-f="all">All Company</button>
           <button class="pill" data-f="dept">My Department</button>
           <button class="pill" data-f="office">My Office</button>
@@ -1114,6 +1171,9 @@
             <span id="audChip">Entire Organization</span></span></div>
         </div>
       </div>
+
+      <!-- Home's Video / Photo / Write article shortcuts: say plainly that only text posts exist here. -->
+      <div class="knote" id="compKind" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg><span id="compKindTx"></span></div>
 
       <div class="fld">
         <label id="tlbl">Post type</label>
@@ -1805,7 +1865,13 @@
   function fixClamps(root){
     if(!root||!root.offsetParent) return;
     Array.prototype.forEach.call(root.querySelectorAll(".pbody.clamp"),function(b){
-      if(b.scrollHeight<=b.clientHeight+2){ b.classList.remove("clamp"); var s=b.parentNode.querySelector(".seemore"); if(s) s.parentNode.removeChild(s); }});
+      b.style.maxHeight="";
+      if(b.scrollHeight<=b.clientHeight+2){ b.classList.remove("clamp"); var s=b.parentNode.querySelector(".seemore"); if(s) s.parentNode.removeChild(s); return; }
+      /* If the preview's last line is a paragraph break, end it one line earlier, so "…more" always
+         sits on a line of text instead of alone under text that looks complete. */
+      var top=b.getBoundingClientRect().top, lim=top+b.clientHeight+1, last=0, r=document.createRange(); r.selectNodeContents(b);
+      Array.prototype.forEach.call(r.getClientRects(),function(x){ if(x.width>2&&x.bottom<=lim&&x.bottom>last) last=x.bottom; });
+      if(last&&lim-last>4) b.style.maxHeight=Math.ceil(last-top)+"px";});
   }
   function socHTML(po){
     var n=po.cm.length; if(!po.rx&&!n) return "";
@@ -1827,7 +1893,9 @@
           '<div class="pnrow"><button class="pname opro" data-per="'+a.id+'">'+esc(a.name)+'</button>'+
             '<span class="pdeg">'+DOT+' '+esc(pub?(po.a===ME?"You":degOf(po.a)):a.dept)+'</span></div>'+
           '<div class="phl">'+(pub?esc(headline(a)):esc(a.title)+' · '+esc(a.office))+'</div>'+
-          '<div class="pmeta">'+esc(po.t)+' '+DOT+' '+(pub?globe(12):'<span class="pin">'+LOCK+'Internal ·</span><span>'+esc(audLabel(po))+' · '+esc(po.cat)+'</span>')+'</div>'+
+          (pub?'<div class="pmeta">'+esc(po.t)+' '+DOT+' '+globe(12)+'</div>'
+             :'<div class="pmeta mwrap"><span class="pmlist"><span class="mseg">'+esc(po.t)+'</span><span class="mseg"><span class="pin">'+LOCK+'Internal</span></span>'+
+              '<span class="mseg">'+esc(audLabel(po))+'</span><span class="mseg">'+esc(po.cat)+'</span></span></div>')+
         '</div>'+
         '<button class="pmore" aria-haspopup="menu" aria-expanded="false" aria-label="More options for '+esc(a.name)+'’s post"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>'+
       '</div>'+
@@ -1851,8 +1919,10 @@
   var lastQ="";
   function peopleHTML(ppl){
     var n=ppl.length, show=st.allPeople?ppl:ppl.slice(0,3);
-    return '<section class="card ppl" aria-label="People matching your search"><div class="sech"><div><h2>People \u00b7 '+n+'</h2>'+
-      '<div class="sm">Google employees whose profile matches \u201c'+esc(st.q)+'\u201d</div></div></div>'+
+    var fl=st.f!=="all"&&$('#pills [data-f="'+st.f+'"]')?$('#pills [data-f="'+st.f+'"]').textContent:"";
+    return '<section class="card ppl" aria-label="People matching your search"><div class="sech"><div><h2>People across Google \u00b7 '+n+'</h2>'+
+      '<div class="sm">Google employees whose profile matches \u201c'+esc(st.q)+'\u201d'+
+        (fl?'. The \u201c'+esc(fl)+'\u201d filter applies to posts only.':'')+'</div></div></div>'+
       show.map(function(x){var p=P[x.id];
         return '<button class="pprow opro" data-per="'+x.id+'">'+av(p)+'<span class="txt"><span class="n">'+esc(p.name)+(x.id===ME?' <span style="font-weight:400;color:var(--t2)">(you)</span>':'')+'</span>'+
           '<span class="s">'+esc(p.title)+' \u00b7 '+esc(p.dept)+' \u00b7 '+esc(p.office)+'</span>'+whyHTML(x.m)+'</span></button>';}).join("")+
@@ -1865,15 +1935,22 @@
     var ppl=(q&&st.view!=="saved")?findPeople(q,true):[];
     if(ppl.length) h+=peopleHTML(ppl);
     var nPosts=L.filter(function(p){return !p.hid;}).length;
-    if(q&&nPosts) h+='<div class="rcount">'+nPosts+' post'+(nPosts===1?'':'s')+' match \u201c'+esc(q)+'\u201d</div>';
+    var nSaved=POSTS.filter(function(p){return p.sv&&!p.hid&&canSee(p,ME);}).length;
+    /* Say which post filter is narrowing the posts; people results are always company-wide. */
+    var fLbl=st.f!=="all"&&$('#pills [data-f="'+st.f+'"]')?$('#pills [data-f="'+st.f+'"]').textContent:"";
+    if(q&&nPosts) h+='<div class="rcount">'+nPosts+' post'+(nPosts===1?'':'s')+' match \u201c'+esc(q)+'\u201d'+(fLbl&&st.view!=="saved"?' in '+esc(fLbl):'')+'</div>';
+    var savedMiss=st.view==="saved"&&q&&nSaved>0;  /* saved posts exist, the search just doesn't match them */
     h+= L.length ? L.map(postHTML).join("") :
-      '<div class="card empty"><h3>'+(st.view!=="saved"&&q?(ppl.length?"No posts match \u201c"+esc(q)+"\u201d":"No people or posts match \u201c"+esc(q)+"\u201d"):"Nothing here yet")+'</h3><p>'+
-      (st.view==="saved"?"Save a post from the feed and it will collect here."
+      '<div class="card empty"><h3>'+(savedMiss?"No saved posts match \u201c"+esc(q)+"\u201d"
+          :st.view!=="saved"&&q?(ppl.length?"No posts match \u201c"+esc(q)+"\u201d":"No people or posts match \u201c"+esc(q)+"\u201d"):"Nothing here yet")+'</h3><p>'+
+      (savedMiss?"You have "+nSaved+" saved post"+(nSaved===1?"":"s")+". Clear the search to see "+(nSaved===1?"it":"them")+"."
+        :st.view==="saved"?"Save a post from the feed and it will collect here."
         :q?(ppl.length?"The people above match your search. Open a profile, or try a different word."
                        :"Try a skill, team, office or name, or clear the search.")
-        :"No posts match this filter. Try another filter, or share the first update.")+'</p></div>';
+        :"No posts match this filter. Try another filter, or share the first update.")+'</p>'+
+      (savedMiss?'<button class="b-out b-sm jclr" data-where="inside" style="margin-top:16px">Clear search</button>':'')+'</div>';
     $("#feed").innerHTML=h; fixClamps($("#feed"));
-    $("#savedCt").textContent=POSTS.filter(function(p){return p.sv&&!p.hid&&canSee(p,ME);}).length;
+    $("#savedCt").textContent=nSaved;
     $("#lkSaved").classList.toggle("on",st.view==="saved");
     renderHome();
   }
@@ -1934,6 +2011,7 @@
     if(e.key!=="Escape") return;
     if(!menuEl.hidden){ closeMenu(true); return; }
     if(mstack.length){ closeM(mstack[mstack.length-1].id); return; }
+    if(gsOpen() && $(".gnav").contains(document.activeElement)){ closeSearch(true); return; }
     if(!$("#convo").hidden && $("#convo").contains(document.activeElement)) closeConvo();
   });
 
@@ -2049,6 +2127,21 @@
     if(cur==="inside"){ setQuery(this.value); return; }
     hq=this.value.trim(); if(cur!=="home") go("home"); else renderHome();});
 
+  /* Narrow screens: the magnifier opens the header search box over the nav; Close or Escape puts it away
+     and returns focus to the magnifier. The query and results are kept. */
+  function gsOpen(){ return $(".gnav").classList.contains("gs-open"); }
+  function openSearch(){
+    $(".gnav").classList.add("gs-open"); $("#gsBtn").setAttribute("aria-expanded","true");
+    /* On Inside the results appear under the filters, which on a phone are far down the page: bring them into view. */
+    if(cur==="inside"){ var fc=$("#v-inside .filters"); window.scrollTo(0,fc.getBoundingClientRect().top+window.pageYOffset-60); }
+    $("#gs").focus({preventScroll:true}); }
+  function closeSearch(back){
+    if(!gsOpen()) return; $(".gnav").classList.remove("gs-open"); $("#gsBtn").setAttribute("aria-expanded","false");
+    if(back) $("#gsBtn").focus(); }
+  $("#gsBtn").addEventListener("click",openSearch);
+  $("#gsClose").addEventListener("click",function(){closeSearch(true);});
+  function gsVisible(){ var g=$("#gs"); return !!g.getClientRects().length && getComputedStyle(g.parentNode).display!=="none"; }
+
   $("#sortBtn").addEventListener("click",function(){
     st.sort = st.sort==="Top" ? "Recent" : "Top"; ordKey="";
     $("#sortLbl").textContent=st.sort; render();
@@ -2102,12 +2195,12 @@
       folBtn(p.id,"b-out")+'</div>';
     return '<div class="pbtns">'+
         '<button class="b-pri jmsg" data-per="'+p.id+'" aria-label="Message '+esc(p.name)+' on LinkedIn">Message</button>'+
-        '<button class="b-chat jchat" data-per="'+p.id+'"'+(un?' aria-disabled="true"':'')+
-          ' aria-label="'+(un? esc(t.name)+' is not available for '+esc(p.name) : 'Message '+esc(p.name)+' on '+esc(t.name))+'">'+
+        /* The accessible name is the visible label; the note below says who it reaches, or why it's unavailable. */
+        '<button class="b-chat jchat" data-per="'+p.id+'"'+(un?' aria-disabled="true"':'')+' aria-describedby="pnote-'+p.id+'">'+
           t.icon(18)+'Message on '+esc(t.label)+'</button>'+
         folBtn(p.id,"b-out")+
       '</div>'+
-      '<div class="pnote">'+INFOI+'<span>'+(un
+      '<div class="pnote">'+INFOI+'<span id="pnote-'+p.id+'">'+(un
         ? fn+' doesn’t have a '+esc(t.name)+' account linked yet. Use <b>Message</b> to reach '+fn+' on LinkedIn.'
         : '<b>Message</b> stays in LinkedIn. <b>Message on '+esc(t.label)+'</b> starts a direct chat with '+fn+' in '+esc(t.name)+', '+esc(COMPANY.name)+'’s work chat.')+
       '</span></div>';
@@ -2238,9 +2331,15 @@
     var fo=e.target.closest(".jfol");
     if(fo){ toggleFollow(fo.getAttribute("data-fol")); return; }
 
+    var jc=e.target.closest(".jclr");  /* "Clear search" in a saved-posts empty state: keeps the saved view */
+    if(jc){
+      if(jc.getAttribute("data-where")==="home"){ hq=""; $("#gs").value=""; renderHome();
+        var t=gsVisible()?$("#gs"):($("#gsBtn").getClientRects().length?$("#gsBtn"):$("#hkSaved")); t.focus(); }
+      else { setQuery(""); fs.focus(); }
+      return; }
     var smb=e.target.closest(".seemore");
     if(smb){ var sa=smb.closest("[data-p]"); cui(sa.getAttribute("data-p")).more=true;
-      var pb=sa.querySelector(".pbody"); pb.classList.remove("clamp"); smb.parentNode.removeChild(smb); pb.focus(); return; }
+      var pb=sa.querySelector(".pbody"); pb.classList.remove("clamp"); pb.style.maxHeight=""; smb.parentNode.removeChild(smb); pb.focus(); return; }
     var ac=e.target.closest(".act,.cmct");
     if(ac){
       var art=ac.closest("[data-p]");
@@ -2458,10 +2557,14 @@
       (hv==="saved"?"Saved posts":hv==="mine"?"Your posts and activity":"Posts matching “"+esc(hq)+"”")+
       '</h2><button class="b-gray b-sm" id="hBack">Back to feed</button></section>':"";
     setTimeout(function(){fixClamps($("#homeFeed"));},0);
+    var hSaved=PUB.filter(function(p){return p.sv&&!p.hid;}).length, hMiss=hv==="saved"&&hq&&hSaved>0;
     $("#homeFeed").innerHTML=L.length?L.map(postHTML).join(""):
-      '<div class="card empty"><h3>Nothing here yet</h3><p>'+(hv==="saved"?"Save a post from your feed and it will collect here."
-        :hq?"No posts match your search. Try a different word.":"No posts to show.")+'</p></div>';
-    $("#hSavedCt").textContent=PUB.filter(function(p){return p.sv&&!p.hid;}).length;
+      '<div class="card empty"><h3>'+(hMiss?"No saved posts match “"+esc(hq)+"”":hq&&hv!=="saved"?"No posts match “"+esc(hq)+"”":"Nothing here yet")+'</h3><p>'+
+        (hMiss?"You have "+hSaved+" saved post"+(hSaved===1?"":"s")+". Clear the search to see "+(hSaved===1?"it":"them")+"."
+        :hv==="saved"?"Save a post from your feed and it will collect here."
+        :hq?"No posts match your search. Try a different word.":"No posts to show.")+'</p>'+
+        (hMiss?'<button class="b-out b-sm jclr" data-where="home" style="margin-top:16px">Clear search</button>':'')+'</div>';
+    $("#hSavedCt").textContent=hSaved;
     $("#hkSaved").classList.toggle("on",hv==="saved");
   }
   function renderAdd(){
@@ -2473,8 +2576,13 @@
 
   /* ---------- composer: public post or Inside post ---------- */
   var compMode="inside";
-  function openComposer(mode){
+  var KIND_NOTE={video:"Video upload isn\u2019t available in this prototype. You can share a text post.",
+                 photo:"Photo upload isn\u2019t available in this prototype. You can share a text post.",
+                 article:"Article writing isn\u2019t available in this prototype. You can share a text post."};
+  function openComposer(mode,kind){
     compMode=mode; var pub=(mode==="public");
+    var kn=pub&&KIND_NOTE[kind]; $("#compKind").hidden=!kn; $("#compKindTx").textContent=kn||"";
+    if(kn) $("#ptext").setAttribute("aria-describedby","compKindTx"); else $("#ptext").removeAttribute("aria-describedby");
     $("#compTtl").textContent=pub?"Create a post":"Share with Google employees";
     $("#types").parentNode.hidden=pub; $("#aud").parentNode.hidden=pub;
     $("#compModal .mnote").hidden=pub;
@@ -2672,7 +2780,7 @@
     {id:"n5",k:"other",who:"maya",t:"1d",un:true,go:"network",
      x:"<b>Maya Lindqvist</b> invited you to connect."},
     {id:"n7",k:"other",who:"kofi",t:"1d",go:"home",post:"h5",
-     x:"<b>Kofi Mensah</b>’s poll ends in 2 days. You haven’t voted yet."},
+     x:"<b>Kofi Mensah</b> posted a poll. You haven’t voted yet."},
     {id:"n6",k:"posts",ic:"chart",t:"2d",go:"home",post:"h4",
      x:"Your post reached <b>1,204 impressions</b> this week."}
   ];
@@ -2740,7 +2848,7 @@
     closeMenu(false);
   },true);
   var lastW=window.innerWidth;
-  window.addEventListener("resize",function(){if(window.innerWidth!==lastW){lastW=window.innerWidth; closeMenu(false);}});
+  window.addEventListener("resize",function(){if(window.innerWidth!==lastW){lastW=window.innerWidth; closeMenu(false); fixClamps($("#feed")); fixClamps($("#homeFeed"));}});
   window.addEventListener("scroll",function(){if(!menuEl.hidden&&!menuEl.contains(document.activeElement)) closeMenu(false);},{passive:true});
 
   function meMenu(btn){var p=P[ME];
@@ -2807,7 +2915,8 @@
     document.title=TITLES[r]; document.body.className="r-"+r;
     $("#skipMain").textContent=r==="inside"?"Skip to feed":"Skip to main content";
     $("#gs").value=r==="inside"?fs.value:(r==="home"?hq:"");
-    $("#gs").setAttribute("placeholder",r==="inside"?"I'm looking for…":"Search");
+    /* Same visible wording everywhere; the accessible name says what is being searched. */
+    $("#gs").setAttribute("aria-label",r==="inside"?"Search inside Google":"Search posts");
     if(r==="home") renderHome();
     if(r==="network") renderNetwork();
     if(r==="jobs") renderJobs();
@@ -2855,7 +2964,8 @@
     if(nv){ var n=nv.getAttribute("data-nav");
       if(NAVR[n]) go(NAVR[n]); else if(n==="Me") meMenu(nv); else if(n==="For Business") bizMenu(nv); else notPart(n);
       return; }
-    if(e.target.closest(".jpub")){ openComposer("public"); return; }
+    var jp=e.target.closest(".jpub");
+    if(jp){ openComposer("public",jp.getAttribute("data-kind")); return; }
     var pm=e.target.closest(".pmore");
     if(pm){ var pa=pm.closest("[data-p]"), pp=pa&&findPost(pa.getAttribute("data-p")); if(pp) postMenu(pm,pp); return; }
     var un=e.target.closest(".jundo");
