@@ -13,6 +13,8 @@ function closeAll(){for(var k=0;k<6;k++){var o=$$(".scrim").filter(function(s){r
 try{
  ok("default route is Inside", !$("#v-inside").hidden, "inside hidden");
  ok("prototype note removed", !$("#protoNote"));
+ ok("site-wide prototype disclaimer above the header", !!$("#pbar")&&/Not affiliated with/.test($("#pbar").innerText)&&$("#pbar").compareDocumentPosition($(".gnav"))&Node.DOCUMENT_POSITION_FOLLOWING);
+ ok("tab title names the prototype, not LinkedIn or Google", !/LinkedIn|Google/.test(document.title), document.title);
  var ids=feedIds();
  ok("other-office posts hidden", ["e1","e3","e4","e5"].every(function(i){return ids.indexOf(i)<0;}), ids.join(","));
  ok("LA office posts visible", ids.indexOf("e2")>-1&&ids.indexOf("c6")>-1, ids.join(","));

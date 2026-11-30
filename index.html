@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>LinkedIn Inside | Google</title>
+<title>Inside · Concept prototype (USC MOR 530)</title>
+<meta name="description" content="A non-functional concept prototype made for a USC MOR 530 class project. Not affiliated with or endorsed by LinkedIn or Google. It has no sign-in, collects no data, and all content is fictional." />
+<meta name="robots" content="noindex, nofollow" />
 <style>
   :root{
     --page:#f4f2ee;
@@ -58,6 +60,11 @@
 
   /* ---------------- global nav ---------------- */
   .gnav{position:sticky;top:0;z-index:70;background:#fff;box-shadow:0 1px 0 var(--edge);}
+  /* Site-wide disclosure above the header; it scrolls away with the page. */
+  .pbar{background:#38434f;color:#fff;font-size:12px;line-height:16px;padding:6px 16px;text-align:center;}
+  .pbar b{font-weight:600;}
+  .pbar .pshort{display:none;}
+  @media (max-width:560px){ .pbar .pfull{display:none;} .pbar .pshort{display:inline;} .pbar{padding:6px 12px;} }
   .gnav-in{max-width:1128px;margin:0 auto;height:52px;display:flex;align-items:center;gap:8px;}
   .logo{width:34px;height:34px;border-radius:4px;background:var(--blue);color:#fff;
         display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px;
@@ -816,6 +823,7 @@
 </head>
 <body>
 <button class="skip" id="skipMain">Skip to feed</button>
+<div class="pbar" id="pbar" role="note"><span class="pfull"><b>Concept prototype</b> for a USC MOR 530 class project. Not affiliated with or endorsed by LinkedIn or Google. There is no sign-in, nothing you type is sent or stored, and all people and posts are fictional.</span><span class="pshort"><b>Class prototype</b> (USC MOR 530). Not affiliated with LinkedIn or Google. Nothing is sent or stored.</span></div>
 
 <header class="gnav">
   <div class="gnav-in">
@@ -3175,8 +3183,10 @@
   /* ---------- nav and routing ---------- */
   var NAVR={"Home":"home","My Network":"network","Jobs":"jobs","Messaging":"messaging","Notifications":"notifications","Inside":"inside"};
   var VIEWS=["home","network","jobs","messaging","notifications","inside"];
-  var TITLES={home:"Feed | LinkedIn",network:"My Network | LinkedIn",jobs:"Jobs | LinkedIn",messaging:"Messaging | LinkedIn",
-              notifications:"Notifications | LinkedIn",inside:"LinkedIn Inside | Google"};
+  /* Tab titles name the prototype, not real companies (look-alike sites get flagged by browser safety lists). */
+  var TITLES={home:"Feed · Inside concept prototype",network:"My Network · Inside concept prototype",jobs:"Jobs · Inside concept prototype",
+              messaging:"Messaging · Inside concept prototype",notifications:"Notifications · Inside concept prototype",
+              inside:"Inside · Concept prototype (USC MOR 530)"};
   var cur="inside", pendPost=null;
   function go(r){ if(location.hash.slice(1)===r) route(); else location.hash=r; }
   function route(){

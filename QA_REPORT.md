@@ -10,6 +10,8 @@
 
 **Latest pass (2026-11-28): content and profile activity.** Richer Inside feed content across all seven categories, Diego Salazar's two Kubernetes / agentic AI posts, seeded comments, reactions and poll votes, and a "Recent internal activity" section on every Inside profile (public Activity on profiles opened from LinkedIn), built from the same post records as the feed. Evidence: `qa_final/pass3/CONTENT_ACTIVITY_PASS.md`.
 
+**Safe Browsing flag (2026-11-30).** Google Safe Browsing lists the live site as deceptive ("try to trick visitors into sharing personal info"), and both Chrome and Safari show the red warning. The app has no forms, sign-in or network calls, so this is a look-alike classification. In response: a site-wide disclaimer bar above the header (not affiliated with LinkedIn or Google, nothing sent or stored), tab titles that name the prototype rather than LinkedIn or Google, a meta description, and `noindex`. This supersedes the QA-14 decision to have no header-level disclosure. Clearing the flag still needs a review request from the site owner in Google Search Console.
+
 **Previous pass (`3214063`).** Fixes for the live findings in `QA_REPORT_LIVE.md` and `qa_final/FINAL_VERIFICATION.md`: saved-search empty state, Google Chat accessible name, poll notification wording, narrow-width search, touch targets, filter scope labels, Home media shortcuts, "…more" placement, metadata wrapping, active header item, search placeholder, profile × overlap. Evidence: `qa_final/pass2/IMPROVEMENT_PASS.md`.
 
 Sections 1 to 8 describe the current build. The original review, which found these issues on `ac680a6`, is kept unchanged under **Historical record** at the end.
